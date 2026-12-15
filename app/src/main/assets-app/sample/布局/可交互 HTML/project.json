@@ -1,0 +1,14 @@
+{
+  "assets": [],
+  "useFeatures": [],
+  "launchConfig": {
+    "logsVisible": false,
+    "splashVisible": true,
+    "slug": "Powered by AutoJs6"
+  },
+  "main": "main.js",
+  "name": "可交互 HTML",
+  "packageName": "org.example.interactive_html",
+  "versionCode": 1,
+  "versionName": "1.0.0"
+}

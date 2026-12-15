@@ -1,0 +1,345 @@
+{
+  "description": "Objects script functions return (api-coverage P0.4, README \"Returned objects\"). producers adds rows to the script-modules.json return types (functions declared as kotlin.Any); probe is the d.ts expression whose type holds the members; documentation lists the api/*.md pages searched for member names. prototypes (Q18 (a)) lists the prototype of every module declaring @ScriptPrototype (module path as in exports.json, \"\" for the global object): its members are rows <module>.<member>; exclude drops public Java members that are not script API, skipConstants upper-case fields, notEnumerated describes what is not listed.",
+  "objects": [
+    {
+      "object": "UiSelector", "class": "org.autojs.autojs.core.accessibility.UiSelector", "memberSource": "kotlin-class",
+      "producers": ["selector.()"], "probe": "selector.()", "documentation": ["uiSelectorType", "uiObjectActionsType"], "exclude": ["applyEntry"], "excludeNote": "not script API (Q57): the hook through which every UiSelectorBuilders condition is stored"
+    },
+    {
+      "object": "UiObject", "class": "org.autojs.autojs.core.automator.UiObject", "memberSource": "kotlin-class",
+      "probe": "auto.getWindowRoot.()", "documentation": ["uiObjectType", "uiObjectActionsType"], "exclude": ["findAccessibilityNodeInfosByText", "findAccessibilityNodeInfosByViewId", "getChild", "getParent", "recycle"], "excludeNote": "not script API (Q57): overrides of AccessibilityNodeInfoCompat members (an external base whose members are not enumerated) that register the returned nodes with the runtime; scripts use child / parent / findByText / findByViewId"
+    },
+    {
+      "object": "UiObjectCollection", "class": "org.autojs.autojs.core.automator.UiObjectCollection", "memberSource": "kotlin-class",
+      "probe": "selector.().find.()", "documentation": ["uiObjectCollectionType", "uiObjectActionsType"]
+    },
+    {
+      "object": "ImageWrapper", "class": "org.autojs.autojs.core.image.ImageWrapper", "memberSource": "kotlin-class",
+      "probe": "images.read.()", "documentation": ["imageWrapperType"], "exclude": ["scriptRuntime"], "excludeNote": "not script API (Q57): the runtime that owns the image, kept for resource registration"
+    },
+    {
+      "object": "Flow", "class": "org.autojs.autojs.runtime.api.modules.flow.FlowNativeObject", "memberSource": "augment-prototype",
+      "classes": ["org.autojs.autojs.runtime.api.modules.flow.FlowPrototype"], "exclude": ["constructor"], "producers": ["flow.of", "flow.wait", "flow.run", "flow.sleep", "flow.all", "flow.race", "flow.any"], "probe": "flow.of.()", "documentation": ["flowType"]
+    },
+    {
+      "object": "MailClient", "class": "org.autojs.autojs.runtime.api.modules.mail.MailClientNativeObject", "memberSource": "augment-prototype",
+      "skipFunctions": ["folderObject"], "helperSuffixes": {"defineOp": ["Async"], "defineFlagShortcut": ["Async"]}, "producers": ["mail.connect", "mail.default"], "probe": "mail.connect.()", "documentation": ["mailClientType"]
+    },
+    {
+      "object": "EpubBook", "class": "org.autojs.autojs.runtime.api.modules.epub.EpubBookNativeObject", "memberSource": "augment-prototype",
+      "producers": ["epub.open"], "probe": "epub.open.()", "documentation": ["epubBookType"]
+    },
+    {
+      "object": "EpubReaderSession", "class": "org.autojs.autojs.runtime.api.modules.epub.EpubReaderSession", "memberSource": "kotlin-class",
+      "producers": ["epub.read"], "probe": "epub.read.()", "documentation": ["epubReaderSessionType", "eventEmitterType"], "exclude": ["defaultMaxListeners"]
+    },
+    {
+      "object": "PdfDocument", "class": "org.autojs.autojs.runtime.api.modules.pdf.PdfDocumentNativeObject", "memberSource": "augment-prototype",
+      "helperSuffixes": {"defineOp": ["Async"]}, "producers": ["pdf.open"], "probe": "pdf.open.()", "documentation": ["pdfDocumentType"]
+    },
+    {
+      "object": "PdfViewSession", "class": "org.autojs.autojs.runtime.api.modules.pdf.PdfViewSession", "memberSource": "kotlin-class",
+      "producers": ["pdf.view"], "probe": "pdf.view.()", "documentation": ["pdfViewSessionType", "eventEmitterType"], "exclude": ["defaultMaxListeners", "onClosed", "onPage"], "excludeNote": "not script API (Q57): defaultMaxListeners is the static EventEmitter default; onPage / onClosed are the PdfViewerSink callbacks the viewer client calls"
+    },
+    {
+      "object": "Workbook", "class": "org.autojs.autojs.runtime.api.modules.xlsx.XlsxWorkbookNativeObject", "memberSource": "augment-prototype",
+      "nameArrays": [{"array": "XlsxWorkbookHandle.METHODS", "suffixes": ["Async"]}], "ignoreComputed": ["scriptRuntime"], "members": ["toString"],
+      "producers": ["xlsx.open", "xlsx.create"], "probe": "xlsx.open.()", "documentation": ["xlsxWorkbookType"],
+      "note": "3-Tally Sheet Q97 (a): the methods are the XlsxCalls.definePair loop over XlsxWorkbookHandle.METHODS (each with its Async form); toString is XlsxCalls.defineFunction(scriptRuntime, this, \"toString\")"
+    },
+    {
+      "object": "Sheet", "class": "org.autojs.autojs.runtime.api.modules.xlsx.XlsxSheetNativeObject", "memberSource": "augment-prototype",
+      "nameArrays": [{"array": "XlsxSheetHandle.METHODS", "suffixes": ["Async"]}, {"array": "XlsxSheetHandle.PROPERTIES", "kind": "Getters"}],
+      "ignoreComputed": ["scriptRuntime", "key"], "members": ["toString"], "exclude": ["info", "infoAsync"],
+      "probe": "xlsx.open.().sheet.()", "documentation": ["xlsxSheetType"],
+      "note": "3-Tally Sheet Q97 (a): returned by Workbook#sheet / addSheet / copySheet; the methods are the XlsxCalls.definePair loops over XlsxSheetHandle.METHODS (eachRow among them), the live getters XlsxSheetHandle.PROPERTIES",
+      "excludeNote": "not script API: info is XlsxSheetHandle.INTERNAL_METHODS, the getSheetInfo call behind the live getters, which the facade does not define"
+    },
+    {
+      "object": "Writer", "class": "org.autojs.autojs.runtime.api.modules.xlsx.XlsxWriterNativeObject", "memberSource": "augment-prototype",
+      "nameArrays": [{"array": "XlsxWriterHandle.METHODS", "suffixes": ["Async"]}], "ignoreComputed": ["scriptRuntime"], "members": ["toString"],
+      "producers": ["xlsx.createWriter"], "probe": "xlsx.createWriter.()", "documentation": ["xlsxWriterType"],
+      "note": "3-Tally Sheet Q97 (a): the methods are the XlsxCalls.definePair loop over XlsxWriterHandle.METHODS (each with its Async form)"
+    },
+    {
+      "object": "SheetViewSession", "class": "org.autojs.autojs.runtime.api.modules.xlsx.XlsxViewSession", "memberSource": "kotlin-class",
+      "producers": ["xlsx.view"], "probe": "xlsx.view.()", "documentation": ["xlsxViewSessionType", "eventEmitterType"], "exclude": ["defaultMaxListeners"],
+      "excludeNote": "not script API (Q57): defaultMaxListeners is the static EventEmitter default"
+    },
+    {
+      "object": "AiSession", "class": "org.autojs.autojs.runtime.api.modules.ai.AiSessionNativeObject", "memberSource": "augment-prototype",
+      "producers": ["ai.session"], "probe": "ai.session.().await", "probeNote": "ai.session resolves to the session", "documentation": ["ai"]
+    },
+    {
+      "object": "AgentRun", "class": "org.autojs.autojs.runtime.api.modules.ai.AgentRunNativeObject", "memberSource": "augment-prototype",
+      "probe": "ai.agent.run.()", "documentation": ["agentRunType"]
+    },
+    {
+      "object": "ShellProcess", "class": "org.autojs.autojs.runtime.api.modules.shell.ShellProcess", "memberSource": "augment-prototype",
+      "probe": "shell.spawn.()", "documentation": ["shellProcessType"]
+    },
+    {
+      "object": "ShellResult", "class": "org.autojs.autojs.runtime.api.AbstractShell.Result", "memberSource": "kotlin-class",
+      "producers": ["shell.()", "shizuku.()"], "exclude": ["fromJson"], "probe": "shell.()", "documentation": ["shell", "shizuku"]
+    },
+    {
+      "object": "Dialog", "class": "org.autojs.autojs.core.ui.dialog.JsDialog", "memberSource": "kotlin-class",
+      "probe": "dialogs.build.()", "documentation": ["dialogs", "eventEmitterType"], "exclude": ["defaultMaxListeners", "dispatchGenericMotionEvent", "dispatchKeyEvent", "dispatchKeyShortcutEvent", "dispatchPopulateAccessibilityEvent", "dispatchTouchEvent", "dispatchTrackballEvent", "onActionModeFinished", "onActionModeStarted", "onAttachedToWindow", "onClick", "onContentChanged", "onContextItemSelected", "onContextMenuClosed", "onCreateContextMenu", "onCreateOptionsMenu", "onCreatePanelMenu", "onCreatePanelView", "onDetachedFromWindow", "onGenericMotionEvent", "onItemSelected", "onKeyDown", "onKeyLongPress", "onKeyMultiple", "onKeyShortcut", "onKeyUp", "onMenuItemSelected", "onMenuOpened", "onOptionsItemSelected", "onOptionsMenuClosed", "onPanelClosed", "onPrepareOptionsMenu", "onPreparePanel", "onProvideKeyboardShortcuts", "onRestoreInstanceState", "onSaveInstanceState", "onSearchRequested", "onShow", "onTouchEvent", "onTrackballEvent", "onWindowAttributesChanged", "onWindowFocusChanged", "onWindowStartingActionMode", "setOnBackPressedFromJs"], "excludeNote": "not script API (Q57): defaultMaxListeners is the static EventEmitter default; the on* / dispatch* members are the Window.Callback / KeyEvent.Callback, menu, action mode and instance state callbacks of the wrapped Android dialog and the listeners the dialog registers on itself (onClick / onShow / onItemSelected), called by the system; setOnBackPressedFromJs is the hook dialogs.build installs for the onBackPressed option"
+    },
+    {
+      "object": "Canvas", "class": "org.autojs.autojs.core.graphics.ScriptCanvas", "memberSource": "kotlin-class",
+      "producers": ["Canvas.new()", "Canvas.()"], "probe": "Canvas.new()", "documentation": ["canvas"]
+    },
+    {
+      "object": "Color", "class": "org.autojs.autojs.runtime.api.modules.colors.ColorNativeObject", "memberSource": "augment-prototype",
+      "nameArrays": ["mProxySetterNames", "mProxyTowardsNames"], "members": ["equals", "toStringReadable"], "dynamic": ["get() forwards any other name to the colors function of that name with the color as the first argument (Colors static methods taking Array<Any>), and argb / hsl / hsla / hsv / hsva / rgb / rgba to toArgb ... toRgba"], "producers": ["Color.()", "Color.new()"], "probe": "Color.()", "documentation": ["colorType"]
+    },
+    {
+      "object": "VolatileDispose", "class": "org.autojs.autojs.runtime.api.modules.threads.VolatileDisposeNativeObject", "memberSource": "augment-prototype",
+      "probe": "threads.disposable.()", "documentation": ["threads"]
+    },
+    {
+      "object": "RawWindow", "class": "org.autojs.autojs.runtime.api.Floaty.JsRawWindow", "memberSource": "kotlin-class",
+      "producers": ["floaty.rawWindow"], "probe": "floaty.rawWindow.()", "documentation": ["floaty"]
+    },
+    {
+      "object": "FloatyWindow", "class": "org.autojs.autojs.runtime.api.Floaty.JsResizableWindow", "memberSource": "kotlin-class",
+      "producers": ["floaty.window"], "probe": "floaty.window.()", "documentation": ["floaty"]
+    },
+    {
+      "object": "Zip", "class": "org.autojs.autojs.runtime.api.modules.zip.ZipNativeObject", "memberSource": "augment-prototype",
+      "probe": "zip.open.()", "documentation": ["zip"], "nameArrays": ["mPropertyNames"], "ignoreComputed": ["propertyName"]
+    },
+    {
+      "object": "Storage", "class": "org.autojs.autojs.runtime.api.modules.storages.StorageNativeObject", "memberSource": "augment-prototype",
+      "probe": "storages.create.()", "documentation": ["storageType"]
+    },
+    {
+      "object": "YoloDetector", "class": "org.autojs.autojs.runtime.api.modules.yolo.YoloDetectorNativeObject", "memberSource": "augment-prototype",
+      "probe": "yolo.load.()", "documentation": ["yolo"]
+    },
+    {
+      "object": "TtsUtterance", "class": "org.autojs.autojs.runtime.api.modules.tts.TtsUtterance", "memberSource": "kotlin-class",
+      "probe": "tts.utterance.()", "documentation": ["tts", "eventEmitterType"], "exclude": ["defaultMaxListeners"]
+    },
+    {
+      "object": "ScriptExecution", "class": "org.autojs.autojs.execution.ScriptExecution", "memberSource": "kotlin-class",
+      "probe": "engines.execScript.()", "documentation": ["engines"], "skipConstants": true
+    },
+    {
+      "object": "Database", "class": "org.autojs.autojs.core.database.Database", "memberSource": "kotlin-class",
+      "probe": "sqlite.open.()", "documentation": ["sqlite"]
+    },
+    {
+      "object": "WebSocket", "class": "org.autojs.autojs.core.web.WebSocket", "memberSource": "kotlin-class",
+      "probe": "web.newWebSocket.()", "documentation": ["webSocketType", "eventEmitterType"], "exclude": ["defaultMaxListeners"]
+    },
+    {
+      "object": "InjectableWebView", "class": "org.autojs.autojs.core.web.InjectableWebView", "memberSource": "kotlin-class",
+      "probe": "web.newInjectableWebView.()", "documentation": ["injectableWebViewType"]
+    },
+    {
+      "object": "InjectableWebClient", "class": "org.autojs.autojs.core.web.InjectableWebClient", "memberSource": "kotlin-class",
+      "probe": "web.newInjectableWebClient.()", "documentation": ["injectableWebClientType"], "exclude": ["onPageFinished"], "excludeNote": "not script API (Q57): the WebViewClient callback the WebView calls"
+    },
+    {
+      "object": "PReadableTextFile", "class": "org.autojs.autojs.pio.PReadableTextFile", "memberSource": "kotlin-class",
+      "producers": ["files.open", "open"], "probe": "files.open.()", "documentation": ["files"]
+    },
+    {
+      "object": "PWritableTextFile", "class": "org.autojs.autojs.pio.PWritableTextFile", "memberSource": "kotlin-class",
+      "producers": ["files.open", "open"], "probe": "org.autojs.autojs.pio.PWritableTextFile.open.()", "probeNote": "files.open.() takes the first overload (mode r, PReadableTextFile)", "documentation": ["files"], "exclude": ["open"], "excludeNote": "not script API (Q57): the static factory behind files.open / files.write"
+    },
+    {
+      "object": "TimedTask", "class": "org.autojs.autojs.timing.TimedTask", "memberSource": "kotlin-class",
+      "probe": "tasks.getTimedTask.()", "documentation": ["tasks"], "skipConstants": true, "exclude": ["captureLaunchContext", "countdownTask", "createIntent", "createPendingIntent", "dailyTask", "disposableTask", "getDayOfWeekTimeFlag", "monthlyTask", "notifyFinished", "weeklyTask", "yearlyTask"], "excludeNote": "not script API (Q57): the static factories behind tasks.add*Task, and the scheduler side of the task (launch context capture, the launch Intent / PendingIntent, the finished-run bookkeeping)"
+    },
+    {
+      "object": "IntentTask", "class": "org.autojs.autojs.timing.IntentTask", "memberSource": "kotlin-class",
+      "probe": "tasks.getIntentTask.()", "documentation": ["tasks"], "skipConstants": true, "exclude": ["setScriptPathAndCaptureContext"], "excludeNote": "not script API (Q57): the setter tasks.addIntentTask uses to store the script path with the launch context"
+    },
+    {
+      "object": "Mat", "class": "org.autojs.autojs.core.opencv.Mat", "memberSource": "kotlin-class",
+      "probe": "images.imread.()", "documentation": ["image"], "exclude": ["from", "getCreatedCount", "getFinalizedCount", "getLiveCount", "getReleasedCount", "ones"]
+    },
+    {
+      "object": "MatchingResult", "class": "org.autojs.autojs.runtime.api.modules.images.MatchingResult", "memberSource": "kotlin-class",
+      "probe": "images.matchTemplate.()", "documentation": ["image"]
+    },
+    {
+      "object": "ImageFeatures", "class": "org.autojs.autojs.runtime.api.modules.images.ImageFeatures", "memberSource": "kotlin-class",
+      "probe": "images.detectAndComputeFeatures.()", "documentation": ["image"], "exclude": ["javaObject", "onRecycled"], "excludeNote": "not script API (Q57): the OpenCV descriptor images.matchFeatures reads and the recycle hook of the runtime"
+    },
+    {
+      "object": "ObjectFrame", "class": "org.autojs.autojs.runtime.api.modules.images.ObjectFrame", "memberSource": "kotlin-class",
+      "probe": "images.matchFeatures.()", "documentation": ["image"]
+    },
+    {
+      "object": "PngQuantizationResult", "class": "org.autojs.autojs.runtime.api.modules.images.PngQuantizationResult", "memberSource": "kotlin-class",
+      "probe": "images.quantize.()", "documentation": ["image"]
+    },
+    {
+      "object": "PngQuantizationFileResult", "class": "org.autojs.autojs.runtime.api.modules.images.PngQuantizationFileResult", "memberSource": "kotlin-class",
+      "probe": "images.quantizeToFile.()", "documentation": ["image"]
+    },
+    {
+      "object": "ConsoleConfigurator", "class": "org.autojs.autojs.core.console.ConsoleImpl.Configurator", "memberSource": "kotlin-class",
+      "probe": "console.build.()", "documentation": ["console", "consoleBuildOptionsType"], "exclude": ["clearStates"], "excludeNote": "not script API (Q57): the reset the console runs when the floating window is rebuilt"
+    },
+    {
+      "object": "ContinuationCreator", "class": "org.autojs.autojs.runtime.api.modules.continuation.Creator", "memberSource": "kotlin-class",
+      "probe": "continuation.create.()", "documentation": ["continuation"]
+    },
+    {
+      "object": "ThemeColor", "class": "org.autojs.autojs.theme.ThemeColor", "memberSource": "kotlin-class",
+      "probe": "autojs.themeColor", "documentation": ["autojs", "color"]
+    },
+    {
+      "object": "App", "class": "org.autojs.autojs.util.App", "memberSource": "kotlin-class",
+      "probe": "app.getAppByAlias.()", "documentation": ["appType", "app"]
+    },
+    {
+      "object": "ScreenCaptureOptions", "class": "org.autojs.autojs.core.image.capture.ScreenCapturer.Options", "memberSource": "kotlin-class",
+      "probe": "images.getScreenCaptureOptions.()", "documentation": ["image"]
+    },
+    {
+      "object": "ScriptEngine", "class": "org.autojs.autojs.engine.JavaScriptEngine", "memberSource": "kotlin-class",
+      "probe": "engines.myEngine.()", "documentation": ["engines"], "skipConstants": true, "exclude": ["destroy", "execute", "getRuntime", "init", "put", "setExecArgv", "setId", "setOnDestroyListener", "setRuntime", "uncaughtException"], "excludeNote": "not script API (Q57): the engine lifecycle the host drives (init / put / execute / destroy, the runtime, id, execArgv and destroy listener set when the engine starts, the uncaught exception report); scripts stop an engine with forceStop"
+    },
+    {
+      "object": "OcrResult", "class": "org.autojs.autojs.runtime.api.OcrResult", "memberSource": "kotlin-class",
+      "producers": ["ocr.detect", "ocr.mlkit.detect", "ocr.paddle.detect", "ocr.rapid.detect"], "probe": "ocr.detect.().[]", "documentation": ["ocr", "dataTypes"],
+      "note": "Q74 (a), P5.2c: an element of the arrays the ocr.detect functions return (declared kotlin.Any); compareTo is Comparable's ordering the host sorts results by (reading order)"
+    },
+    {
+      "object": "WrappedBarcode", "class": "org.autojs.autojs.runtime.api.WrappedBarcode", "memberSource": "kotlin-class",
+      "producers": ["barcode.detect", "barcode.detectAll", "qrcode.detect", "qrcode.detectAll"], "probe": "barcode.detectAll.().[]", "documentation": ["barcode", "qrcode"],
+      "note": "Q74 (a), P5.2c: the first result or an element of the results of barcode / qrcode detect and detectAll (declared kotlin.Any); barcode is the plugin contract's BarcodeResult"
+    },
+    {
+      "object": "ComposeModifier", "class": "org.autojs.autojs.runtime.api.modules.compose.ComposeModifier", "memberSource": "plugin:compose", "catalog": "modifiers",
+      "producers": ["compose.modifier"], "probe": "compose.modifier.()", "documentation": ["composeModifierType"],
+      "note": "Q75 (a), P5.2c: the Compose catalogue modifiers (policy.json pluginExports compose); every method returns a new chain"
+    },
+    {
+      "object": "ComposeNode", "class": "org.autojs.autojs.runtime.api.modules.compose.ComposeNodeNativeObject", "memberSource": "plugin:compose", "catalog": "shortcuts",
+      "producers": ["compose.createElement"], "catalogProducers": true, "probe": "compose.TextField.()", "documentation": ["composeNodeType", "composeModifierType"],
+      "members": ["type", "key", "nodeId", "parent", "children", "set", "get", "append", "insert", "remove", "replace", "clear", "slot", "on", "off", "focus", "blur", "scrollTo", "edit", "toString"],
+      "note": "Q75 (a), P5.2c: the catalogue shortcut accessors every node defines (w / h / padding / bg / weight / alpha / testTag / contentDescription, also accepted as props); Q106 (a), P3.3: members adds the node's own members (ComposeNodeNativeObject's properties and operations); the probe is a TextField node, whose type also declares edit (text fields only); the catalogue property accessors of each component are not listed"
+    },
+    {
+      "object": "ComposeSession", "class": "org.autojs.autojs.runtime.api.modules.compose.ComposeScriptSession", "memberSource": "augment-prototype",
+      "producers": ["compose.mount", "compose.attach", "compose.dialog"], "probe": "compose.mount.()", "documentation": ["composeSessionType"],
+      "note": "Q106 (a), P3.3: the session compose.mount / attach / dialog return"
+    },
+    {
+      "object": "ComposeFloatyWindow", "class": "org.autojs.autojs.runtime.api.modules.compose.ComposeFloatyWindow", "memberSource": "augment-prototype",
+      "producers": ["compose.floaty"], "probe": "compose.floaty.()", "documentation": ["composeFloatyWindowType"],
+      "note": "Q106 (a), P3.3: the floating window compose.floaty returns"
+    },
+    {
+      "object": "ComposeState", "class": "org.autojs.autojs.runtime.api.modules.compose.ComposeReactiveRuntime.State", "memberSource": "augment-prototype",
+      "producers": ["compose.state"], "probe": "compose.state.()", "documentation": ["composeStateType"],
+      "note": "Q106 (a), P3.3"
+    },
+    {
+      "object": "ComposeRef", "class": "org.autojs.autojs.runtime.api.modules.compose.ComposeRef", "memberSource": "augment-prototype",
+      "producers": ["compose.ref"], "probe": "compose.ref.()", "documentation": ["compose"],
+      "note": "Q106 (a), P3.3"
+    },
+    {
+      "object": "ImguiSession", "class": "ImGui.Session", "memberSource": "plugin:imgui", "catalog": "Session",
+      "producers": ["imgui.createWindow", "imgui.CreateWindow", "imgui.launch", "imgui.Launch", "imgui.launchFloaty", "imgui.LaunchFloaty", "imgui.launchPrivileged", "imgui.LaunchPrivileged", "imgui.runExample", "imgui.RunExample", "imgui.collapseWindow", "imgui.CollapseWindow", "imgui.expandWindow", "imgui.ExpandWindow", "imgui.setGlobalAlpha", "imgui.SetGlobalAlpha", "imgui.setMoreTouch", "imgui.SetMoreTouch", "imgui.setSecure", "imgui.SetSecure", "imgui.setTouchable", "imgui.SetTouchable"],
+      "probe": "imgui.createWindow.()", "documentation": ["imguiSessionType"],
+      "note": "Q217 (a), P5.2f-2 card D: the objects imgui returns are JavaScript objects of the plugin's index.js, so no host class lists them and `class` is the interface of the plugin's imgui.d.ts; members come from that file with their bases (policy.json pluginExports imgui). Session adds the four dialog functions of DialogMethods"
+    },
+    {
+      "object": "ImguiDrawList", "class": "ImGui.DrawList", "memberSource": "plugin:imgui", "catalog": "DrawList",
+      "producers": ["imgui.getWindowDrawList", "imgui.GetWindowDrawList", "imgui.getForegroundDrawList", "imgui.GetForegroundDrawList", "imgui.getBackgroundDrawList", "imgui.GetBackgroundDrawList"],
+      "probe": "imgui.getWindowDrawList.()", "documentation": ["imguiDrawListType"],
+      "note": "Q217 (a), P5.2f-2 card D"
+    },
+    {
+      "object": "ImguiFloatingButton", "class": "ImGui.FloatingButton", "memberSource": "plugin:imgui", "catalog": "FloatingButton",
+      "producers": ["imgui.addButtonEx", "imgui.AddButtonEx"], "probe": "imgui.addButtonEx.()", "documentation": ["imguiFloatingButtonType"],
+      "note": "Q217 (a), P5.2f-2 card D"
+    },
+    {
+      "object": "ImguiComponent", "class": "ImGui.Component", "memberSource": "plugin:imgui", "catalog": "Component",
+      "producers": ["imgui.getComponent", "imgui.GetComponent"], "probe": "imgui.getComponent.()", "documentation": ["imguiComponentType"],
+      "note": "Q217 (a), P5.2f-2 card D: the base of the components below, whose pages and rows repeat its members"
+    },
+    {
+      "object": "ImguiDataTable", "class": "ImGui.DataTable", "memberSource": "plugin:imgui", "catalog": "DataTable",
+      "producers": ["imgui.dataTable", "imgui.DataTable"], "probe": "imgui.dataTable.()", "documentation": ["imguiDataTableType"],
+      "note": "Q217 (a), P5.2f-2 card D"
+    },
+    {
+      "object": "ImguiLogWindow", "class": "ImGui.LogWindow", "memberSource": "plugin:imgui", "catalog": "LogWindow",
+      "producers": ["imgui.logWindow", "imgui.LogWindow"], "probe": "imgui.logWindow.()", "documentation": ["imguiLogWindowType"],
+      "note": "Q217 (a), P5.2f-2 card D"
+    },
+    {
+      "object": "ImguiToast", "class": "ImGui.Toast", "memberSource": "plugin:imgui", "catalog": "Toast",
+      "producers": ["imgui.toast", "imgui.Toast"], "probe": "imgui.toast.()", "documentation": ["imguiToastType"],
+      "note": "Q217 (a), P5.2f-2 card D"
+    },
+    {
+      "object": "ImguiStatsOverlay", "class": "ImGui.StatsOverlay", "memberSource": "plugin:imgui", "catalog": "StatsOverlay",
+      "producers": ["imgui.statsOverlay", "imgui.StatsOverlay"], "probe": "imgui.statsOverlay.()", "documentation": ["imguiStatsOverlayType"],
+      "note": "Q217 (a), P5.2f-2 card D"
+    },
+    {
+      "object": "ImguiDialog", "class": "ImGui.Dialog", "memberSource": "plugin:imgui", "catalog": "Dialog",
+      "producers": ["imgui.alert", "imgui.Alert", "imgui.confirm", "imgui.Confirm", "imgui.singleChoice", "imgui.SingleChoice", "imgui.multiChoice", "imgui.MultiChoice"],
+      "probe": "imgui.alert.().controller", "documentation": ["imguiDialogType"],
+      "note": "Q217 (a), P5.2f-2 card D: the controller of the promise the dialog functions return"
+    },
+    {
+      "object": "ImguiDialogPromise", "class": "ImGui.DialogPromise", "memberSource": "plugin:imgui", "catalog": "DialogPromise",
+      "producers": ["imgui.alert", "imgui.Alert", "imgui.confirm", "imgui.Confirm", "imgui.singleChoice", "imgui.SingleChoice", "imgui.multiChoice", "imgui.MultiChoice"],
+      "probe": "imgui.alert.()", "documentation": ["imguiDialogPromiseType"],
+      "note": "Q217 (a), P5.2f-2 card D: then / catch / finally are the members of the standard Promise (externalBases), not listed"
+    },
+    {
+      "object": "ImguiTexture", "class": "ImGui.Texture", "memberSource": "plugin:imgui", "catalog": "Texture",
+      "producers": ["imgui.createTexture", "imgui.CreateTexture"], "probe": "imgui.createTexture.()", "documentation": ["imguiTextureType"],
+      "note": "Q217 (a), P5.2f-2 card D"
+    },
+    {
+      "object": "ImguiSelectionStorage", "class": "ImGui.SelectionStorage", "memberSource": "plugin:imgui", "catalog": "SelectionStorage",
+      "producers": ["imgui.selectionStorage", "imgui.SelectionStorage"], "probe": "imgui.selectionStorage.()", "documentation": ["imguiSelectionStorageType"],
+      "note": "Q217 (a), P5.2f-2 card D"
+    },
+    {
+      "object": "ImguiMultiSelectIO", "class": "ImGui.MultiSelectIO", "memberSource": "plugin:imgui", "catalog": "MultiSelectIO",
+      "producers": ["imgui.beginMultiSelect", "imgui.BeginMultiSelect", "imgui.endMultiSelect", "imgui.EndMultiSelect"], "probe": "imgui.beginMultiSelect.()", "documentation": ["imguiMultiSelectIOType"],
+      "note": "Q217 (a), P5.2f-2 card D"
+    }
+  ],
+  "prototypes": [
+    {"module": "", "notEnumerated": "GlobalJavaClasses: the Java classes of 156 global names (Bitmap, Intent, Imgproc, JsButton, ...), resolved on first access as NativeJavaClass; listed in global.md \"全局 Java 类代理\""},
+    {"module": "Color", "notEnumerated": "the color tables ColorTable.Android / Css / Web / Material (color name constants, checked by the color table checks, not by name)"},
+    {"module": "WebSocket", "notEnumerated": "WebSocketConstants: the public static Int / String constants of core.web.WebSocket (CODE_CLOSE_* close codes, EVENT_* event names)"},
+    {"module": "app", "class": "org.autojs.autojs.runtime.api.AppUtils", "memberSource": "kotlin-class", "exclude": ["currentActivity", "ensureInstalled", "isInstalledAndEnabled", "setCurrentActivity"], "excludeNote": "not script API: Activity tracking and install checks the host uses; app.md documents none of them"},
+    {"module": "colors", "class": "org.autojs.autojs.core.image.Colors", "memberSource": "kotlin-class", "notEnumerated": "the color tables ColorTable.Android / Css / Web / Material before Colors in the chain (color name constants, as Color)", "exclude": ["HSVToColor", "RGBToHSV", "colorToHSV"], "excludeNote": "not script API: android.graphics.Color wrappers with float array out-parameters, undocumented (colors.toHsv / toHsva are the script API)"},
+    {"module": "console", "class": "org.autojs.autojs.core.console.ConsoleImpl", "memberSource": "kotlin-class", "exclude": ["addLogListener", "assertTrue", "configurator", "context", "copyAll", "export", "floaty", "floatyWindow", "format", "formatEntry", "getContentBackgroundAlpha", "getContentBackgroundColor", "getContentBackgroundTint", "getContentTextColors", "getContentTextSize", "getExitOnClose", "getGravity", "getPosition", "getSize", "getTimeFormat", "getTitle", "getTitleBackgroundAlpha", "getTitleBackgroundColor", "getTitleBackgroundTint", "getTitleIconsTint", "getTitleTextColor", "getTitleTextSize", "hasPendingInput", "hideDelayed", "isAvoidStatusBar", "isColorful", "isGlobal", "isInputVisible", "isRuntimeExited", "isTimeVisible", "isTouchThrough", "isTouchable", "joinLogEntries", "latestLogId", "logEntries", "onRuntimeExit", "parent", "pendingInputCount", "printf", "println", "removeLogListener", "send", "setConsoleView", "snapshotLogEntries", "submitInput", "uiHandler", "write"], "excludeNote": "not script API: ConsoleImpl internals: log storage and listeners, the floating window, the state behind the documented setters, the Java print path; console.md documents the module functions only"},
+    {"module": "continuation", "class": "org.autojs.autojs.runtime.api.modules.bootstrap.ContinuationPrototype", "memberSource": "augment-prototype", "ignoreComputed": ["scope"]},
+    {"module": "crypto", "class": "org.autojs.autojs.core.crypto.Crypto", "memberSource": "kotlin-class"},
+    {"module": "device", "class": "org.autojs.autojs.runtime.api.Device", "memberSource": "kotlin-class", "exclude": ["doVibrate"], "excludeNote": "not script API: static helper, internal by device.md"},
+    {"module": "events", "class": "org.autojs.autojs.runtime.api.Events", "memberSource": "kotlin-class", "exclude": ["defaultMaxListeners", "getScriptOwnerId", "onGesture", "onKeyEvent", "recycle", "scriptOwnerId"], "excludeNote": "not script API: callbacks the accessibility service calls, resource recycling and the owner id of the runtime; defaultMaxListeners is the static field documented as EventEmitter.defaultMaxListeners", "documentation": ["events", "eventEmitterType"]},
+    {"module": "files", "class": "org.autojs.autojs.runtime.api.Files", "memberSource": "kotlin-class", "exclude": ["context", "nonNullPath"], "excludeNote": "not script API: the Android context and the path helper behind files.path"},
+    {"module": "http", "class": "org.autojs.autojs.runtime.api.Http", "memberSource": "kotlin-class", "exclude": ["okhttp"], "excludeNote": "not script API: the MutableOkHttp of the runtime (http.__okhttp__ is the internal export; http.client returns the client)"},
+    {"module": "media", "class": "org.autojs.autojs.runtime.api.Media", "memberSource": "kotlin-class", "exclude": ["onMediaScannerConnected", "onScanCompleted", "recycle"], "excludeNote": "not script API: MediaScannerConnectionClient callbacks and resource recycling"},
+    {"module": "mime", "class": "org.autojs.autojs.runtime.api.Mime", "memberSource": "kotlin-class", "skipConstants": true, "notEnumerated": "the MIME type constants (upper-case @JvmField fields such as APPLICATION_JSON, about 2500)"},
+    {"module": "recorder", "class": "org.autojs.autojs.runtime.api.Recorder", "memberSource": "kotlin-class"},
+    {"module": "sensors", "class": "org.autojs.autojs.runtime.api.Sensors", "memberSource": "kotlin-class", "exclude": ["defaultMaxListeners", "shouldQuit"], "excludeNote": "not script API: the loop condition of the runtime; defaultMaxListeners is the static field documented as EventEmitter.defaultMaxListeners", "documentation": ["sensors", "eventEmitterType"]},
+    {"module": "shizuku", "class": "org.autojs.autojs.runtime.api.WrappedShizuku", "memberSource": "kotlin-class", "exclude": ["config", "configWithContext", "getLaunchIntent", "getServiceOrNull", "getTopActivityOrNull", "newProcess", "requestPermission", "service"], "excludeNote": "not script API: the Shizuku user service, launch intents and the process factory behind shizuku.spawn; shizuku.md documents the module functions"},
+    {"module": "threads", "class": "org.autojs.autojs.runtime.api.Threads", "memberSource": "kotlin-class", "exclude": ["_pool", "allThreads", "exit", "getThreads", "hasRunningThreads", "mainThread", "shutDownAllAndAwait", "threadPools"], "excludeNote": "not script API: thread bookkeeping of the runtime (threads.shutDownAll is the script API)"},
+    {"module": "timers", "class": "org.autojs.autojs.runtime.api.Timers", "memberSource": "kotlin-class", "exclude": ["getTimerForId", "getTimerForThread", "hasPendingCallbacks", "mainTimer", "maxCallbackUptimeMillisForAllThreads", "newTimer", "recycle", "timerForCurrentThread", "timerOfThread"], "excludeNote": "not script API: the timer queues of the runtime threads"},
+    {"module": "ui", "memberSource": "policy", "members": ["view", "layoutInflater", "bindingContext"]},
+    {"module": "util", "class": "org.autojs.autojs.runtime.api.Util", "memberSource": "kotlin-class"},
+    {"module": "util.versionCodes", "notEnumerated": "the version code constants of VersionCodes (one read-only property per Android version code, R, S, TIRAMISU, ...)"}
+  ],
+  "ignoredReturnTypes": ["kotlin.Any", "kotlin.Unit", "kotlin.String", "kotlin.Boolean", "kotlin.Int", "kotlin.Long", "kotlin.Double", "kotlin.Float", "kotlin.Number", "kotlin.ByteArray", "kotlin.CharSequence", "kotlin.Throwable", "org.mozilla.javascript.NativeArray", "org.mozilla.javascript.NativeObject", "org.mozilla.javascript.Scriptable", "org.mozilla.javascript.ScriptableObject", "org.mozilla.javascript.Undefined", "org.autojs.autojs.rhino.ProxyObject", "org.autojs.autojs.rhino.ProxyJavaObject", "org.autojs.autojs.pio.PFileInterface"]
+}

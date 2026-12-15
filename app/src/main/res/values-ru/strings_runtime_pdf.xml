@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_pdf_plugin_unavailable">Плагин 3-Paper PDF недоступен. Установите, включите или обновите его в Центре плагинов и повторите попытку.</string>
+    <string name="error_pdf_plugin_version_required">Требуется 3-Paper PDF %1$s или новее. Обновите его в Центре плагинов и повторите попытку.</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_lan_discovery_failed">LAN 검색을 시작하지 못했지만 서버 모드는 계속 연결을 기다립니다: %1$s</string>
+    <string name="text_server_mode_previous_not_stopped">이전 서버가 아직 중지 중입니다. 잠시 후 다시 시도하세요.</string>
+</resources>

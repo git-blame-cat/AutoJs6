@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_pdf_plugin_unavailable">3-Paper PDF plugin is unavailable. Install, enable or update it in Plugin Center, then try again.</string>
+    <string name="error_pdf_plugin_version_required">Requires 3-Paper PDF %1$s or later. Update it in Plugin Center, then try again.</string>
+</resources>

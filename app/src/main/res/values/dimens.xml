@@ -1,0 +1,106 @@
+<resources>
+    <!-- Default screen margins, per the Android Design guidelines. -->
+    <dimen name="about_item_avatar_side_length">50dp</dimen>
+    <dimen name="about_item_avatar_side_length_land">60dp</dimen>
+    <!-- The cells of a Plugin Center row: 36dp buttons with 24dp icons, the ring no wider than the button (plugin-center T25). -->
+    <dimen name="plugin_center_download_button_size">36dp</dimen>
+    <!-- The ring of a download or an installation is 28dp, its stop icon 9dp in an 18dp box; the button keeps its 36dp touch
+         area (plugin-center Q200, T100). -->
+    <dimen name="plugin_center_download_ring_size">28dp</dimen>
+    <dimen name="plugin_center_download_stop_padding">9dp</dimen>
+    <dimen name="plugin_center_more_button_size">36dp</dimen>
+    <dimen name="plugin_center_row_icon_padding">6dp</dimen>
+    <!-- The filled install icon is drawn smaller than the outlined ones, 20dp in a row and 15dp at the end of a narrow title,
+         or it looks larger and heavier (plugin-center Q213). -->
+    <dimen name="plugin_center_install_icon_padding">8dp</dimen>
+    <!-- A narrow cell (plugin-center T104): its state icons sit at the end of the title, 20dp (the ring too, its stop icon 6dp
+         in a 12dp box), above the center of "More", in a 36dp touch area; the cell ends 4dp closer to its edge (T110). A cell
+         without the plugin icon shows a small one before the title, 22dp in a compact cell and 18dp in a narrow one, 2dp out
+         to the start so that its round edge looks level with the texts below (Q214, Q215, T112). -->
+    <dimen name="plugin_center_title_status_size">20dp</dimen>
+    <dimen name="plugin_center_title_stop_padding">4dp</dimen>
+    <dimen name="plugin_center_title_install_padding">2.5dp</dimen>
+    <dimen name="plugin_center_title_status_touch_size">36dp</dimen>
+    <dimen name="plugin_center_row_narrow_end_padding">4dp</dimen>
+    <dimen name="plugin_center_title_icon_size">22dp</dimen>
+    <dimen name="plugin_center_title_icon_size_narrow">18dp</dimen>
+    <dimen name="plugin_center_title_icon_shift">2dp</dimen>
+    <dimen name="plugin_center_title_icon_gap">6dp</dimen>
+    <!-- The "Update" pill is as high as its text plus this; a touch delegate makes its touch area this high (Q55). -->
+    <dimen name="plugin_center_update_button_padding_vertical">1dp</dimen>
+    <dimen name="plugin_center_update_button_touch_height">32dp</dimen>
+    <dimen name="plugin_center_update_button_min_width">48dp</dimen>
+    <!-- The badges of the title line and the description end 16dp from the row edge (row padding 8dp + these; the badges
+         have 2sp of their own padding), the two cells keep the 8dp (plugin-center P8, appendix A Q54). -->
+    <dimen name="plugin_center_row_badge_end_inset">6dp</dimen>
+    <dimen name="plugin_center_row_text_end_inset">8dp</dimen>
+    <dimen name="plugin_center_item_side_length">64dp</dimen>
+    <dimen name="plugin_center_item_icon_border_width">1dp</dimen>
+    <dimen name="content_inset">16dp</dimen>
+    <dimen name="divider_drawer_menu_group">1.5dp</dimen>
+    <dimen name="fab_margin">16dp</dimen>
+    <dimen name="floaty_window_offset">12dp</dimen>
+    <dimen name="console_title_bar_height">40dp</dimen>
+    <dimen name="console_resize_edge_width">10dp</dimen>
+    <dimen name="console_resize_grip_size">36dp</dimen>
+    <dimen name="github_avatar_border_width">1dp</dimen>
+    <dimen name="github_font_size_full_name">18sp</dimen>
+    <dimen name="github_font_size_full_name_compat">14sp</dimen>
+    <dimen name="github_font_size_nickname">15sp</dimen>
+    <dimen name="github_font_size_nickname_compat">12sp</dimen>
+    <dimen name="icon_developer_identifier_image_padding">5dp</dimen>
+    <dimen name="icon_developer_identifier_image_side_length">48dp</dimen>
+    <dimen name="icon_developer_identifier_image_side_length_compact">40dp</dimen>
+    <dimen name="layout_hierarchy_view_indent_step">5dp</dimen>
+    <dimen name="layout_hierarchy_view_row_icon_margin_end">4dp</dimen>
+    <dimen name="layout_hierarchy_view_row_icon_size">12dp</dimen>
+    <dimen name="padding_circular_menu_normal">5dp</dimen>
+    <dimen name="padding_circular_menu_recording">8dp</dimen>
+    <dimen name="script_and_folder_list_divider_left_margin">0dp</dimen>
+    <dimen name="script_and_folder_list_divider_right_margin">0dp</dimen>
+    <dimen name="snackbar_extra_spacing_horizontal">0dp</dimen>
+    <dimen name="snackbar_min_width">48dp</dimen>
+    <dimen name="snackbar_padding_horizontal">12dp</dimen>
+    <dimen name="snackbar_padding_vertical">14dp</dimen>
+    <dimen name="snackbar_text_size">14sp</dimen>
+    <dimen name="editor_title_text_size">19sp</dimen>
+    <dimen name="editor_title_text_size_double_line_ascii">19sp</dimen>
+    <dimen name="editor_title_text_size_double_line_non_ascii">16sp</dimen>
+    <dimen name="editor_title_text_size_triple_line_ascii">13sp</dimen>
+    <dimen name="editor_title_text_size_triple_line_non_ascii">11sp</dimen>
+    <dimen name="editor_title_min_text_size_single_line">16sp</dimen>
+    <dimen name="editor_title_min_text_size_double_line">13sp</dimen>
+    <dimen name="editor_title_min_text_size_triple_line">11sp</dimen>
+    <dimen name="editor_title_text_size_step">0.5sp</dimen>
+    <dimen name="main_title_text_size">20sp</dimen>
+    <dimen name="main_title_text_size_horizontal_with_subtitle">18sp</dimen>
+    <dimen name="main_subtitle_text_size">12sp</dimen>
+    <dimen name="textSize_item_property">14sp</dimen>
+    <dimen name="first_char_view_stroke_width">2dp</dimen>
+    <dimen name="toolbar_content_inset_start_with_navigation">64dp</dimen>
+    <dimen name="dimen_25dp">25dp</dimen>
+
+    <!-- Android Resources -->
+
+    <!-- Elevation when button is pressed -->
+    <dimen name="button_elevation_material">2dp</dimen>
+    <!-- Z translation to apply when button is pressed -->
+    <dimen name="button_pressed_z_material">4dp</dimen>
+    <!-- Dimensions for the translations of the default dialog animation. -->
+    <dimen name="popup_enter_animation_from_y_delta">20dp</dimen>
+    <dimen name="popup_exit_animation_to_y_delta">-10dp</dimen>
+    <dimen name="side_circular_menu_icon">42dp</dimen>
+
+    <!-- Material Dialogs -->
+    <dimen name="ref_md_dialog_frame_margin">24dp</dimen>
+    <dimen name="ref_md_listitem_margin_left">24dp</dimen>
+    <dimen name="ref_md_listitem_vertical_margin">12dp</dimen>
+    <dimen name="ref_md_listitem_textsize">16sp</dimen>
+    <dimen name="ref_md_listitem_height">48dp</dimen>
+    <dimen name="toolbar_menu_item_width">40dp</dimen>
+    <dimen name="build_progress_icon_size">24dp</dimen>
+    <dimen name="build_progress_icon_text_gap">12dp</dimen>
+    <dimen name="build_progress_icon_text_size">16sp</dimen>
+    <dimen name="build_progress_row_spacing">12dp</dimen>
+
+</resources>

@@ -1,0 +1,14 @@
+{
+  "assets": [],
+  "useFeatures": [],
+  "launchConfig": {
+    "logsVisible": false,
+    "splashVisible": true,
+    "slug": "Powered by AutoJs6"
+  },
+  "main": "main.js",
+  "name": "Vue2 + Vant (SFC)",
+  "packageName": "org.example.vue2_vant",
+  "versionCode": 1,
+  "versionName": "1.0.0"
+}

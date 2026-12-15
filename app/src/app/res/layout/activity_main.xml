@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.drawerlayout.widget.DrawerLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/drawer_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="org.autojs.autojs.ui.main.MainActivity">
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/app_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="true"
+            android:fitsSystemWindows="true"
+            app:theme="@style/AppTheme.AppBarOverlay">
+
+            <org.autojs.autojs.theme.widget.ThemeColorToolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                android:theme="@style/ToolBarStyle"
+                android:title="@string/app_name"
+                app:popupTheme="@style/PopupMenuTheme" />
+
+            <com.google.android.material.tabs.TabLayout
+                android:id="@+id/tab"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:tabGravity="fill"
+                app:tabMaxWidth="0dp"
+                app:tabMode="fixed" />
+
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <org.autojs.autojs.ui.pager.ScrollControllableViewPager
+            android:id="@+id/viewpager"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+
+        <!--
+            Not anchored to the pager: the button dodges snackbars (dodgeInsetEdges of FloatingActionButton.Behavior),
+            and an anchored view that dodges is moved back to its anchor and up again in every pre-draw of
+            CoordinatorLayout, so the home screen kept drawing frames while a snackbar such as the welcome was shown.
+            The pager always reaches the bottom of the layout, so the gravity and margins give the same position.
+            zh-CN: 不锚定在分页上: 按钮会躲避提示条 (FloatingActionButton.Behavior 的 dodgeInsetEdges), 而锚定且躲避的视图
+            在 CoordinatorLayout 每次 pre-draw 中都会被移回锚点再上移, 使主页在显示提示条 (如欢迎提示) 期间持续出帧.
+            分页总是延伸到布局底部, 因此按 gravity 与外边距放置的位置不变.
+        -->
+        <org.autojs.autojs.theme.widget.ThemeColorFloatingActionButton
+            android:id="@+id/fab"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|bottom"
+            android:layout_margin="16dp"
+            android:src="@drawable/ic_add_white_48dp"
+            app:layout_behavior="org.autojs.autojs.ui.widget.ScrollAwareFABBehavior"
+            android:alpha="0.9" />
+
+        <org.autojs.autojs.ui.main.FloatingActionMenu
+            android:id="@+id/floating_action_menu"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|bottom"
+            android:layout_margin="16dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:visibility="invisible"
+            app:layout_anchor="@id/viewpager"
+            app:layout_anchorGravity="bottom|end"/>
+
+        <org.autojs.autojs.ui.main.plugin.PluginFloatingActionMenu
+            android:id="@+id/plugin_floating_action_menu"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|bottom"
+            android:layout_margin="16dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:visibility="invisible"
+            app:layout_anchor="@id/viewpager"
+            app:layout_anchorGravity="bottom|end"/>
+
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/fragment_drawer"
+        android:name="org.autojs.autojs.ui.main.drawer.DrawerFragment"
+        android:layout_width="288dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        android:fitsSystemWindows="true"
+        tools:layout="@layout/fragment_drawer" />
+
+</androidx.drawerlayout.widget.DrawerLayout>
+

@@ -1,0 +1,247 @@
+{
+  "documentationModules": {
+    "global": [
+      "global"
+    ],
+    "species": [
+      "global"
+    ],
+    "isNullish": [
+      "global"
+    ],
+    "auto": [
+      "automator"
+    ],
+    "automator": [
+      "automator"
+    ],
+    "selector": [
+      "uiSelectorType",
+      "global"
+    ],
+    "Canvas": [
+      "canvas"
+    ],
+    "images": [
+      "image",
+      "imageWrapperType"
+    ],
+    "colors": [
+      "color",
+      "colorType",
+      "colorTable"
+    ],
+    "Color": [
+      "colorType",
+      "color"
+    ],
+    "Mathx": [
+      "mathx"
+    ],
+    "Arrayx": [
+      "arrayx"
+    ],
+    "Numberx": [
+      "numberx"
+    ],
+    "RootAutomator": [
+      "automator"
+    ],
+    "WebSocket": [
+      "webSocketType",
+      "web"
+    ],
+    "flow": [
+      "flow",
+      "flowType"
+    ],
+    "compose": [
+      "compose",
+      "composeComponents"
+    ],
+    "util": [
+      "util",
+      "versionType"
+    ],
+    "notice": [
+      "notice",
+      "noticeChannelOptionsType"
+    ],
+    "http": [
+      "http",
+      "httpResponseType",
+      "httpResponseBodyType"
+    ]
+  },
+  "internalExports": {
+    "__autojs6Tsx": "Compiler-generated TSX bridge, not a user script API.",
+    "__autojs6TsxFragment": "Compiler-generated TSX fragment token.",
+    "ui.__autojs6Tsx": "Internal alias of the compiler-generated TSX bridge.",
+    "ui.__autojs6TsxFragment": "Internal alias of the compiler fragment token.",
+    "events.__asEmitter__": "Internal event-emitter augmentation bridge.",
+    "http.__okhttp__": "Internal HTTP client bridge.",
+    "ui.__inflate__": "Internal UI inflater bridge.",
+    "ui.__widgets__": "Internal widget registry.",
+    "imgui.__pluginId": "Plugin package id that lets plugins.load return the host imgui module (Q123)."
+  },
+  "deferredNameGate": {
+    "camera": "3-Prism Camera P1.4 / P1.5: 文档 / d.ts / Ace 由 3-Prism Camera P5.1 补"
+  },
+  "standardExports": {
+    "toString": "Object.toString is implicit; not a TypeScript lexical global or standalone completion target."
+  },
+  "dynamicRegistrations": {},
+  "returnedObjectProbes": [
+    "threads.disposable.().blockedGet",
+    "threads.disposable.().blockedGetOrThrow",
+    "threads.disposable.().setAndNotify",
+    "Color.().argb",
+    "Color.().hsl",
+    "Color.().hsla",
+    "Color.().hsv",
+    "Color.().hsva",
+    "Color.().rgb",
+    "Color.().rgba",
+    "selector.().findOne",
+    "selector.().findOne.().text",
+    "selector.().findOne.().click",
+    "floaty.rawWindow.().close",
+    "floaty.rawWindow.().setPosition",
+    "wait.async",
+    "$media.playMusic",
+    "files.createIfNotExists",
+    "files.readAssets",
+    "files.getHumanReadableSize",
+    "files.formatSizeWithUnit",
+    "files.getSimplifiedPath",
+    "shell.spawn.().pid",
+    "shell.spawn.().command",
+    "shell.spawn.().mode",
+    "shell.spawn.().exitCode",
+    "shell.spawn.().isAlive",
+    "shell.spawn.().readLine",
+    "shell.spawn.().readErrorLine",
+    "shell.spawn.().write",
+    "shell.spawn.().writeLine",
+    "shell.spawn.().closeInput",
+    "shell.spawn.().waitFor",
+    "shell.spawn.().kill",
+    "shell.spawn.().getInputStream",
+    "shell.spawn.().getErrorStream",
+    "shell.spawn.().getOutputStream",
+    "shell.spawn.().on",
+    "shell.spawn.().addListener",
+    "shell.spawn.().once",
+    "shell.spawn.().prependListener",
+    "shell.spawn.().prependOnceListener",
+    "shell.spawn.().off",
+    "shell.spawn.().removeListener",
+    "shell.spawn.().removeAllListeners",
+    "shell.spawn.().listenerCount",
+    "shell.spawn.().toString",
+    "shizuku.spawn.().pid",
+    "shizuku.spawn.().command",
+    "shizuku.spawn.().mode",
+    "shizuku.spawn.().exitCode",
+    "shizuku.spawn.().isAlive",
+    "shizuku.spawn.().readLine",
+    "shizuku.spawn.().readErrorLine",
+    "shizuku.spawn.().write",
+    "shizuku.spawn.().writeLine",
+    "shizuku.spawn.().closeInput",
+    "shizuku.spawn.().waitFor",
+    "shizuku.spawn.().kill",
+    "shizuku.spawn.().getInputStream",
+    "shizuku.spawn.().getErrorStream",
+    "shizuku.spawn.().getOutputStream",
+    "shizuku.spawn.().on",
+    "shizuku.spawn.().addListener",
+    "shizuku.spawn.().once",
+    "shizuku.spawn.().prependListener",
+    "shizuku.spawn.().prependOnceListener",
+    "shizuku.spawn.().off",
+    "shizuku.spawn.().removeListener",
+    "shizuku.spawn.().removeAllListeners",
+    "shizuku.spawn.().listenerCount",
+    "shizuku.spawn.().toString",
+    "shell.().code",
+    "shell.().result",
+    "shell.().error",
+    "shell.().throwIfError",
+    "shell.().toJson",
+    "shell.().toString",
+    "shizuku.().code",
+    "shizuku.().result",
+    "shizuku.().error",
+    "shizuku.().throwIfError",
+    "shizuku.().toJson",
+    "shizuku.().toString"
+  ],
+  "languageRuntimes": {
+    "python": {
+      "repository": "AutoJs6-Plugin-Python-Runtime",
+      "kind": "python-package",
+      "source": "app/src/main/python/autojs6",
+      "page": "pythonRuntime",
+      "prefix": "autojs6.",
+      "stubs": {
+        "plugin": "docs/python/types/autojs6",
+        "ace": "tools/ace-lsp/python-worker/autojs6-stubs/autojs6"
+      }
+    },
+    "java": {
+      "repository": "AutoJs6-Plugin-Java-Runtime",
+      "kind": "jvm-entry-aar",
+      "source": "protocol/jvm-source-api.aar",
+      "entry": "org/autojs/plugin/jvmsource/api/AutoJsJvmEntry",
+      "page": "javaRuntime",
+      "prefix": "",
+      "hostApi": "plugin-api/jvm-source-api/src/main/java/org/autojs/plugin/jvmsource/api/JvmEntryApi.kt",
+      "stubs": {
+        "ace": "app/src/main/assets/java/autojs6/jvm-entry-api.jar",
+        "ace-index": "app/src/main/assets/editor/ace-builds-1.44.0/autojs6/indices/java.js"
+      }
+    },
+    "kotlin": {
+      "repository": "AutoJs6-Plugin-Kotlin-Runtime",
+      "kind": "jvm-entry-aar",
+      "source": "protocol/jvm-source-api.aar",
+      "entry": "org/autojs/plugin/jvmsource/api/AutoJsJvmEntry",
+      "page": "kotlinRuntime",
+      "prefix": "",
+      "hostApi": "plugin-api/jvm-source-api/src/main/java/org/autojs/plugin/jvmsource/api/JvmEntryApi.kt",
+      "stubs": {
+        "ace-index": "app/src/main/assets/editor/ace-builds-1.44.0/autojs6/indices/kotlin.js"
+      }
+    },
+    "lua": {
+      "repository": "AutoJs6-Plugin-Lua-Runtime",
+      "kind": "lua-module",
+      "source": "app/src/main/cpp/lua_runtime_jni.cpp",
+      "function": "install_autojs_module",
+      "page": "luaRuntime",
+      "prefix": "autojs.",
+      "stubs": {
+        "plugin": "docs/types/autojs.lua",
+        "ace": "app/src/main/assets/luals/autojs6/autojs.lua"
+      }
+    }
+  },
+  "pluginExports": {
+    "_note": "api-coverage P5.2c (roadmap appendix C Q75 (a)): contracts whose names scripts reach although no host module registers them one by one (plugin_exports.py). root is relative to the host checkout or absolute (rootEnvironment names a variable that overrides it); a missing root is skipped, and so are the comparisons that depend on its rows",
+    "compose": {
+      "kind": "compose-ui-catalog",
+      "plugin": "AutoJs6-Plugin-Three-Block-Compose",
+      "module": "compose",
+      "root": "plugin-api/compose-ui-api/src/main/java/org/autojs/plugin/compose/api",
+      "rootEnvironment": "AUTOJS6_COMPOSE_UI_API_ROOT"
+    },
+    "imgui": {
+      "kind": "dts-interfaces",
+      "plugin": "AutoJs6-Plugin-ImGui",
+      "file": "imgui.d.ts",
+      "root": "../AutoJs6-Plugin-ImGui/app/src/main/assets/types",
+      "rootEnvironment": "AUTOJS6_IMGUI_TYPES_ROOT"
+    }
+  }
+}

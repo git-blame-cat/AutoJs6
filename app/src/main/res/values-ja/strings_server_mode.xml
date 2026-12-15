@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_lan_discovery_failed">LAN 検出を開始できませんでした. サーバーモードは引き続き接続を待ち受けています: %1$s</string>
+    <string name="text_server_mode_previous_not_stopped">前回のサーバーを停止しています. しばらくしてから再試行してください.</string>
+</resources>

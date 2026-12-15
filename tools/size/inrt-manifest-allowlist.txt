@@ -1,0 +1,75 @@
+# Manifest allowlist of the inrt template (docs/inrt-slim/ROADMAP.md P0.3), read by tools/size/inrt_manifest_audit.py.
+# Line: `<kind> <fully qualified name> [actions=a,b] [if=<tag>] [ref=<label>]`; `[section]` starts a section, text after `#`
+# is a comment. kind is activity, activity-alias, service, receiver or provider; actions lists the intent-filter actions the
+# component may declare (none when omitted); if=<tag> marks a conditional declaration (a build option, D7).
+# Sections whose name starts with `extra` only label the known surplus components (research-04 A / B): they are reported
+# and fail the audit until they leave the template; remove the line in the same change that removes the declaration.
+# Every other section allows its components. A new component of main or of a library fails the audit until it gets a line.
+#
+# zh-CN: inrt 模板的清单允许名单 (docs/inrt-slim/ROADMAP.md P0.3), 由 tools/size/inrt_manifest_audit.py 读取.
+# 每行 `<类型> <完整类名> [actions=a,b] [if=<标记>] [ref=<标注>]`; `[段名]` 开始一段, `#` 之后为注释. actions 是组件可以
+# 声明的 intent-filter action (省略即不允许任何 action); if=<标记> 表示条件声明 (打包选项, D7). 段名以 `extra` 开头的段
+# 只给已知的多余组件 (research-04 A / B) 加标注: 它们照样列出并判失败, 直到离开模板; 移走声明的同一个改动里删掉对应行.
+# 其余各段的组件都允许. main 或依赖库新增的组件在加入本名单之前审计不通过.
+
+[keep: script backends (research-04 C)]
+activity org.autojs.autojs.execution.ScriptExecuteActivity
+activity org.autojs.autojs.core.permission.PermissionRequestActivity
+activity org.autojs.autojs.core.activity.StartForResultActivity
+service org.autojs.autojs.ui.enhancedfloaty.FloatyService
+service org.autojs.autojs.external.foreground.AppForegroundService
+service org.autojs.autojs.core.media.ScriptMusicService
+service org.autojs.autojs.core.image.capture.ScreenCapturerForegroundService
+service org.autojs.autojs.engine.NodeAudioRecordingService
+service org.autojs.autojs.engine.NodeBridgeEngineDispatchService
+service org.autojs.autojs.engine.NodeBridgeRhinoExecutionService
+service org.autojs.autojs.engine.NodeBridgeUiDispatchService
+service org.autojs.autojs.engine.RuntimeWebMediaService
+activity org.autojs.autojs.engine.NodeBridgeUiActivity
+activity org.autojs.autojs.engine.NodeDialogActivity
+activity org.autojs.autojs.engine.RuntimeComposeActivity
+activity org.autojs.autojs.engine.RuntimeInteropActivity
+activity org.autojs.autojs.engine.RuntimeWebActionActivity
+provider org.autojs.autojs.deviceid.DeviceIdProvider
+receiver org.autojs.autojs.timing.TaskReceiver actions=org.autojs.autojs.action.task
+receiver org.autojs.autojs.timing.TimedTaskAlarmReceiver
+receiver org.autojs.autojs.timing.BootCompletedReceiver actions=android.intent.action.BOOT_COMPLETED,android.intent.action.LOCKED_BOOT_COMPLETED
+receiver org.autojs.autojs.external.receiver.StaticBroadcastReceiver actions=android.intent.action.ACTION_BATTERY_CHANGED,android.intent.action.ACTION_POWER_CONNECTED,android.intent.action.ACTION_POWER_DISCONNECTED,android.intent.action.ACTION_SHUTDOWN,android.intent.action.BOOT_COMPLETED,android.intent.action.DATE_CHANGED,android.intent.action.DREAMING_STARTED,android.intent.action.DREAMING_STOPPED,android.intent.action.HEADSET_PLUG,android.intent.action.INPUT_METHOD_CHANGED,android.intent.action.LOCALE_CHANGED,android.intent.action.MEDIA_BUTTON,android.intent.action.MEDIA_CHECKING,android.intent.action.MEDIA_MOUNTED,android.intent.action.PACKAGE_ADDED,android.intent.action.PACKAGE_CHANGED,android.intent.action.PACKAGE_DATA_CLEARED,android.intent.action.PACKAGE_FIRST_LAUNCH,android.intent.action.PACKAGE_REMOVED,android.intent.action.PACKAGE_RESTARTED,android.intent.action.PROVIDER_CHANGED,android.intent.action.QUICKBOOT_POWERON,android.intent.action.TIMEZONE_CHANGED,android.intent.action.TIME_SET,android.intent.action.UID_REMOVED,android.intent.action.USER_PRESENT,android.intent.action.USER_UNLOCKED,android.intent.action.WALLPAPER_CHANGED,android.net.conn.CONNECTIVITY_CHANGE
+
+[keep: packaged app entries (research-04 C)]
+activity org.autojs.autojs.inrt.SplashActivity actions=android.intent.action.MAIN
+activity org.autojs.autojs.inrt.LogActivity
+activity org.autojs.autojs.inrt.SettingsActivity
+receiver org.autojs.autojs.inrt.InrtBootCompletedReceiver actions=android.intent.action.BOOT_COMPLETED,android.intent.action.LOCKED_BOOT_COMPLETED,android.intent.action.USER_UNLOCKED
+receiver org.autojs.autojs.inrt.InrtPackageReplacedReceiver actions=android.intent.action.MY_PACKAGE_REPLACED
+
+[conditional: services the build page can leave out (D7, roadmap P1.5)]
+service org.autojs.autojs.core.accessibility.AccessibilityServiceUsher actions=android.accessibilityservice.AccessibilityService if=accessibility
+service org.autojs.autojs.core.notification.NotificationListenerService actions=android.service.notification.NotificationListenerService if=notification-listener
+
+[keep: research-04 D kept after the review of roadmap P1.4 (evidence p1.4-component-review-20261118.md)]
+activity org.autojs.autojs.ui.error.CrashReportActivity
+activity org.autojs.autojs.ui.error.ErrorDialogActivity
+
+[library: components merged from dependencies]
+service androidx.appcompat.app.AppLocalesMetadataHolderService
+provider androidx.core.content.FileProvider
+provider androidx.startup.InitializationProvider
+receiver androidx.profileinstaller.ProfileInstallReceiver actions=androidx.profileinstaller.action.BENCHMARK_OPERATION,androidx.profileinstaller.action.INSTALL_PROFILE,androidx.profileinstaller.action.SAVE_PROFILE,androidx.profileinstaller.action.SKIP_FILE
+service androidx.room.MultiInstanceInvalidationService
+receiver androidx.work.impl.background.systemalarm.RescheduleReceiver actions=android.intent.action.BOOT_COMPLETED
+service androidx.work.impl.background.systemjob.SystemJobService
+receiver androidx.work.impl.diagnostics.DiagnosticsReceiver actions=androidx.work.diagnostics.REQUEST_DIAGNOSTICS
+service androidx.work.impl.foreground.SystemForegroundService
+receiver androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver
+receiver com.evernote.android.job.JobBootReceiver actions=android.intent.action.BOOT_COMPLETED,android.intent.action.MY_PACKAGE_REPLACED,android.intent.action.QUICKBOOT_POWERON,com.htc.intent.action.QUICKBOOT_POWERON
+service com.evernote.android.job.JobRescheduleService
+receiver com.evernote.android.job.v14.PlatformAlarmReceiver actions=com.evernote.android.job.v14.RUN_JOB,net.vrallev.android.job.v14.RUN_JOB
+service com.evernote.android.job.v14.PlatformAlarmService
+service com.evernote.android.job.v14.PlatformAlarmServiceExact
+service com.evernote.android.job.v21.PlatformJobService
+service org.eclipse.paho.android.service.MqttService
+provider rikka.shizuku.ShizukuProvider
+
+[review: library components that look host-only (found by P0.3, not in research-04; P1.4: kept until roadmap P6.6)]
+activity com.journeyapps.barcodescanner.CaptureActivity  # zxing-android-embedded, the scanner of ui.qrcode. zh-CN: 宿主 ui.qrcode 的扫码页

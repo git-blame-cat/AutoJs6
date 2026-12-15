@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "source_language": "zh-Hans",
+  "reviewed_content_sha256": {
+    "zh-Hans": "bf7caae3b0082beddd7c7fbd306dd5e83640d9d6a1d79ccd30bb5a9bac3d9887",
+    "zh-Hant-HK": "31b45a45a56999d549c825734cb186e9b705512087924dc98cfb837eabb810bc",
+    "zh-Hant-TW": "59e7eb46ad3e3447f48e842641af571b8f004633616f36a72b37d4df1352974c",
+    "en": "c188629dba9d21f6b9ca192089e3ffeefaba917e9bf55da17bf4caf4a859521d",
+    "fr": "8149883b9247126c605b17c1c84cb9bc75dfa204354542491540493ea63d68cd",
+    "es": "4c97eca538d1472fdd877d7a70ada7e7adc83f2cb456093cc70f9c906e462dc8",
+    "ja": "b991c110f25c67b6f68bbbe1323bf078bc45ff2506b55722f694a4bfb76f6edc",
+    "ko": "e82fb560a00db0ca6618c5955a0603e748afcf6e472dfdf6cb65bb283e0deddc",
+    "ru": "2963d06641ec38427df0a2f6578a5a4491dae696f1523d4944656d0ceeb29672",
+    "ar": "14fdd9a74c220811ece9747b2606b77ece79656e5b1c37f9564488b701c31146"
+  }
+}

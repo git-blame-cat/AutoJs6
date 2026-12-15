@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_pdf_plugin_unavailable">3-Paper PDF プラグインを利用できません. プラグインセンターでインストール, 有効化または更新してから再試行してください.</string>
+    <string name="error_pdf_plugin_version_required">3-Paper PDF %1$s 以降が必要です. プラグインセンターで更新してから再試行してください.</string>
+</resources>

@@ -1,0 +1,242 @@
+# Static reference guard whitelist (docs/memory/ROADMAP.md T7 / T8, P4.3; docs/memory-phase2/ROADMAP.md T7, P4.1)
+#
+# Read by app/src/test/java/org/autojs/autojs/memory/StaticReferenceGuardTest.kt (part of :app:testAppDebugUnitTest).
+# Every process-level reference the guard finds in app/src/main/java and app/src/app/java needs a line here with a reason:
+#   field   a Java static field or a Kotlin object / companion object / top-level property whose type mentions
+#           ScriptRuntime, ScriptEngine, a Rhino Scriptable or Context, Activity, View, Fragment, Dialog, an Android
+#           Context, a ServiceConnection / Binder or an AIDL interface and is not a WeakReference / SoftReference; or a
+#           process-level map / set / list / array in a script package (engine/ and core/plugin/ included) or typed with
+#           threads, loopers, listeners, windows, images, engines or class loaders
+#           (sections (a) and (c) of tools/memory/static_audit.py)
+#   call    a file that calls registerReceiver / bindService / addIdleHandler / Looper.prepare or creates a WebView
+#   manual  an appendix B.1 entry the text scan does not report (instance fields of process singletons, event buses);
+#           written by hand, the test only checks that the file still declares the name
+#
+# Columns: kind | path under org/autojs/autojs/ | name | detail | reason | note. The first four columns of field and
+# call lines are generated. After adding, removing or retyping such a reference run
+#     py -3.12 -I tools/memory/static_audit.py --guard
+# It keeps the reason and note of every existing key, drops keys that are gone and adds new keys with the reason TODO;
+# then replace TODO with a reason and a note (what the reference holds, who releases it). A WeakReference or a cleanup
+# per runtime / owner id (ROADMAP T7) is preferred over a new line.
+#
+# Reasons:
+#   process  process-level by design: holds the Application, process singletons or data that outlive every script
+#   table    constant, function or class table filled once; holds no script, Rhino or UI instance
+#   weak     keys (WeakHashMap) or values (WeakReference) are weak; the note says what the strong side holds. For a
+#            weak-key map or registry the note also says "values do not reference the key": a WeakHashMap holds its
+#            values strongly, and a value that references its key keeps both forever (H29); such a map takes another
+#            reason (owner when its entries are removed as the key's owner ends)
+#   owner    entries are removed per runtime / owner id when the owner ends (gate scenario in the note)
+#   paired   (call) the release call is in the same file
+#   page     page / UI lifetime outside the script path, covered by the P4.5 LeakCanary audit
+#   exempt   a text scan false positive: not a process-level field, or not a registration (the note says why)
+#   p1 / p2 / p3
+#            transitional (docs/memory-phase2/ROADMAP.md P4.1): checked by phase P1 / P2 / P3 of that roadmap; the note
+#            names the suspect's C number of its section 1.3, and the phase replaces the reason with a final one once
+#            it has checked that suspect
+
+# Process-level fields
+
+field | AppHostUi.kt | homeActivity | kotlin object; strong; Activity | table | getter returning the MainActivity class object, no instance; app flavor HostUi delegate (inrt-slim P4.1), scanned with app/src/app/java since P4.3
+field | app/GlobalAppContext.java | sApplicationContext | java static; strong; AndroidContext | process | the Application context and the main thread Handler (B.1)
+field | core/accessibility/AccessibilityService.kt | registry | kotlin object; registry; - | process | bound service instance, operational flag and state listeners of process-level owners; script callbacks are on eventBus (manual line)
+field | core/accessibility/codegen/features/FeatureSchema.kt | familiesByVersion | kotlin object; registry; - | table | locate plan families per feature schema version
+field | core/accessibility/inspector/KeywordFilter.kt | DEFAULT | kotlin object; registry; - | table | default keyword properties of the layout inspector
+field | core/automator/pick/CompassParser.kt | rules | kotlin object; registry; - | table | compass syntax: regex to step parser functions
+field | core/automator/pick/PickResultType.kt | groups | kotlin object; registry; - | table | result type groups
+field | core/automator/pick/PickResultType.kt | symbols | kotlin object; registry; - | table | symbol to result type
+field | core/automator/selector/SelectorRegistry.kt | byName | kotlin object; registry; - | table | selector definitions by name, filled once
+field | core/automator/selector/SelectorRegistry.kt | entries | kotlin object; registry; - | table | selector definitions, filled once
+field | core/console/ConsoleImpl.kt | sShowingConsoles | kotlin object; registry; - | owner | consoles whose floating window is showing, removed when hidden; with exitOnClose the CONSOLE stage hides it (gate S14, registries count), without it the window stays for the user to read and close (by design) (B.1)
+field | core/debug/DebugExternalParent.kt | bound | kotlin object; registry; - | owner | runtime execution id of a Node.js debug launch -> its DebugExternalParent (frontend and options for the Rhino children, held child targets); close() removes the entry when the Node.js target exits, is detached or its session closes (3-Probe Q99 B); no script, Rhino or UI object of the parent itself
+field | core/image/ImageWrapper.kt | mediaImages | kotlin object; weak-key registry; - | weak | newSetFromMap(WeakHashMap) of acquired media Images; their count is gate item T1 (g); values do not reference the key (Boolean.TRUE)
+field | core/looper/LooperHelper.java | sLoopers | java static; weak-key registry; - | weak | Thread -> WeakReference<Looper>, keys and values weak since P1.1 (a2ee7eb03, H1); values do not reference the key (the Looper, which holds its thread, is held weakly)
+field | core/looper/TimerThread.kt | sTimerMap | kotlin object; weak-key registry; - | weak | WeakHashMap<Thread, WeakReference<Timer>> (B.1); values do not reference the key (the Timer is held weakly)
+field | core/permission/PermissionRequestActivity.java | sListeners | java static; registry; - | owner | request id -> Listener of one microphone permission request (3-Slate Studio Q123 (b)): two CountDownLatch of the waiting MicrophonePermissionGate call, no script, Rhino or UI object; removed on the permission result, on the activity's final onDestroy, or by the gate's withdraw (no window within 5 s, cancel, interrupt; MicrophonePermissionGateTest)
+field | core/plugin/PluginAutoWake.kt | blockingLocks | kotlin object; registry; - | process | package name -> ReentrantLock, one wake at a time for the worker-thread retry (retryRefusedBindBlocking; a ReentrantLock since issues D26, tryLock tells a call that waited for another wake); never removed (kept after an uninstall), string keys and locks only, no session (C19)
+field | core/plugin/PluginAutoWake.kt | locks | kotlin object; registry; - | process | package name -> Mutex, one wake at a time; never removed (kept after an uninstall), string keys and locks only, no session (C19)
+field | core/plugin/PluginAutoWake.kt | wakeCounts | kotlin object; registry; - | process | package name -> wake attempt counter; never removed, string keys and counters only, no session (C19)
+field | core/plugin/PluginDiscoveryCache.kt | shared | kotlin object; registry; - | process | the process-wide discovery cache: (action, package, service) -> PluginInfo with the package identity (versionCode, lastUpdateTime); no session, Binder or Context
+field | core/plugin/ai/AiProviderDiscovery.kt | entries | kotlin object; registry; - | exempt | instance property of AiProviderDiscoverySourceResult.Completed; the bodiless object WrongAction before the class makes the scan read the class body as an object body
+field | core/plugin/ai/AiProviderDiscovery.kt | evaluations | kotlin object; registry; - | exempt | instance property of AiProviderDiscoveryResult.Completed; the bodiless object WrongAction before the class makes the scan read the class body as an object body
+field | core/plugin/ai/AiProviderSelectionPolicy.kt | evaluations | kotlin object; registry; - | exempt | instance property of AiProviderSelectionResult.NoMatch; the bodiless object Disabled before the class makes the scan read the class body as an object body
+field | core/plugin/alarm/AlarmEventHub.kt | appContext | kotlin object; strong; AndroidContext | process | Application context the alarm event hub re-registers its plugin callback with after the plugin process died
+field | core/plugin/alarm/AlarmEventHub.kt | registry | kotlin object; registry; - | owner | live alarm listeners: id -> event set and sink; AlarmListenerHandle.close() removes the entry (the last one also unregisters the plugin callback and releases its binding), and the script layer (3-Chime Alarm P1.4) owns each handle in the RuntimeResourceScope of its script, so a script that ends without off still leaves
+field | core/plugin/barcode/BarcodePluginHost.kt | connectionPool | kotlin object; registry; - | process | pooled bindings to the Barcode plugin service, unbound when idle (unbindService in the same file)
+field | core/plugin/center/InstalledPluginMetadataStore.kt | memoryEntries | kotlin object; registry; - | process | in-memory copy of the installed plugin metadata (package name -> version, update time, language); strings and numbers only
+field | core/plugin/center/PluginAbiChooserDialog.kt | startDownload | kotlin object; strong; AndroidContext | table | the function that starts downloading the package chosen in "Choose ABI to download and install" (docs/feedback-680/ROADMAP.md P31.2); the default captures nothing and the Context is a parameter, no Activity, script or Rhino object; PluginAbiChooserDeviceTest swaps it and restores it in finally
+field | core/plugin/center/PluginCenterProcessLogger.kt | lines | kotlin object; registry; - | process | the last MAX_LINES (300) plugin center log lines; bounded, strings only
+field | core/plugin/center/PluginCenterServiceHosts.kt | hosts | kotlin object; registry; - | process | service action -> plugin service host of the app flavor, registered once by FlavorRegistrations.install (the Explorer Action host, docs/inrt-slim/ROADMAP.md P6.14, D36); stateless host objects, no Context, Binder or session; empty in packaged apps
+field | core/plugin/center/PluginLauncherIconController.kt | pending | kotlin object; registry; - | process | package name -> launcher icon update Job; the job removes its entry when it completes
+field | core/plugin/center/PluginSettingsEntryResolver.kt | officialContracts | kotlin object; registry; - | process | immutable table built once: two official package names -> settings action and permission strings (docs/feedback-680/ROADMAP.md D15, P12.1); holds no runtime, context or binder
+field | core/plugin/center/PluginStateChangeRegistry.kt | listeners | kotlin object; registry; - | process | plugin state callbacks of process singletons (the four plugin state monitors, McpServerTool, ThreeStoveAgentConnectionOwner, DebugAdapterOwner); ComposeUiPluginHost and PythonRuntimeClient remove theirs
+field | core/plugin/center/wizard/PluginInstallWizardCatalog.kt | entries | kotlin object; registry; - | table | constant catalog of the install wizard entries, built once
+field | core/plugin/center/wizard/PluginInstallWizardCatalog.kt | entriesByPackage | kotlin object; registry; - | table | the catalog entries indexed by package name, built once
+field | core/plugin/compose/ComposeUiPluginLoader.kt | codeCache | kotlin object; registry; - | process | plugin package identity -> loaded plugin code (ClassLoader and JNI libraries); invalidatePackage prunes old identities on host refresh, no script runtime
+field | core/plugin/debug/DebugBrokerErrors.kt | RENAMED | kotlin object; registry; - | table | constant map from core debug errors to contract error codes, filled once; scanned with app/src/app/java since inrt-slim P4.3
+field | core/plugin/docs/OfflineDocsPluginHost.kt | verifiedContentCache | kotlin object; registry; - | process | verified docs inventory of the installed Offline Docs plugin, stored only while current (putIfCurrent); no session
+field | core/plugin/docs/OfflineDocsPluginStateMonitor.kt | appContext | kotlin object; strong; AndroidContext | process | Application context of a process-level plugin state monitor
+field | core/plugin/docs/OfflineDocsPluginStateMonitor.kt | listeners | kotlin object; registry; - | page | callback of DocumentationPageController, removed when the page is destroyed; P4.5 LeakCanary audit
+field | core/plugin/editor/AceEditorPluginStateMonitor.kt | appContext | kotlin object; strong; AndroidContext | process | Application context of a process-level plugin state monitor
+field | core/plugin/editor/AceEditorPluginStateMonitor.kt | listeners | kotlin object; registry; - | page | callbacks of EditorView, the settings pages and dialogs (removed on destroy) and EditorEnginePreferences (application context); P4.5 LeakCanary audit
+field | core/plugin/explorer/output/ExplorerActionOutputCoordinator.kt | stores | kotlin object; registry; - | process | application package name -> output transaction store (journal under noBackupFilesDir); one entry per process
+field | core/plugin/explorer/output/ExplorerActionOutputPipeSessions.kt | sessions | kotlin object; registry; - | process | pipe sessions by transaction id, removed when the transaction ends
+field | core/plugin/guide/MissingPluginGuide.kt | tags | kotlin object; weak-key registry; - | weak | synchronized WeakHashMap<Throwable, List<Plugin>>: the plugins a "plugin not installed" error names, read when the script run fails (feedback-680 P5.1); values do not reference the key (package names and titles only)
+field | core/plugin/javapackage/JavaPackageUsageScanner.kt | PATTERNS | kotlin object; registry; - | table | constant regular expressions of the ENTRIES prefixes, built once from strings for the APK builder scan (Java Libraries P2.1); no script runtime
+field | core/plugin/javapackage/PluginJavaPackageCatalog.kt | ENTRIES | kotlin object; registry; - | table | constant catalog of the Java packages official plugins export (prefix, plugin package, engine, title, minimum version); strings only
+field | core/plugin/javapackage/PluginJavaPackageCatalog.kt | HOST_ONLY | kotlin object; registry; - | table | constant catalog of the Java packages of libraries packaged apps do not include (inrt-slim D43 / D44: prefix, library, optional alternative text resource id and English); strings and ints only
+field | core/plugin/javapackage/PluginJavaPackageCatalog.kt | RETIRED | kotlin object; registry; - | table | constant catalog of the Java packages of libraries removed in 6.8.0 (prefix, library, replacing modules and plugin titles); strings only
+field | core/plugin/javapackage/PluginJavaPackageCatalog.kt | byPrefix | kotlin object; registry; - | table | constant index of ENTRIES, RETIRED and HOST_ONLY by package prefix; strings only
+field | core/plugin/javapackage/PluginJavaPackages.kt | classLoaders | kotlin object; registry; - | process | plugin package name -> PathClassLoader of its installed version (boot parent, no script runtime); replaced when the version changes and removed when the plugin is uninstalled, at most one per catalog plugin; in a packaged app also "packaged:" + plugin package name -> DexClassLoader of the payload it carries (Java Libraries P2.2), kept for the process
+field | core/plugin/javapackage/PluginJavaPackages.kt | loaded | kotlin object; registry; - | process | plugin package name -> state built from the PackageManager and the Plugin Center stores, with its class loader; removed by the package broadcasts and PluginStateChangeRegistry, no script runtime
+field | core/plugin/javapackage/PluginJavaPackages.kt | misses | kotlin object; registry; - | process | the latest catalog class names no class was found for (at most 32 strings, oldest dropped first), read by the guidance when a script fails; no script runtime
+field | core/plugin/jvm/AndroidJvmSourceArtifactStore.kt | ACTIVE_ROOTS | kotlin object; registry; - | process | paths of the JVM source roots in use; added when a root opens and removed when it closes, strings only
+field | core/plugin/mcp/McpServerUiState.kt | idleGuidance | kotlin object; registry; - | table | constant set of enum UI states
+field | core/plugin/ocr/OcrPluginHost.kt | connectionPool | kotlin object; registry; - | process | pooled bindings to the OCR plugin service, unbound when idle (unbindService in the same file)
+field | core/plugin/python/PythonLongRunningExecution.kt | records | kotlin object; registry; - | owner | token -> record (controller, stop callback) of a long-running Python execution; PythonLongRunningExecutionController.close() removes it from the finally of PythonRuntimeClient.Execution.run and from cancel() (also when PythonPluginScriptEngine refuses a second execution), start() unregisters it when the foreground service fails; abnormal paths checked in P3.2 (C12), counted by PY1-PY5 through bridgeCounts (no gate scenario starts a long run: it needs a foreground user launch)
+field | core/plugin/python/PythonRuntimeExecutionQueue.kt | queue | kotlin object; registry; - | process | process-wide FIFO admission queue of the Python provider; tickets only, no script objects
+field | core/plugin/python/PythonRuntimeProviderSelectionPolicy.kt | evaluations | kotlin object; registry; - | exempt | instance field of PythonRuntimeProviderSelectionResult.NoMatch; the scan sees the preceding data object Disabled as its scope
+field | core/plugin/screencolorpicker/ScreenColorPickerPluginStateMonitor.kt | appContext | kotlin object; strong; AndroidContext | process | Application context of a process-level plugin state monitor
+field | core/plugin/screencolorpicker/ScreenColorPickerPluginStateMonitor.kt | listeners | kotlin object; registry; - | page | callback of DrawerFragment, removed when its view is destroyed; P4.5 LeakCanary audit
+field | core/plugin/terminal/TerminalPluginStateMonitor.kt | appContext | kotlin object; strong; AndroidContext | process | Application context of a process-level plugin state monitor
+field | core/plugin/terminal/TerminalPluginStateMonitor.kt | listeners | kotlin object; registry; - | page | callback of DrawerFragment, removed when its view is destroyed; P4.5 LeakCanary audit
+field | core/plugin/tool/PluginToolRegistry.kt | catalogs | kotlin object; registry; - | process | provider key -> parsed tool catalog with the package identity; replaced on refresh, no session or Binder
+field | core/plugin/tool/PluginToolRegistry.kt | providers | kotlin object; registry; - | exempt | computed property (get() = snapshot.get()) without a backing field
+field | core/plugin/tool/PluginToolRegistry.kt | tools | kotlin object; registry; - | exempt | computed property over the provider snapshot without a backing field
+field | core/plugin/typescript/TypeScriptCompilerPluginClient.kt | cacheStores | kotlin object; registry; - | process | cache directory path -> persistent compilation cache; one entry per process (the application cache directory)
+field | core/plugin/xlsx/XlsxOdsSupport.kt | peers | kotlin object; registry; - | process | package name -> installed package identity (version code, update time) and the XlsxPeer negotiated with that 3-Tally Sheet package (contract version and format capabilities, plain data); one entry per installed package, replaced on each negotiation and dropped once the installed identity changes; holds no script, Rhino or UI instance
+field | core/pref/Pref.kt | globalAppContext | kotlin object; strong; AndroidContext | process | the Application context
+field | core/pref/data/SettingsDataCapture.kt | shortcutReader | kotlin object; strong; AndroidContext | table | the shortcut backup reader the app flavor registers once in FlavorRegistrations.install (docs/inrt-slim/ROADMAP.md P4.2); the Context is its parameter, it holds none; null in packaged apps
+field | core/pref/store/SettingsStores.kt | changeListeners | kotlin object; registry; - | process | settings change listeners; addChangeListener returns an AutoCloseable that removes the listener
+field | core/record/accessibility/AccessibilityActionConverter.java | CONVERTER_MAP | java static; registry; - | table | accessibility event type to script converter, filled once
+field | core/ui/attribute/ViewAttributesFactory.kt | sViewAttributesCreators | kotlin object; strong collection; View | table | View class to attribute creator; holds classes, no View instance
+field | core/ui/inflater/AndroidAttributeSetters.kt | SPECIAL | kotlin object; strong collection; View | table | attribute name to setter function; holds no View instance
+field | core/ui/inflater/AndroidLayoutParamRules.kt | SPECIAL | kotlin object; strong collection; View | table | layout param attribute name to setter function; holds no View instance
+field | core/ui/inflater/AndroidLayoutParamRules.kt | gridCells | kotlin object; weak-key map; View | weak | WeakHashMap<View, GridCell>; values do not reference the key (GridCell holds ints and floats only)
+field | core/web/WebSocket.kt | instances | kotlin object; registry; - | owner | WeakReference list of WebSockets; closed and cleared entries are pruned at the WEBSOCKETS stage (P1.3.4; gate S10, registries count) (B.1)
+field | engine/NodeAudioRecorder.kt | entries | kotlin object; registry; - | owner | NodeAudioRecordingService.entries: id -> recording entry; removed on release or failure and cleared in onDestroy (ND12, C3)
+field | engine/NodeBridgeEngineDispatchService.kt | registeredExecutions | kotlin object; registry; - | process | Node bridge dispatches by token, bounded (MAX_REGISTERED_DISPATCHES), removed when the execution ends
+field | engine/NodeBridgePluginFamilyStatus.kt | families | kotlin object; registry; - | table | constant list of the bridge plugin families
+field | engine/NodeBridgeProviderRegistry.kt | definitions | kotlin object; registry; - | table | constant list of the Node bridge provider definitions
+field | engine/NodeBridgeProviderRegistry.kt | definitionsById | kotlin object; registry; - | table | the provider definitions indexed by id, built once
+field | engine/NodeBridgeUiProvider.kt | sessions | kotlin object; registry; - | process | Node bridge UI sessions by id, removed on close; closeAll clears them
+field | engine/NodeCapabilityBrokerPolicy.kt | declarationsByKey | kotlin object; registry; - | table | the operation declarations indexed by key, built once (lazy)
+field | engine/NodeCapabilityBrokerPolicy.kt | operationDeclarations | kotlin object; registry; - | table | constant operation declarations of the capability broker, built once (lazy)
+field | engine/NodeDialogs.kt | sessions | kotlin object; registry; - | process | Node dialog sessions by id, removed when the dialog ends, cancelled per scope
+field | engine/NodeJsRuntimePluginBridge.kt | activeModuleSourceProviders | kotlin object; strong collection; Binder | owner | execution id -> module source provider Binder of a running Node script; removed in the request's finally (also reached on a forced stop and a dead plugin process) and in cancelScript (ND1 / ND4, C2)
+field | engine/NodeJsRuntimePluginHost.kt | connectionPool | kotlin object; registry; - | process | pooled bindings to the Node.js runtime plugin (unbindService in the same file)
+field | engine/NodeJsRuntimePluginHost.kt | executionRegistry | kotlin object; registry; - | process | reservations of Node.js executions, released when they end
+field | engine/NodeJsRuntimePluginHost.kt | observerContext | kotlin object; strong; AndroidContext | process | Application context of the package observer
+field | engine/NodeMediaStore.kt | COLUMNS | kotlin object; registry; - | table | constant column list of the media store queries
+field | engine/RuntimeAgentProvider.kt | sessions | kotlin object; strong collection; Binder | owner | delegated clients hold only Application context and JVM run observers; dispose, Binder death and access revocation remove the entry and close its bridge
+field | engine/RuntimeComposeBridge.kt | sessions | kotlin object; registry; - | owner | RuntimeComposeActivity.sessions: id -> Session (Activity and view tree); removed by Session.close, called on close, on provider destroy and when the Activity is destroyed (ND6, C17)
+field | engine/RuntimeUiInterop.kt | windows | kotlin object; registry; - | owner | RuntimeInteropActivity.windows: id -> Window (Activity and view tree); removed by Window.close, called on close, on provider destroy and when the Activity is destroyed (ND7a-c, C17)
+field | engine/RuntimeViewAttributes.kt | declarations | kotlin object; weak-key map; View | weak | WeakHashMap<View, JSONObject>; values do not reference the key (JSON only)
+field | engine/RuntimeWebActionActivity.kt | actions | kotlin object; registry; - | owner | Node bridge web action sessions by request id, removed when the action ends or fails; hold no Rhino runtime (B.1)
+field | engine/RuntimeWebActionActivity.kt | captures | kotlin object; registry; - | owner | Node bridge captured files by uri, removed and deleted when granted, released or discarded (B.1)
+field | engine/RuntimeWebActionActivity.kt | grants | kotlin object; registry; - | owner | Node bridge permission grants by uri, removed when released (B.1)
+field | engine/RuntimeWebLocalDownloads.kt | active | kotlin object; registry; - | owner | Node bridge download jobs by id, removed with their file leases when the job ends (B.1)
+field | engine/RuntimeWebMediaService.kt | entries | kotlin object; registry; - | owner | Node bridge media sessions by id, removed by the session's Closeable or with their owner; all cleared when the service is destroyed (B.1)
+field | engine/module/PluginModuleScriptProvider.kt | scripts | kotlin object; registry; - | process | compiled module scripts of the Bundled Libraries plugin (soft values), shared by every runtime like the asset modules; keyed by plugin version, older versions dropped when a newer one compiles; no scope (augment P4.3)
+field | engine/module/ProcessWideAssetModuleScriptProvider.kt | bootstrapScripts | kotlin object; registry; - | process | compiled bootstrap scripts of the host APK assets, shared by every runtime; bounded by the assets, no scope
+field | engine/module/ProcessWideAssetModuleScriptProvider.kt | softModuleScripts | kotlin top-level; registry; - | process | compiled module scripts of the host APK assets (soft values), shared by every runtime; bounded by the assets, no scope
+field | lang/ThreadCompat.java | interruptedThreads | java static; weak-key registry; - | weak | weak-key set of interrupted threads; values do not reference the key (Boolean.TRUE)
+field | model/explorer/PrivilegedExternalFiles.kt | sessions | kotlin object; registry; - | process | read-only file grants for external viewers, bounded (MAX_TOKENS), revoked on release
+field | model/script/Scripts.kt | globalAppContext | kotlin object; strong; AndroidContext | process | the Application context
+field | permission/LocalNetworkPermission.kt | pending | kotlin object; weak-key map; Activity | owner | WeakHashMap<FragmentActivity, PendingRequest>: the request's dialog and callbacks can reference the Activity, so values may reference the key; removed when the request completes and on the Activity's ON_DESTROY (PendingRequest.onDestroy, observer added with the request; Q45)
+field | permission/PostNotificationsPermission.kt | postNotificationsResultCallbackCache | kotlin object; weak-key map; Activity | owner | WeakHashMap<FragmentActivity, (Boolean) -> Unit>: the one-shot callback can capture its Activity, so values may reference the key; removed when delivered and on the Activity's ON_DESTROY by the observer of Permissions.registerRequestMultiplePermissionsLauncher (db65bfec4, H29; P4.5.1 LeakCanary settings walk)
+field | permission/ShizukuAccessRequest.kt | backendFactory | kotlin object; strong; AndroidContext | table | the constructor of the Shizuku backend as a function reference (P14.1 of docs/multi-column), replaced by device tests only; the backend it creates holds the context weakly, and nothing keeps the backend here
+field | pio/PFiles.kt | sGlobalAppContext | kotlin object; strong; AndroidContext | process | the Application context
+field | runtime/ScriptRuntime.kt | applicationContext | kotlin object; strong; AndroidContext | process | the Application context
+field | runtime/ScriptRuntimeHostServices.kt | factories | kotlin object; registry; - | table | service factories (installer / gallery / terminal) by slot, registered once by the app flavor's FlavorRegistrations.install (inrt-slim D62); a factory holds no runtime, the services it creates belong to each runtime and close with it
+field | runtime/api/Permissions.kt | requestMultiplePermissionsLauncherCache | kotlin object; weak-key map; Activity | owner | WeakHashMap<FragmentActivity, ActivityResultLauncher<Array<String>>>: the launcher's callback and result registry reference the Activity, so values reference the key; removed on the Activity's ON_DESTROY by the observer registered with the launcher (db65bfec4, H29; P4.5.1 LeakCanary settings walk)
+field | runtime/api/Plugins.kt | packages | kotlin object; registry; - | process | loaded plugin packages by package name, no runtime; script bindings are unbound by unbindAll at onExit (H8, B.1)
+field | runtime/api/ScreenMetrics.kt | stableSides | kotlin object; registry; - | process | cached screen sizes per rotation
+field | runtime/api/ScriptToast.kt | queue | kotlin object; registry; - | process | pending toasts: message text and owner id strings only, no runtime (B.1)
+field | runtime/api/WrappedShizuku.kt | mBinderWaiters | kotlin object; registry; - | process | latches of threads waiting up to 3 s for the binder of the Shizuku server before a command (docs/feedback-680/ROADMAP.md D13), removed after the wait
+field | runtime/api/WrappedShizuku.kt | mHostToken | kotlin object; strong; Binder | process | an empty Binder that stands for this process; the Shizuku user service exits once it dies (docs/shizuku-oom/ROADMAP.md D5), so it must live as long as the process
+field | runtime/api/WrappedShizuku.kt | mServiceWaiters | kotlin object; registry; - | process | latches of threads waiting for the Shizuku binder, removed after the wait
+field | runtime/api/WrappedShizuku.kt | mUserServiceConnection | kotlin object; strong; Binder | process | the one ServiceConnection of the Shizuku user service; bindUserService binds it, unbindUserService unbinds it
+field | runtime/api/WrappedShizuku.kt | service | kotlin object; strong; Binder | process | the Shizuku IUserService proxy; set in onServiceConnected, cleared on disconnect or an invalid binder
+field | runtime/api/modules/ScriptModulePlaceholders.kt | TABLE | kotlin object; registry; - | table | placeholder modules of packaged apps (docs/inrt-slim/ROADMAP.md P6.24): paths, member names and kinds, filled once; holds no script, Rhino or UI instance
+field | runtime/api/modules/notice/NoticeModule.kt | PRESETS | kotlin object; registry; - | table | preset key to (Config property reference, value kind) of notice.config, built once (augment P3.2)
+field | runtime/api/modules/settings/SettingsScriptExport.kt | DEFAULT_CATEGORIES | kotlin object; registry; - | table | the SettingCategory constants selected by default (settings.export without categories), filtered once from SettingCategory.ALL (settings P12.1)
+field | runtime/api/modules/shell/Shell.kt | runtimeDefaults | kotlin object; weak-key map; ScriptRuntime | weak | synchronizedMap(WeakHashMap<ScriptRuntime, RuntimeDefaults>) (B.1); values do not reference the key (root / adb flags and a ShizukuCommandShell created without arguments)
+field | runtime/api/tts/TtsExecution.kt | cleanupQueue | kotlin object; registry; - | process | bounded cleanup queue of the process-wide TTS blocking call runner, drained by its worker
+field | storage/history/VersionHistoryEditorBridge.kt | registry | kotlin object; registry; - | weak | id to WeakReference<Callbacks>
+field | theme/app/ScriptThemeChanges.kt | appContext | kotlin object; strong; AndroidContext | process | the Application context
+field | theme/intelligent/DeviceStateMonitor.kt | context | kotlin object; strong; AndroidContext | process | the Application context
+field | theme/intelligent/IntelligentColorEngine.kt | appContext | kotlin object; strong; AndroidContext | process | the Application context
+field | theme/intelligent/NightModeState.kt | listeners | kotlin object; registry; - | process | night mode listeners of process-level owners (IntelligentColorEngine); removeListener in the same file
+field | ui/edit/theme/EditorDialogViewThemeApplier.kt | appliedPalettes | kotlin object; weak-key map; View | weak | WeakHashMap<View, Palette>; values do not reference the key (three color ints)
+field | ui/edit/theme/EditorDialogViewThemeApplier.kt | watchers | kotlin object; weak-key map; View | weak | WeakHashMap<View, HierarchyWatcher>; values do not reference the key once it is detached: the watcher holds the root through a WeakReference and drops its ViewTreeObserver in onViewDetachedFromWindow
+field | ui/enhancedfloaty/FloatyService.java | windows | java static; registry; - | owner | floaty windows; FloatyWindow.close leaves the registry first, floaty.closeAll at the FLOATY stage (gate S6 / S14, registries count) (B.1)
+field | ui/explorer/ExplorerSelectionToolbarController.kt | navigationBarOwners | kotlin object; weak-key map; Activity | weak | WeakHashMap<Activity, set of the toolbar controllers that colored its navigation bar> (docs/multi-column/ROADMAP.md T12); values do not reference the key: a value is a set over a WeakHashMap, so its controllers (whose context is the activity) are held weakly; a controller leaves the set when its toolbar gives the bar back, the activity key with the last one
+field | ui/floating/controller/FloatingControllerManager.kt | mWindows | kotlin object; registry; - | page | floating controller windows by key, removed on close; closeAll clears them
+field | util/RhinoUtils.kt | arrayPrototype | kotlin object; strong; Scriptable | process | prototype of the process-level standard scope, belongs to no script (B.1)
+field | util/RhinoUtils.kt | functionPrototype | kotlin object; strong; Scriptable | process | prototype of the process-level standard scope, belongs to no script (B.1)
+field | util/RhinoUtils.kt | objectPrototype | kotlin object; strong; Scriptable | process | prototype of the process-level standard scope, belongs to no script (B.1)
+
+# Registration calls
+
+call | app/tool/DebugAdapterOwner.kt | registerReceiver | released: no; process | process | process-level receiver of a process singleton, not created per script (3-Probe P2.3, after McpServerTool)
+call | app/tool/McpServerTool.kt | registerReceiver | released: no; process | process | process-level receiver of a process singleton, not created per script (H7; gate S11 green)
+call | core/looper/LooperHelper.java | Looper.prepare | released: yes; script | paired | quit / quitSafely in the same file; loopers of threads.start threads since P1.1 (H1)
+call | core/looper/Loopers.kt | Looper.prepare | released: yes; script | paired | quit in the same file (P1.1)
+call | core/looper/Loopers.kt | addIdleHandler | released: yes; script | paired | removeIdleHandler in the same file, every prepared thread since P1.1 (H2)
+call | core/media/ScriptMusicPlayer.kt | bindService | released: yes; process | paired | unbindService(this) in the same file
+call | core/media/ScriptMusicService.kt | registerReceiver | released: yes; process | paired | unregisterReceiver(noisyReceiver) in the same file
+call | core/plugin/AidlPluginHost.kt | bindService | released: yes; script | paired | unbindService in the same file
+call | core/plugin/PluginAutoWake.kt | bindService | released: yes; script | paired | bindServiceWaking unbinds a binding the system refused or that threw (docs/memory-phase2/ROADMAP.md C43); a binding that holds the connection is unbound by the caller (Plugins.unbindAll at the PLUGINS stage, plugin host sessions) (B.2)
+call | core/plugin/agent/ThreeStoveAgentConnectionOwner.kt | registerReceiver | released: no; script | process | process-level receiver of a process singleton, not created per script (H7; gate S11 green)
+call | core/plugin/barcode/BarcodePluginHost.kt | bindService | released: yes; script | paired | unbindService of idle pooled connections in the same file
+call | core/plugin/center/PluginCenterFragment.kt | registerReceiver | released: yes; script | paired | unregisterReceiver in the same file (fragment lifecycle)
+call | core/plugin/center/PluginInfoServiceHost.kt | bindService | released: yes; script | paired | unbindService in the same file
+call | core/plugin/center/PluginLauncherIconController.kt | registerReceiver | released: no; script | process | process-level receiver of a process singleton, not created per script (H7; gate S11 green)
+call | core/plugin/compose/ComposeUiPluginHost.kt | registerReceiver | released: yes; script | paired | unregisterReceiver in the same file
+call | core/plugin/docs/OfflineDocsPluginStateMonitor.kt | registerReceiver | released: no; script | process | process-level receiver of a process singleton, not created per script (H7; gate S11 green)
+call | core/plugin/editor/AceEditorPluginStateMonitor.kt | registerReceiver | released: no; script | process | process-level receiver of a process singleton, not created per script (H7; gate S11 green)
+call | core/plugin/installer/PackageChangeObserver.kt | registerReceiver | released: yes; script | paired | unregisterReceiver once the change is settled, same file
+call | core/plugin/javapackage/PluginJavaPackages.kt | registerReceiver | released: no; script | process | process-level package receiver of a process singleton (registered once on the first lookup of a catalog name, with the application context), not created per script
+call | core/plugin/ocr/OcrPluginHost.kt | bindService | released: yes; script | paired | unbindService of idle pooled connections in the same file
+call | core/plugin/python/PythonHostCapabilityBroker.kt | registerReceiver | released: no; script | process | process-level receiver of a process singleton, not created per script (H7; gate S11 green)
+call | core/plugin/screencolorpicker/ScreenColorPickerPluginStateMonitor.kt | registerReceiver | released: no; script | process | process-level receiver of a process singleton, not created per script (H7; gate S11 green)
+call | core/plugin/scriptmodule/ScriptModulePlugins.kt | registerReceiver | released: no; script | process | process-level package receiver of a process singleton (registered once on first lookup with the application context), not created per script (H7; augment P4.3)
+call | core/plugin/terminal/TerminalPluginStateMonitor.kt | registerReceiver | released: no; script | process | process-level receiver of a process singleton, not created per script (H7; gate S11 green)
+call | core/ui/inflater/inflaters/JsWebViewInflater.kt | WebView( | released: no; page | owner | WebView of a script UI layout, reclaimed with the script's Activity and view tree; no destroy() call (H10), gate S5 green
+call | core/ui/inflater/inflaters/WebViewInflater.kt | WebView( | released: no; page | owner | WebView of a script UI layout, reclaimed with the script's Activity and view tree; no destroy() call (H10), gate S5 green
+call | core/ui/widget/EventWebView.kt | WebView( | released: no; page | owner | WebView of a script UI layout, reclaimed with the script's Activity and view tree; no destroy() call (H10), gate S5 green
+call | core/web/InjectableWebClient.java | WebView( | released: no; script | exempt | setUpWebView(view) is a method call, not a WebView construction
+call | engine/NodeBridgeDeviceInfo.kt | registerReceiver | released: no; script | process | process-level receiver of a process singleton, not created per script (H7; gate S11 green)
+call | engine/NodeEventObservers.kt | registerReceiver | released: yes; script | paired | unregisterReceiver in session.detach, same file
+call | engine/NodeJsRuntimePluginHost.kt | bindService | released: yes; script | paired | unbindService in the same file
+call | engine/NodeJsRuntimePluginHost.kt | registerReceiver | released: no; script | process | process-level receiver of a process singleton, not created per script (H7; gate S11 green)
+call | engine/RuntimeAgentProvider.kt | registerReceiver | released: no; script | process | Application-context package-change receiver registered once by the ContentProvider, not per script; reconciles installation-bound consent and never captures a runtime or Activity
+call | engine/RuntimeViewComponents.kt | WebView( | released: no; script | paired | RuntimeWebView.release() in the same file stops and destroys it; RuntimeViewComponents.dispose calls it when a Node bridge UI view is disposed or its session closes (RuntimeUiInterop.dispose / close, NodeBridgeUiProvider tab switches); not owned by a Rhino runtime, so no RuntimeResourceScope and no Rhino gate scenario (appendix C Q42, Q5)
+call | external/receiver/DynamicBroadcastReceivers.kt | registerReceiver | released: yes; process | paired | unregisterReceiver when a registration is removed, same file
+call | runtime/api/Device.java | registerReceiver | released: no; script | exempt | registerReceiver(null, ...) only reads a sticky broadcast (H7)
+call | runtime/api/Plugins.kt | bindService | released: yes; script | paired | unbindService in unbindAll, called by ScriptRuntime.onExit (H8, P1.3.5)
+call | runtime/api/modules/web/Web.kt | WebView( | released: no; script | owner | web.newInjectableWebView registers the WebView in the runtime's resource scope (WEB_VIEWS, core/web/InjectableWebView.kt destroyOnExitOf): destroyed on its own thread when the script ends unless it is attached to a window, whose UI lifecycle then owns it; gate S15 (appendix C Q42, P4.4)
+call | runtime/api/tts/AndroidTtsBackend.kt | bindService | released: no; script | paired | TextToSpeech constructor binds the engine; shutdown() in this file unbinds it, called at the TTS stage (B.2)
+call | theme/intelligent/DeviceStateMonitor.kt | registerReceiver | released: yes; page | paired | unregisterReceiver per fact in the same file
+call | theme/intelligent/IntelligentColorEngine.kt | registerReceiver | released: yes; page | paired | unregisterReceiver(timeReceiver) in the same file
+call | ui/doc/DocumentationPageController.kt | WebView( | released: no; page | page | documentation page WebView, non-script path (B.2, P4.5)
+call | ui/edit/EditorView.kt | registerReceiver | released: yes; page | paired | unregisterReceiver(mOnRunFinishedReceiver) in the same file
+call | ui/widget/EWebView.java | WebView( | released: yes; page | paired | webView.destroy() in the same file
+call | ui/widget/NestedWebView.java | WebView( | released: no; page | page | WebView subclass constructors of app pages, non-script path (B.2, P4.5)
+call | util/DeviceUtils.kt | registerReceiver | released: no; process | process | process-level receiver of a process singleton, not created per script (H7; gate S11 green)
+
+# Appendix B.1 entries the scan does not report (hand-written)
+
+manual | core/accessibility/AccessibilityService.kt | eventBus | kotlin object; A11yEventBus | owner | script callbacks, delegates and pulse observers; each module removes its own at exit, the rest is removed by owner id at the ACCESSIBILITY_OWNER stage (releaseOwner; registries count) (H16, B.1)
+manual | core/accessibility/AccessibilityService.kt | keyBus | kotlin object; A11yEventBus | owner | key observers and interceptors (events.observeKey / setKeyInterceptionEnabled), removed by events.recycle, then by owner id at the ACCESSIBILITY_OWNER stage (H16, B.1)
+manual | core/accessibility/AccessibilityService.kt | gestureBus | kotlin object; A11yEventBus | owner | onGesture callbacks, removed by owner id at the ACCESSIBILITY_OWNER stage (H16, B.1)
+manual | core/broadcast/Broadcast.java | sEventEmitters | java static; CopyOnWriteArrayList<BroadcastEmitter> | owner | BroadcastEmitter of each events module, unregistered by events.recycle at the EVENTS stage (registries count) (B.1)
+manual | core/accessibility/AccessibilityService.kt | defaultBridge | kotlin object; AccessibilityBridge | owner | process-level default bridge; the tap written by each SimpleActionAutomator is revoked at onExit (H17, P1.3.2 6670730d4)
+manual | engine/ScriptEngineManager.java | mGlobalVariableMap | instance of a process singleton; Map<String, Object> | process | only "context" (the Application) (B.1)
+manual | execution/ScriptExecutionObserver.java | mScriptExecutionListeners | instance of ScriptEngineService; CopyOnWriteArraySet | process | global execution listeners of ScriptEngineService: installed once per process (guarded by a flag) or removed by their owner (paired); none per script, counted by the gate (registries) (H6, B.1)
+manual | rhino/AndroidClassLoader.kt | mDexClassLoaders | instance of the process-level class loader; OwnedDexLoaders | owner | path -> DexClassLoader of runtime.loadDex / loadJar / loadAar with the scripts that loaded the path; removed when the last of them ends (CLASS_LOADERS stage, AndroidClassLoader.releaseOwner); gate S8 (H3, P4.4)
+manual | core/image/capture/ScreenCaptureSessions.kt | table | kotlin object; ScreenCaptureLeaseTable | owner | the shared screen capture sessions with their leases and the consent requests in progress; the participants' callbacks are held through WeakReference only, each lease is owned by its runtime (RuntimeResourceScope stage SCREEN_CAPTURER) and the last lease releases the session, a waiting request is cancelled when its script ends (Images.releaseScreenCapturer); registries count, gate S4h (screen-capture T2 / T12)
+manual | core/debug/DebugCore.kt | targets | instance of a process singleton; ConcurrentHashMap<Int, DebugTarget> | owner | execution id -> debug target (sessions, threads, sources, breakpoints) of an execution started while debugging is on; removed when its engine is destroyed (onEngineDestroyed) or a held start is cancelled, and every target ends with the last lease (3-Probe P7.2: gate S18, DebugResidueTest)
+manual | core/debug/DebugCore.kt | pendingStarts | instance of a process singleton; ConcurrentHashMap<Int, PendingStart> | owner | held or launched executions not started yet (target, request); removed when the start runs, is cancelled or does not happen (3-Probe P7.2: gate S18, DebugResidueTest)
+manual | core/debug/DebugCore.kt | listeners | instance of a process singleton; CopyOnWriteArrayList<DebugCoreListener> | owner | listeners given with enableDebugging; removed when that lease closes (3-Probe P7.2: DebugResidueTest)

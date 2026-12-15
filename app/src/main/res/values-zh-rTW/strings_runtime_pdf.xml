@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_pdf_plugin_unavailable">3-Paper PDF 外掛不可用. 請在外掛中心安裝, 啟用或更新後再試一次.</string>
+    <string name="error_pdf_plugin_version_required">需要 3-Paper PDF %1$s 或更新版本. 請在外掛中心更新後再試一次.</string>
+</resources>

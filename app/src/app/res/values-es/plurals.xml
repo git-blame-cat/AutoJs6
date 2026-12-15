@@ -1,0 +1,99 @@
+<resources>
+
+    <plurals name="settings_transfer_category_entries">
+        <item quantity="one">%d elemento</item>
+        <item quantity="other">%d elementos</item>
+    </plurals>
+
+    <plurals name="text_items_total_sum">
+        <item quantity="one">Total %d elemento</item>
+        <item quantity="many">Total %d elementos</item>
+        <item quantity="other">Total %d elementos</item>
+    </plurals>
+
+    <plurals name="text_n_color_libraries_exported">
+        <item quantity="one">Se exportó %d biblioteca de colores</item>
+        <item quantity="other">Se exportaron %d bibliotecas de colores</item>
+    </plurals>
+
+    <plurals name="text_n_color_libraries_imported">
+        <item quantity="one">Se importó %d biblioteca de colores</item>
+        <item quantity="other">Se importaron %d bibliotecas de colores</item>
+    </plurals>
+
+    <plurals name="text_n_colors">
+        <item quantity="one">%d color</item>
+        <item quantity="other">%d colores</item>
+    </plurals>
+
+    <plurals name="text_n_colors_added">
+        <item quantity="one">Se añadió %d color</item>
+        <item quantity="other">Se añadieron %d colores</item>
+    </plurals>
+
+    <plurals name="text_n_columns">
+        <item quantity="one">%d columna</item>
+        <item quantity="other">%d columnas</item>
+    </plurals>
+
+    <plurals name="text_n_invalid_values_skipped">
+        <item quantity="one">Se omitirá %d valor no válido</item>
+        <item quantity="other">Se omitirán %d valores no válidos</item>
+    </plurals>
+
+    <plurals name="text_n_lines">
+        <item quantity="one">%d línea</item>
+        <item quantity="other">%d líneas</item>
+    </plurals>
+
+    <plurals name="text_n_panes">
+        <item quantity="one">%d panel</item>
+        <item quantity="other">%d paneles</item>
+    </plurals>
+
+    <plurals name="text_n_similar_colors_merged">
+        <item quantity="one">+%d similar</item>
+        <item quantity="other">+%d similares</item>
+    </plurals>
+
+    <plurals name="text_n_unknown_libraries_skipped">
+        <item quantity="one">Se omitirá %d biblioteca de colores de tipo desconocido</item>
+        <item quantity="other">Se omitirán %d bibliotecas de colores de tipo desconocido</item>
+    </plurals>
+
+    <plurals name="text_plugin_center_category_chip_description">
+        <item quantity="one">%1$s, %2$d plugin</item>
+        <item quantity="many">%1$s, %2$d plugins</item>
+        <item quantity="other">%1$s, %2$d plugins</item>
+    </plurals>
+
+    <plurals name="text_plugin_update_all_banner">
+        <item quantity="one">%1$d plugin se puede actualizar, %2$s en total</item>
+        <item quantity="many">%1$d plugins se pueden actualizar, %2$s en total</item>
+        <item quantity="other">%1$d plugins se pueden actualizar, %2$s en total</item>
+    </plurals>
+
+    <plurals name="text_plugin_update_all_banner_without_size">
+        <item quantity="one">%1$d plugin se puede actualizar</item>
+        <item quantity="many">%1$d plugins se pueden actualizar</item>
+        <item quantity="other">%1$d plugins se pueden actualizar</item>
+    </plurals>
+
+    <plurals name="text_rename_history_batches">
+        <item quantity="one">%d lote</item>
+        <item quantity="many">%d lotes</item>
+        <item quantity="other">%d lotes</item>
+    </plurals>
+
+    <plurals name="text_rename_history_items">
+        <item quantity="one">%d elemento</item>
+        <item quantity="many">%d elementos</item>
+        <item quantity="other">%d elementos</item>
+    </plurals>
+
+    <plurals name="text_used_n_times">
+        <item quantity="one">Usado %d vez</item>
+        <item quantity="other">Usado %d veces</item>
+    </plurals>
+
+</resources>

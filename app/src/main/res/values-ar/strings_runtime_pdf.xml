@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_pdf_plugin_unavailable">ملحق ⁨3-Paper PDF⁩ غير متاح. ثبته أو مكّنه أو حدّثه في مركز الملحقات ثم أعد المحاولة.</string>
+    <string name="error_pdf_plugin_version_required">يتطلب هذا ⁨3-Paper PDF⁩ الإصدار %1$s أو أحدث. حدّثه في مركز الملحقات ثم أعد المحاولة.</string>
+</resources>

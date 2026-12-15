@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_lan_discovery_failed">LAN discovery failed to start; server mode keeps listening: %1$s</string>
+    <string name="text_server_mode_previous_not_stopped">The previous server is still stopping. Retry in a moment.</string>
+</resources>

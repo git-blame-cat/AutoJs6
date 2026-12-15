@@ -1,0 +1,75 @@
+<resources>
+
+    <plurals name="settings_transfer_category_entries">
+        <item quantity="other">%d 项</item>
+    </plurals>
+
+    <plurals name="text_items_total_sum">
+        <item quantity="other">共计 %d 项</item>
+    </plurals>
+
+    <plurals name="text_n_color_libraries_exported">
+        <item quantity="other">已导出 %d 个颜色库</item>
+    </plurals>
+
+    <plurals name="text_n_color_libraries_imported">
+        <item quantity="other">已导入 %d 个颜色库</item>
+    </plurals>
+
+    <plurals name="text_n_colors">
+        <item quantity="other">%d 色</item>
+    </plurals>
+
+    <plurals name="text_n_colors_added">
+        <item quantity="other">已加入 %d 个颜色</item>
+    </plurals>
+
+    <plurals name="text_n_columns">
+        <item quantity="other">%d 列</item>
+    </plurals>
+
+    <plurals name="text_n_invalid_values_skipped">
+        <item quantity="other">%d 个无效值将被跳过</item>
+    </plurals>
+
+    <plurals name="text_n_lines">
+        <item quantity="other">%d 行</item>
+    </plurals>
+
+    <plurals name="text_n_panes">
+        <item quantity="other">%d 栏</item>
+    </plurals>
+
+    <plurals name="text_n_similar_colors_merged">
+        <item quantity="other">+%d 相似</item>
+    </plurals>
+
+    <plurals name="text_n_unknown_libraries_skipped">
+        <item quantity="other">%d 个未知类型的颜色库将被跳过</item>
+    </plurals>
+
+    <plurals name="text_plugin_center_category_chip_description">
+        <item quantity="other">%1$s, %2$d 个插件</item>
+    </plurals>
+
+    <plurals name="text_plugin_update_all_banner">
+        <item quantity="other">%1$d 个插件可更新, 共 %2$s</item>
+    </plurals>
+
+    <plurals name="text_plugin_update_all_banner_without_size">
+        <item quantity="other">%1$d 个插件可更新</item>
+    </plurals>
+
+    <plurals name="text_rename_history_batches">
+        <item quantity="other">%d 批</item>
+    </plurals>
+
+    <plurals name="text_rename_history_items">
+        <item quantity="other">%d 项</item>
+    </plurals>
+
+    <plurals name="text_used_n_times">
+        <item quantity="other">使用 %d 次</item>
+    </plurals>
+
+</resources>

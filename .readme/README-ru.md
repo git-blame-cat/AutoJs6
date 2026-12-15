@@ -1,0 +1,1040 @@
+<!--suppress HtmlDeprecatedAttribute, HttpUrlsUsage -->
+
+<div align="center">
+  <p>
+    <img src="https://s1.imagehub.cc/images/2023/03/07/af8ed087c9d354b9ab6142aae7bbafb6.png" alt="autojs6-banner_800×224" border="0" width="704" />
+  </p>
+
+  <p>Инструмент автоматизации на языке JavaScript для платформы Android с поддержкой службы доступности</p>
+
+  <p>
+    <a href="https://github.com/SuperMonster003/AutoJs6/releases"><img alt="GitHub release (latest by date)" src="https://img.shields.io/github/v/release/SuperMonster003/AutoJs6?label=Release"/></a>
+    <a href="https://github.com/SuperMonster003/AutoJs6/issues"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues/SuperMonster003/AutoJs6?color=A24232&label=Issues"/></a>
+    <a href="https://github.com/SuperMonster003/AutoJs6/commit/99a1d8490fac5b6d55f6f183db59ad833a2064ed"><img alt="Created" src="https://img.shields.io/date/1636632233?color=2e7d32&label=Created"/></a>
+    <br>
+    <a href="https://developer.android.com/studio/archive"><img alt="Android Studio" src="https://img.shields.io/badge/Android%20Studio-2023.3+-B64FC8"/></a>
+    <a href="https://www.jetbrains.com/idea/download/other.html"><img alt="IntelliJ IDEA" src="https://img.shields.io/badge/IntelliJ%20IDEA-2023.3+-EE4677"/></a>
+    <br>
+    <a href="https://github.com/mozilla/rhino"><img alt="Rhino" src="https://img.shields.io/badge/Rhino-2.0.0--SNAPSHOT-795548"/></a>
+    <a href="https://www.jetbrains.com/?from=AutoJs6"><img alt="JetBrains supporter" src="https://img.shields.io/badge/Supporter-JetBrains-AA2786"/></a>
+    <a href="https://github.com/SuperMonster003/AutoJs6/blob/master/LICENSE"><img alt="GitHub License" src="https://img.shields.io/github/license/SuperMonster003/AutoJs6?color=534BAE&label=License"/></a>
+  </p>
+</div>
+
+******
+
+### Языки
+
+******
+
+Текущий файл README.md поддерживает следующие языки:
+
+ - [简体中文 [zh-Hans]](https://github.com/SuperMonster003/AutoJs6/blob/master/.readme/README-zh-Hans.md)
+ - [繁體中文 (香港) [zh-Hant-HK]](https://github.com/SuperMonster003/AutoJs6/blob/master/.readme/README-zh-Hant-HK.md)
+ - [繁體中文 (台灣) [zh-Hant-TW]](https://github.com/SuperMonster003/AutoJs6/blob/master/.readme/README-zh-Hant-TW.md)
+ - [English [en]](https://github.com/SuperMonster003/AutoJs6/blob/master/.readme/README-en.md)
+ - [Français [fr]](https://github.com/SuperMonster003/AutoJs6/blob/master/.readme/README-fr.md)
+ - [Español [es]](https://github.com/SuperMonster003/AutoJs6/blob/master/.readme/README-es.md)
+ - [日本語 [ja]](https://github.com/SuperMonster003/AutoJs6/blob/master/.readme/README-ja.md)
+ - [한국어 [ko]](https://github.com/SuperMonster003/AutoJs6/blob/master/.readme/README-ko.md)
+ - Русский [ru] # текущий
+ - [العربية [ar]](https://github.com/SuperMonster003/AutoJs6/blob/master/.readme/README-ar.md)
+
+******
+
+### Введение
+
+******
+
+[Auto.js](https://github.com/hyb1996/Auto.js) - это инструмент автоматизации на языке JavaScript для платформы Android с поддержкой [службы доступности](https://developer.android.com/guide/topics/ui/accessibility/service?hl=zh-cn).
+
+Auto.js был выпущен [hyb1996](https://github.com/hyb1996) в `2017/01/27`, и его поддержка прекратилась в `2020/03/13`, финальная версия - `4.1.1 Alpha2`, номер сборки - `461`.
+
+AutoJs6 разработан на основе финальной версии проекта Auto.js и вышел в `2021/12/01`, оставаясь бесплатным с открытым исходным кодом.
+
+AutoJs6 объявил о полном прекращении поддержки `2026/12/02` ([#603](https://github.com/SuperMonster003/AutoJs6/issues/603)), финальная версия - `6.8.1`. Исходный код, документация и прошлые обсуждения остаются на GitHub, а репозитории будут переведены в архив (только для чтения) в `2026/12`. Домен autojs6.com после истечения срока `2027/03/23` больше не будет принадлежать проекту, онлайн-документация и короткие ссылки в старых версиях перестанут работать; используйте адреса на GitHub (документация: [supermonster003.github.io/AutoJs6-Documentation](https://supermonster003.github.io/AutoJs6-Documentation/)). Вы можете сделать форк проекта в рамках лицензии MPL-2.0.
+
+В таблице ниже перечислены некоторые проекты, связанные с Auto.js:
+
+| <span style="word-break:keep-all;white-space:nowrap">Проект</span> | <span style="word-break:keep-all;white-space:nowrap">Название приложения</span> | <span style="word-break:keep-all;white-space:nowrap">Основные Разработчики</span> | <span style="word-break:keep-all;white-space:nowrap">Дата создания</span> | <span style="word-break:keep-all;white-space:nowrap">Последняя активность</span> | <span style="word-break:keep-all;white-space:nowrap">Период активного обслуживания (год)</span> |
+|:------:|:------:|:------:|:------:|:------:|:------:|
+| <span style="word-break:keep-all;white-space:nowrap">[AutoJs6](https://github.com/SuperMonster003/AutoJs6)</span> | <span style="word-break:keep-all;white-space:nowrap">[AutoJs6](https://github.com/SuperMonster003/AutoJs6/blob/a8ce1b9acb541e9736c33134be3194c3148a15a3/common/src/main/res/values/strings.xml#L27)</span> | <span style="word-break:keep-all;white-space:nowrap">[SuperMonster003](https://github.com/SuperMonster003)</span> | <span style="word-break:keep-all;white-space:nowrap">[`2021/12/01`](https://github.com/SuperMonster003/AutoJs6/commit/99a1d8490fac5b6d55f6f183db59ad833a2064ed)</span> | <span style="word-break:keep-all;white-space:nowrap">[`2026/12/05`](https://github.com/SuperMonster003/AutoJs6/releases/tag/v6.8.1)</span> | <span style="word-break:keep-all;white-space:nowrap">5.01</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[AutoX](https://github.com/aiselp/AutoX)</span> | <span style="white-space:pre">[Autox.js&#160;v7](https://github.com/aiselp/AutoX/blob/484491fd5fe12b8203d0b09c181eb0f471c0ea9f/app/build.gradle.kts#L124)</span> | <span style="word-break:keep-all;white-space:nowrap">[aiselp](https://github.com/aiselp)</span> | <span style="word-break:keep-all;white-space:nowrap">[`2024/04/21`](https://github.com/aiselp/AutoX/commit/c76e80b0d049947b0f3ac49ada2d16d0b10c2800)</span> | <span style="word-break:keep-all;white-space:nowrap">[`2026/10/09`](https://github.com/aiselp/AutoX/commit/54d2638fec07c0bd79663e286e8e426a6e28511e)</span> | <span style="word-break:keep-all;white-space:nowrap">2.47</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[Autoxjs_v6_ozobi](https://github.com/ozobiozobi/Autoxjs_v6_ozobi)</span> | <span style="white-space:pre">[Autox.js&#160;v6_ozobi](https://github.com/ozobiozobi/Autoxjs_v6_ozobi/blob/a651d02246e09cfbbfa87e6eaccf900fab/app/build.gradle.kts#L143)</span> | <span style="word-break:keep-all;white-space:nowrap">[ozobiozobi](https://github.com/ozobiozobi)</span> | <span style="word-break:keep-all;white-space:nowrap">`2024/10/01`</span> | <span style="word-break:keep-all;white-space:nowrap">[`2026/04/16`](https://github.com/ozobiozobi/Autoxjs_v6_ozobi/commit/e8563000af8068f07f821a4a8b23d4457167c1ab)</span> | <span style="word-break:keep-all;white-space:nowrap">1.54</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[AutoJs4](https://github.com/SuperMonster003/AutoJs4)</span> | <span style="word-break:keep-all;white-space:nowrap">[AutoJs4](https://github.com/SuperMonster003/AutoJs4/blob/a6b952704b8305aed1bb6265f40acb3598ac80df/app/src/main/res/values/strings.xml#L2)</span> | <span style="word-break:keep-all;white-space:nowrap">[SuperMonster003](https://github.com/SuperMonster003)</span> | <span style="word-break:keep-all;white-space:nowrap">[`2023/04/11`](https://github.com/SuperMonster003/AutoJs4/commit/8de11699b608be1c1f49f0f10e2e2826f8c77978)</span> | <span style="word-break:keep-all;white-space:nowrap">[`2026/03/15`](https://github.com/SuperMonster003/AutoJs4/commit/3fb08269198ebd49a880ab3ca2621383eaa10443)</span> | <span style="word-break:keep-all;white-space:nowrap">2.93</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[AutoX](https://github.com/autox-community/AutoX)</span> | <span style="white-space:pre">[Autox.js&#160;v6](https://github.com/autox-community/AutoX/blob/8b6776cff8b0fca4be4a52719b7d7d07c0a058f3/app/build.gradle#L130)</span> | <span style="word-break:keep-all;white-space:nowrap">[autox-community](https://github.com/autox-community)</span> | <span style="word-break:keep-all;white-space:nowrap">[`2025/03/30`](https://github.com/autox-community/AutoX/commit/696181012293d6fc6c6d6333b80bc5be6c2b442d)</span> | <span style="word-break:keep-all;white-space:nowrap">[`2025/11/29`](https://github.com/autox-community/AutoX/commit/4dca21b4af5e17e3f6c372d8b74d9700a3c8fa5a)</span> | <span style="word-break:keep-all;white-space:nowrap">0.67</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[Auto.js](https://github.com/TonyJiangWJ/Auto.js)</span> | <span style="word-break:keep-all;white-space:nowrap">[Auto.js&#160;M](https://github.com/TonyJiangWJ/Auto.js/blob/268ec8895bbfa28fc7715154eb15b1c1eaaefd14/app/src/main/res/values/strings.xml#L2)</span> | <span style="word-break:keep-all;white-space:nowrap">[TonyJiangWJ](https://github.com/TonyJiangWJ)</span> | <span style="word-break:keep-all;white-space:nowrap">[`2019/11/21`](https://github.com/TonyJiangWJ/Auto.js/commit/dbd71b8c0ab0737b2666f2cc1dc5ecd3c82f83fd)</span> | <span style="word-break:keep-all;white-space:nowrap">[`2025/08/22`](https://github.com/TonyJiangWJ/Auto.js/commit/2fd2cd000e5d9dff2f584ecbb3bf6980bbcba64b)</span> | <span style="word-break:keep-all;white-space:nowrap">5.76</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[AutoX](https://github.com/kkevsekk1/AutoX)</span> | <span style="white-space:pre">[Autox.js](https://github.com/kkevsekk1/AutoX/blob/8143e4ed893d4af05d22aa791b83a962f9959873/app/src/main/res/values/strings.xml#L2)</span> | <span style="word-break:keep-all;white-space:nowrap">[kkevsekk1](https://github.com/kkevsekk1)</span> | <span style="word-break:keep-all;white-space:nowrap">[`2020/07/24`](https://github.com/aiselp/AutoX/commit/3f99d7a3457aaa7eb733a30a0c8ba487d352ebf1)</span> | <span style="word-break:keep-all;white-space:nowrap">[`2024/11/14`](https://github.com/aiselp/AutoX/commit/e71906d87e33f7ae932bb81622bbce84d6372b7a)</span> | <span style="word-break:keep-all;white-space:nowrap">4.31</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[AutoX](https://github.com/kkevsekk1/AutoX)</span> | <span style="white-space:pre">[Autox.js&#160;v6](https://github.com/kkevsekk1/AutoX/blob/8b6776cff8b0fca4be4a52719b7d7d07c0a058f3/app/build.gradle#L130)</span> | <span style="word-break:keep-all;white-space:nowrap">[wilinz](https://github.com/wilinz) / [aiselp](https://github.com/aiselp)</span> | <span style="word-break:keep-all;white-space:nowrap">[`2022/05/26`](https://github.com/aiselp/AutoX/commit/a8c3ebf26d1c5bf0f912b10889efce24261c52ac)</span> | <span style="word-break:keep-all;white-space:nowrap">[`2024/06/27`](https://github.com/aiselp/AutoX/commit/015f4f3278ebcb7da6604b41ec0dc69505423e75)</span> | <span style="word-break:keep-all;white-space:nowrap">2.09</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[autojs4](https://github.com/blackcd318/autojs4)</span> | <span style="word-break:keep-all;white-space:nowrap">Auto.js</span> | <span style="word-break:keep-all;white-space:nowrap">[blackcd318](https://github.com/blackcd318)</span> | <span style="word-break:keep-all;white-space:nowrap">[`2021/12/15`](https://github.com/blackcd318/autojs4/commit/64828428dac44f66360b107be177e177b7e449fa)</span> | <span style="word-break:keep-all;white-space:nowrap">[`2023/07/31`](https://github.com/blackcd318/autojs4/commit/fabfb0bab6c95166afabe9ed56cf7912b34b3a68)</span> | <span style="word-break:keep-all;white-space:nowrap">1.62</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[openautojs](https://github.com/openautojs/openautojs)</span> | <span style="white-space:pre">[OpenAuto.js](https://github.com/openautojs/openautojs/blob/a11feaad025154de9b453ba70b49e94a6ca8b48a/app/src/main/res-i18n/values/strings.xml#L2)</span> | <span style="word-break:keep-all;white-space:nowrap">[openautojs](https://github.com/openautojs)</span> | <span style="word-break:keep-all;white-space:nowrap">[`2023/02/17`](https://github.com/openautojs/openautojs/commit/29adb5d1953a56c825decff30fc20de831092f38)</span> | <span style="word-break:keep-all;white-space:nowrap">[`2023/04/16`](https://github.com/openautojs/openautojs/commit/f23289d25edbcb1b1b73248006a46462d437f826)</span> | <span style="word-break:keep-all;white-space:nowrap">0.16</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[Auto.js Pro 9](https://pro.autojs.org/)</span> | <span style="word-break:keep-all;white-space:nowrap">AutoJsPro</span> | <span style="word-break:keep-all;white-space:nowrap">[hyb1996](https://github.com/hyb1996)</span> | <span style="word-break:keep-all;white-space:nowrap">`2021/03/28`</span> | <span style="word-break:keep-all;white-space:nowrap">`2023/02/09`</span> | <span style="word-break:keep-all;white-space:nowrap">1.87</span> |
+| <span style="word-break:keep-all;white-space:nowrap">Auto.js Pro 8</span> | <span style="word-break:keep-all;white-space:nowrap">AutoJsPro</span> | <span style="word-break:keep-all;white-space:nowrap">[hyb1996](https://github.com/hyb1996)</span> | <span style="word-break:keep-all;white-space:nowrap">`2019/10/13`</span> | <span style="word-break:keep-all;white-space:nowrap">`2021/07/24`</span> | <span style="word-break:keep-all;white-space:nowrap">1.78</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[Auto.js](https://github.com/hyb1996/Auto.js)</span> | <span style="word-break:keep-all;white-space:nowrap">[Auto.js](https://github.com/SuperMonster003/AutoJs6/blob/ab2ad906e767f188c70c33e22224104b5c2c0135/app/src/main/res/values/strings.xml#L2)</span> | <span style="word-break:keep-all;white-space:nowrap">[hyb1996](https://github.com/hyb1996)</span> | <span style="word-break:keep-all;white-space:nowrap">[`2017/01/27`](https://github.com/SuperMonster003/AutoJs6/commit/307dbe8859692c48f1d3594d99077c0a2638bb39)</span> | <span style="word-break:keep-all;white-space:nowrap">[`2020/03/13`](https://github.com/SuperMonster003/AutoJs6/commit/483c6492b7fa8aaf3f29544fbb9b55c46c3dc9e0)</span> | <span style="word-break:keep-all;white-space:nowrap">3.13</span> |
+| <span style="word-break:keep-all;white-space:nowrap">Auto.js Pro 7</span> | <span style="word-break:keep-all;white-space:nowrap">Auto.js</span> | <span style="word-break:keep-all;white-space:nowrap">[hyb1996](https://github.com/hyb1996)</span> | <span style="word-break:keep-all;white-space:nowrap">`2019/03/13`</span> | <span style="word-break:keep-all;white-space:nowrap">`2019/07/08`</span> | <span style="word-break:keep-all;white-space:nowrap">0.32</span> |
+
+Данные обновлены на 9 October 2026 года.
+
+Данные отсортированы по `последней активности` в порядке убывания.
+
+Даты в таблице являются оценочными и могут отличаться от фактических.
+
+В таблице Auto.js Pro 7/8/9 указаны как платные версии, остальные являются бесплатными версиями с открытым исходным кодом.
+
+******
+
+### Связанные Проекты
+
+******
+
+[AutoJs4](https://github.com/SuperMonster003/AutoJs4) - это клон последней версии Auto.js с открытым исходным кодом `4.1.1 Alpha2`. Он сохраняет исходный код и получает только обновления, необходимые для сборки и работы на новых версиях Android.
+
+AutoJs4 также служит эталоном поведения для AutoJs6: за исключением отдельных особых случаев, скрипт, который корректно работает в AutoJs4, должен так же корректно работать в AutoJs6 с полностью одинаковым эффектом и результатом.
+
+[AutoJs4-Documentation](https://github.com/SuperMonster003/AutoJs4-Documentation) и [AutoJs6-Documentation](https://github.com/SuperMonster003/AutoJs6-Documentation) связаны аналогичным образом: первый сохраняет окончательный исходный текст документации Auto.js `4.1.0` и служит эталоном для второго.
+
+В таблице ниже перечислены эти проекты и их взаимосвязи с прямыми ссылками:
+
+| <span style="word-break:keep-all;white-space:nowrap">Проект</span> | <span style="word-break:keep-all;white-space:nowrap">Описание</span> | <span style="word-break:keep-all;white-space:nowrap">Ссылки</span> |
+|:------:|:------|:------:|
+| <span style="word-break:keep-all;white-space:nowrap">[AutoJs6](https://github.com/SuperMonster003/AutoJs6)</span> | Инструмент автоматизации на JavaScript для Android, вторичная разработка Auto.js (текущий проект) | <span style="word-break:keep-all;white-space:nowrap">[Проект документации](https://github.com/SuperMonster003/AutoJs6-Documentation) / [Читать онлайн](https://supermonster003.github.io/AutoJs6-Documentation)</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[AutoJs4](https://github.com/SuperMonster003/AutoJs4)</span> | Клон Auto.js `4.1.1 Alpha2`, сохраняющий исходный код и служащий эталоном поведения для AutoJs6 | <span style="word-break:keep-all;white-space:nowrap">[Проект документации](https://github.com/SuperMonster003/AutoJs4-Documentation)</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[AutoJs6-Documentation](https://github.com/SuperMonster003/AutoJs6-Documentation)</span> | Документация приложения AutoJs6; онлайн-сайт и плагин офлайн-документации используют один источник содержимого | <span style="word-break:keep-all;white-space:nowrap">[Проект приложения](https://github.com/SuperMonster003/AutoJs6) / [Читать онлайн](https://supermonster003.github.io/AutoJs6-Documentation)</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[AutoJs4-Documentation](https://github.com/SuperMonster003/AutoJs4-Documentation)</span> | Клон документации Auto.js `4.1.0`, сохраняющий исходные документы и служащий эталоном для документации AutoJs6 | <span style="word-break:keep-all;white-space:nowrap">[Проект приложения](https://github.com/SuperMonster003/AutoJs4)</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[AutoJs6-Plugin-AutoJs4-Runtime](https://github.com/SuperMonster003/AutoJs6-Plugin-AutoJs4-Runtime)</span> | Плагин AutoJs6 со встроенным движком AutoJs4 для запуска скриптов на оригинальном движке и сравнения результатов с AutoJs6 | <span style="word-break:keep-all;white-space:nowrap">[Проект приложения](https://github.com/SuperMonster003/AutoJs6) / [AutoJs4](https://github.com/SuperMonster003/AutoJs4)</span> |
+
+******
+
+### Функции
+
+******
+
+* Можно использовать в качестве JavaScript IDE (автодополнение кода / переименование переменных / форматирование кода)
+* Поддержка автоматизации на основе [службы доступности](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService)
+* Поддержка быстрых действий через плавающую кнопку (запись скриптов и их выполнение / просмотр имени пакета и активности / анализ макета)
+* Поддержка API селекторов, предоставляющая возможности обхода виджетов / получения информации / управления виджетами (аналогично [UiAutomator](https://developer.android.com/training/testing/ui-automator))
+* Поддержка анализа интерфейса макета (аналогично LayoutInspector из Android Studio)
+* Поддержка функции записи и воспроизведения записанного
+* Поддержка создания скриншотов / сохранения скриншотов / поиска по изображениям / сопоставления изображений
+* Поддержка написания интерфейсов с использованием [E4X](https://zh.wikipedia.org/wiki/E4X) (ECMAScript для XML)
+* Поддержка упаковки файлов скриптов или проекта в APK файл
+* Поддержка расширенных функций с использованием привилегий Root (нажатия на экран / пролистывания / записи / Shell)
+* Поддержка работы в качестве плагина для Tasker
+* Поддержка подключения к VSCode для разработки на рабочем столе (требуется плагин [AutoJs6-VSCode-Extension](https://github.com/SuperMonster003/AutoJs6-VSCode-Extension))
+
+Центр плагинов читает выравнивание страниц из официального индекса и установленного manifest и предупреждает перед установкой или включением несовместимых версий на устройствах с 16 KB. [16 KB roadmap](https://github.com/SuperMonster003/AutoJs6/blob/master/docs/dev/page-size-16kb-roadmap.md)
+
+******
+
+### Окружение
+
+******
+
+- Операционная система Android
+- [API](https://developer.android.com/guide/topics/manifest/uses-sdk-element#ApiLevels) [24](https://developer.android.com/reference/android/os/Build.VERSION_CODES#N) ([7.0](https://zh.wikipedia.org/wiki/Android_Nougat)) [[N](https://developer.android.com/reference/android/os/Build.VERSION_CODES#N)] и выше
+
+Для каждой версии на [странице релизов](https://github.com/SuperMonster003/AutoJs6/releases) доступны 5 APK с одинаковыми функциями, которые различаются только ABI в имени файла (архитектурой процессора для встроенных нативных библиотек):
+
+- `arm64-v8a`: 64-битные устройства ARM, то есть почти все современные телефоны и планшеты
+- `armeabi-v7a`: 32-битные устройства ARM, в основном старые телефоны, или системы, которые запускают только 32-битные приложения
+- `x86_64` / `x86`: устройства x86, в основном эмуляторы Android на компьютере (x86_64 - 64-битная, x86 - 32-битная)
+- `universal`: содержит все перечисленные ABI и устанавливается на любое устройство, при этом лишь немного больше APK с одной ABI (в 6.8.0 примерно на 1,2 МБ)
+
+Если не уверены, скачайте APK, в имени которого есть `universal`; у всех APK одинаковые подпись и код версии, поэтому позже их можно устанавливать поверх друг друга.
+
+******
+
+### Руководство
+
+******
+
+* [Документация приложения](https://supermonster003.github.io/AutoJs6-Documentation)
+* [Устранение неполадок](https://supermonster003.github.io/AutoJs6-Documentation/#/qa)
+* [Компиляция и сборка проекта](#project-compilation-and-build)
+* [Помощь в разработке скриптов](#script-development-assistance)
+
+******
+
+### Основные изменения
+
+******
+
+По сравнению с окончательной версией с открытым исходным кодом Auto.js `4.1.1 Alpha2`, AutoJs6 включает следующие основные обновления или изменения:
+
+* Поддержка получения привилегий ADB через [Shizuku](https://shizuku.rikka.app/introduction/) и использование системных API
+* Поддержка построения экземпляров [WebSocket](https://supermonster003.github.io/AutoJs6-Documentation/#/webSocketType) для выполнения сетевых запросов на основе [протокола WebSocket](https://zh.wikipedia.org/wiki/WebSocket)
+* Добавлены новые модули [ [base64](https://supermonster003.github.io/AutoJs6-Documentation/#/base64) / [crypto](https://supermonster003.github.io/AutoJs6-Documentation/#/crypto) / [sqlite](https://supermonster003.github.io/AutoJs6-Documentation/#/sqlite) / [i18n](https://supermonster003.github.io/AutoJs6-Documentation/#/i18n) / [notice](https://supermonster003.github.io/AutoJs6-Documentation/#/notice) / [ocr](https://supermonster003.github.io/AutoJs6-Documentation/#/ocr) / [opencc](https://supermonster003.github.io/AutoJs6-Documentation/#/opencc) / [qrcode](https://supermonster003.github.io/AutoJs6-Documentation/#/qrcode) / [shizuku](https://supermonster003.github.io/AutoJs6-Documentation/#/shizuku) / ... ]
+* Поддержка нескольких языков [ испанский / французский / русский / арабский / японский / корейский / английский / упрощенный китайский / традиционный китайский / ... ]
+* Адаптация темы [ Группировка / Локация / Поиск / История / Автоматическая адаптация яркости и контрастности / ... ]
+* Поддержка ночного режима [ страница настроек / страница документации / страница анализа макета / плавающее окно / ... ]
+* Плагин [VSCode](https://github.com/SuperMonster003/AutoJs6-VSCode-Extension) поддерживает варианты подключения клиента (LAN) и сервера (LAN/ADB)
+* Движок [Rhino](https://github.com/mozilla/rhino/) обновлен с версии [v1.7.7.2](https://github.com/mozilla/rhino/releases/tag/Rhino1_7_7_2_Release) до версии [v2.0.0-SNAPSHOT](https://github.com/SuperMonster003/Rhino-For-AutoJs6/blob/master/gradle.properties#L3) (обновлено 3 December 2026 года)
+    * Поддержка Unicode для [экранирования кодовых точек](https://developer.mozilla.org/zh-CN/docs/Glossary/Code_point) и символов [в дополнительных плоскостях](https://zh.wikipedia.org/wiki/Unicode%E5%AD%97%E7%AC%A6%E5%B9%B3%E9%9D%A2%E6%98%A0%E5%B0%84#%E7%AC%AC%E4%B8%80%E8%BC%94%E5%8A%A9%E5%B9%B3%E9%9D%A2)
+       ```js
+       '\u{1D160}'; /* означает "𝅘𝅥𝅮", традиционный метод: '\uD834\uDD60'. */
+       ```
+    * Поддержка [Object.values()](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/values)
+       ```js
+       Object.values({name: 'Max', age: 4}); // ['max', 4]
+       ```
+    * Поддержка [Array.prototype.includes()](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/includes)
+       ```js
+       [10, 20, NaN].includes(20); // true
+       ```
+    * Поддержка [BigInt](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/BigInt)
+       ```ts
+       typeof 567n === 'bigint'; // true
+       ```
+    * Поддержка [шаблонных строк](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Template_literals)
+       ```js
+       `Lucky number: ${(Math.random() * 100).toFixed(0)}`
+       ```
+    * Просмотр новых функций движка Rhino [новые функции](https://github.com/SuperMonster003/AutoJs6/blob/master/app/src/main/assets-app/doc/RHINO.md)
+    * Просмотр списка совместимости движка Rhino [список совместимости](https://mozilla.github.io/rhino/compat/engines.html)
+
+******
+
+### История Релизов
+
+******
+
+# v6.8.1
+
+###### 2026/12/05 - Финальная версия; проект больше не поддерживается
+
+* `Подсказка` 2026/12/2 AutoJs6 объявил о полном прекращении поддержки, 6.8.1 - последняя версия; исходный код, документация и прошлые обсуждения остаются на GitHub, а репозитории будут переведены в архив (только для чтения) в 2026/12
+* `Подсказка` Домен autojs6.com после истечения срока 2027/3/23 больше не будет принадлежать проекту, онлайн-документация и короткие ссылки в старых версиях перестанут работать; используйте адреса на GitHub, новый адрес документации: https://supermonster003.github.io/AutoJs6-Documentation/
+* `Подсказка` Плагины Pinyin4j 1.4.0 и Java Libraries 1.0.0 требуют AutoJs6 6.8.1; после обновления скрипты снова могут напрямую использовать их Java-классы (например, net.sourceforge.pinyin4j.PinyinHelper, org.apache.commons.lang3.StringUtils) так же, как до 6.8.0, а упакованные приложения тоже могут включать эти классы
+* `Подсказка` Упакованные приложения больше не содержат функции, нужные только AutoJs6: модули camera, gallery, terminal и другие, которым нужны плагины, в упакованных приложениях недоступны, и их вызов завершается ошибкой PACKAGED_APP_UNAVAILABLE
+* `Новое` Диалог "Требуется плагин" для вывода списка недостающих плагинов, когда скрипт завершается ошибкой из-за их отсутствия; нажатие "Установить" открывает мастер установки плагинов, в котором эти плагины уже выбраны (при работе в фоне вместо этого отправляется уведомление, а в журнал выводится ссылка для установки)
+* `Новое` Списки плагинов в Центре плагинов и на вкладке плагинов главной страницы поддерживают фильтрацию по категориям: строка меток над списком показывает категории с числом плагинов и работает вместе с поиском, фильтром и сортировкой (AutoJs4 Runtime перенесён в "Среды выполнения скриптов", а Bundled Libraries и Java Libraries в новую категорию "Библиотеки скриптов")
+* `Новое` Списки плагинов в Центре плагинов, на вкладке плагинов главной страницы и в мастере установки плагинов поддерживают несколько столбцов, а в Центре плагинов и на вкладке плагинов также разделение на панели, у каждой из которых свои категория, фильтр, сортировка и поиск (по умолчанию число столбцов подбирается автоматически по ширине списка, его также можно задать отдельно для книжной и альбомной ориентации; в узких столбцах кнопки переходят в меню "Ещё", а состояние передаётся цветом названия и значком) (доступ: меню Центра плагинов > Многоколоночный вид)
+* `Новое` Центр плагинов может обновить сразу все плагины, для которых есть обновления: над списком показываются число таких плагинов и их общий размер, нажатие "Обновить все" открывает список, а после подтверждения отмеченные плагины по очереди загружаются и устанавливаются (обновление можно остановить на полпути, уже загруженные пакеты сохраняются; отключённые плагины после обновления остаются отключёнными)
+* `Новое` Списки плагинов в Центре плагинов и на вкладке плагинов главной страницы поддерживают множественный выбор долгим нажатием: выбранные плагины можно сразу включить, отключить, обновить, установить, удалить и скрыть, а также показать или скрыть их значки в лаунчере (каждое действие применяется только к подходящим плагинам, а по завершении показывается, сколько плагинов обработано и сколько пропущено)
+* `Новое` Переключатель "Заранее загружать пакеты обновлений" и параметр "Кэш пакетов" на странице глобальных настроек Центра плагинов: первый заранее загружает новые версии плагинов вместе с ежедневной проверкой обновлений в безлимитной сети, второй позволяет просмотреть и очистить загруженные установочные пакеты (для предварительной загрузки требуется включённый параметр "Автоматически проверять обновления плагинов") (доступ: меню Центра плагинов > Глобальные настройки)
+* `Новое` Пункты "Открыть настройки плагина", "История релизов" и "О плагине и разработчике" на странице настроек плагина в Центре плагинов: первый открывает собственную страницу настроек плагина (например, порт и токен MCP Server), второй показывает изменения в каждой версии, третий показывает сведения о разработчике и открывает страницу проекта; сторонние плагины могут объявить свою страницу настроек в манифесте (см. Документация проекта > [Вход на страницу настроек плагина](https://supermonster003.github.io/AutoJs6-Documentation/#/plugins?id=%e6%8f%92%e4%bb%b6%e8%ae%be%e7%bd%ae%e9%a1%b5%e5%85%a5%e5%8f%a3))
+* `Новое` Пункт "Выбрать ABI для загрузки и установки" в меню диалога сведений о плагине для ручного выбора загружаемой ABI-версии плагина (неподходящие варианты затенены с указанием причины); выбранный ABI запоминается для каждого плагина и используется при последующих обновлениях, его можно вернуть на "Автоматически" (доступ: Центр плагинов > сведения о плагине > меню > Выбрать ABI для загрузки и установки)
+* `Новое` Скрипты снова могут напрямую использовать Java-классы, экспортируемые официальными плагинами, так же, как до 6.8.0 (сейчас это Pinyin4j из плагина Pinyin4j 1.4.0 или новее, а также Apache Commons Lang3, Commons IO и Jackson из плагина Java Libraries 1.0.0 или новее); если плагин не установлен или не включён либо используется Java-библиотека, которая не входит в AutoJs6 начиная с 6.8.0, после сообщения об ошибке выводится инструкция по установке или модуль-замена
+* `Новое` Упакованные приложения могут включать Java-пакеты официальных плагинов, которые используют скрипты (сейчас это плагины Pinyin4j и Java Libraries), поэтому на устройстве, где запускается упакованное приложение, больше не нужно устанавливать эти плагины (на устройстве, где выполняется упаковка, соответствующие плагины должны быть установлены и включены; если пакеты включить не удалось, причину объясняет диалог "Сборка прошла успешно")
+* `Новое` Модуль alarms для создания, изменения, удаления и поиска будильников, управления звонящими будильниками, работы с таймерами и секундомером, а также для привязки скриптов к будильникам или отслеживания событий будильников в скриптах (требуется 3-Chime Alarm; для таймеров и секундомера нужна версия 1.1.0 или новее)
+* `Новое` Модуль alarms поддерживает праздники и задания для отключения: alarms.holidays позволяет узнавать праздничные дни и рабочие дни переноса, а будильники могут пропускать праздники или звонить только в рабочие дни; при создании будильника можно потребовать решить пример, встряхнуть телефон или ввести текст, чтобы его отключить (для праздников требуется 3-Chime Alarm 1.2.0, для заданий отключения 1.3.0 или новее)
+* `Новое` alarms.system для установки будильников и таймеров через системное приложение часов, открытия списка будильников или таймеров, отключения или откладывания звонящего будильника, а также получения следующего будильника в системе (плагин не нужен; фактический результат зависит от системного приложения часов)
+* `Новое` Модуль camera для получения списка камер, предпросмотра в интерфейсе или плавающем окне, покадрового анализа (кадры можно напрямую передать для распознавания модулям ocr, barcode и другим), съёмки фото, а также управления вспышкой, зумом, экспозицией и фокусировкой (требуется 3-Prism Camera) (см. Примеры > 3-Prism Camera)
+* `Новое` Модули video и audio (также доступны как $video / $audio) для обработки видео и аудио: обрезка, склейка, изменение скорости, перекодирование, захват кадров, создание GIF, субтитры, микширование и т. п.; их можно использовать и в скриптах Node.js и Bun (требуется 3-Slate Studio; для скриптов Bun нужно включить "Видео и аудио Bun" в настройках плагина Bun Runtime) (см. Примеры > 3-Slate Studio)
+* `Новое` video.record и audio.record для записи экрана (по желанию вместе с микрофоном или звуком, воспроизводимым устройством) и записи звука; файл сохраняется по целевому пути только после остановки записи, а при отмене или ошибке файл не остаётся, так же работает и модуль recorder в скриптах Node.js и Bun (плагин не нужен; перед записью экрана нужно вызвать images.requestScreenCapture)
+* `Новое` Модуль xlsx (также доступен как $xlsx) для чтения, записи, преобразования, объединения, разделения и шифрования табличных файлов xlsx/xlsm/xls/csv/tsv/ods, редактирования листов по ячейкам, создания отчётов подстановкой данных в шаблон, добавления диаграмм, отрисовки таблиц в изображения и показа таблиц в просмотрщике (требуется 3-Tally Sheet; для шаблонов, диаграмм, изображений и ods нужна версия 1.1.0 или новее) (см. Примеры > 3-Tally Sheet)
+* `Новое` Модуль pdf (также доступен как $pdf) для чтения сведений, текста и оглавления PDF, отрисовки страниц в изображения, объединения, разделения и перестановки страниц, создания PDF из изображений, текста или HTML, шифрования, заполнения форм, добавления водяных знаков и номеров страниц, сжатия, изменения свойств документа, а также распознавания отсканированных документов в PDF с поиском (требуется 3-Paper PDF; для форм, водяных знаков, сжатия и PDF с поиском нужна версия 1.1.0 или новее, а для PDF с поиском также любой плагин OCR) (см. Примеры > 3-Paper PDF)
+* `Новое` Упакованные приложения поддерживают модули xlsx и pdf, для работы которых требуется плагин 3-Tally Sheet или 3-Paper PDF (нужные разрешения добавляются автоматически при упаковке; проекты Node.js должны объявить возможность files, а проекты Bun объявить xlsx.control или pdf.control в hostCapabilities)
+* `Новое` На странице "Сборка APK" появились параметры "Сохраняемые языки" и "Системные службы": можно оставить только часть языков интерфейса, чтобы уменьшить размер, а также не объявлять службу специальных возможностей или службу прослушивания уведомлений, и тогда упакованное приложение не появится в соответствующих системных списках (требуется плагин APK Builder Template 1.3.0 или новее)
+* `Новое` В меню страницы конфигурации проекта добавлен пункт "Использовать канонические ключи": он за один раз переименовывает ключи-псевдонимы в project.json (например, package, version_code, splashText) в канонические, не меняя настроек (см. Документация проекта > [Использовать канонические ключи](https://supermonster003.github.io/AutoJs6-Documentation/#/projectConfig?id=%e6%94%b9%e7%94%a8%e8%a7%84%e8%8c%83%e9%94%ae%e5%90%8d)) _[`issue #598`](https://github.com/SuperMonster003/AutoJs6/issues/598)_
+* `Новое` Официальные плагины могут открыть сгенерированный код в редакторе AutoJs6 как новый несохранённый скрипт, который пользователь сохраняет после подтверждения
+* `Новое` Экспорт, импорт и периодическое резервное копирование на странице "Управление настройками AutoJs6" поддерживают настройки официальных плагинов: плагины, содержащие ключи или токены, по умолчанию не отмечены и шифруются при сохранении, а settings.categories и settings.export также могут перечислять и экспортировать настройки плагинов (требуется поддержка со стороны плагина, первыми её получили 3-Macaw Speech 1.5.0, MCP Server 1.3.0 и 3-Stove Agent 1.4.0 или новее) (см. Документация проекта > [Настройки](https://supermonster003.github.io/AutoJs6-Documentation/#/settings))
+* `Новое` Пакеты-компаньоны (файлы .aj6pack), которые собирают в один файл официальные плагины, настройки, профиль разрешений и скрипты рабочего каталога, чтобы на устройстве с только что установленным AutoJs6 за один раз установить плагины, импортировать настройки, запросить разрешения и записать файлы (учётные данные шифруются, перед применением пакет проверяется и требует подтверждения) (доступ: Настройки > Управление настройками AutoJs6 > Экспортировать пакет-компаньон / Применить пакет-компаньон) (см. Документация проекта > [Companion Pack](https://supermonster003.github.io/AutoJs6-Documentation/#/companionPack))
+* `Новое` Пакеты-компаньоны можно развёртывать с компьютера через adb на одно или несколько устройств: вместе с командной строкой autojs6-companion (пакет npm) одна команда устанавливает AutoJs6 и плагины, выдаёт разрешения, импортирует настройки и записывает файлы, обычно без касаний устройства (требуется отладка по USB) (см. Документация проекта > [Companion Pack](https://supermonster003.github.io/AutoJs6-Documentation/#/companionPack?id=从电脑部署))
+* `Новое` Параметр "Очистить кэш центра плагинов" на странице "Параметры разработчика" для очистки онлайн-индекса, сведений об установленных плагинах, загруженных установочных пакетов и кэша значков (доступ: Настройки > Разработчик > Параметры разработчика > Кэш и сброс)
+* `Новое` Параметр "Область захвата экрана" на странице настроек для выбора одного приложения или всего экрана в диалоге разрешения на захват экрана в Android 14 и новее (по умолчанию весь экран; при захвате одного приложения координаты снимков могут отличаться от координат экрана) (доступ: Настройки > Выполнение сценария) _[`issue #591`](https://github.com/SuperMonster003/AutoJs6/issues/591)_
+* `Новое` Уведомление "Служба захвата экрана на переднем плане" указывает, для кого идёт захват (имя файла скрипта, заголовок веб-страницы, имя клиента MCP или плагина), и получило кнопку "Остановить" для завершения всех сеансов захвата экрана (для систем без способа остановить захват экрана, например HyperOS) _[`issue #601`](https://github.com/SuperMonster003/AutoJs6/issues/601)_
+* `Новое` Параметр "Перезапуск при зависании" на странице настроек, автоматически перезапускающий AutoJs6, если его главный поток не отвечает в течение выбранного времени (например, скрипт в бесконечном цикле в UI-потоке), и пункт "Отчеты о зависаниях" в параметрах разработчика для просмотра записанных отчётов (по умолчанию 60 секунд; не более 2 автоматических перезапусков за 10 минут) (доступ: Настройки > Выполнение сценария)
+* `Новое` Отладка скриптов AutoJs6 (включая TypeScript) и скриптов Node.js в VS Code и других отладчиках с поддержкой Debug Adapter Protocol (DAP) через плагин 3-Probe Debugger: точки останова, точки журнала, точки останова по данным, пошаговое выполнение, просмотр стека вызовов и переменных, а модуль debugging позволяет скрипту узнать, отлаживается ли он (для точек останова по данным нужна версия плагина 1.1.0 или новее; для отладки в VS Code нужен плагин VSCode 1.3.0 или новее; для отладки скриптов Node.js также нужен плагин Node.js Runtime 2.2.0 или новее) (см. Примеры > 3-Probe Debugger) _[`issue #62`](https://github.com/SuperMonster003/AutoJs6/issues/62)_
+* `Новое` Переключатель "Служба отладки" в боковой панели главной страницы для запуска службы отладки плагина 3-Probe Debugger, к которой подключаются отладчики, и пункт "Запуск с отладкой" в файловом менеджере и редакторе, чтобы скрипт перед запуском ждал подключения отладчика (требуется плагин 3-Probe Debugger)
+* `Новое` Панель отладки внизу редактора кода во время отладки с четырьмя страницами "Переменные", "Наблюдение", "Стек вызовов" и "Точки останова": поддерживаются условные точки останова, точки журнала и точки останова по данным (пауза при изменении значения), точки останова и выражения наблюдения сохраняются вместе с файлом, а точки останова срабатывают и в дочерних потоках и обратных вызовах таймеров (с движком Ace установка точки останова долгим нажатием на номер строки требует плагин Ace Editor 2.51.0 или новее)
+* `Новое` Модуль speech поддерживает предварительную загрузку и удержание речевых движков (speech.prepare и параметр keepLoaded), сеансы слова активации в фоне, чтение и запись постоянного ожидания слова активации (speech.resident) с возможностью назначить постоянному слову активации запуск скрипта, а результаты распознавания могут содержать временные метки каждого слова для создания субтитров (требуется 3-Macaw Speech 1.6.0 или новее, для временных меток 1.7.0 или новее) (см. Документация проекта > [Речь](https://supermonster003.github.io/AutoJs6-Documentation/#/speech))
+* `Новое` Параметр autoYield метода speech.wake, чтобы уступать микрофон, пока другое приложение (диктофон, голосовой ввод клавиатуры и т. п.) записывает, и возобновлять работу после окончания записи; методы pause/resume сеансов слова активации, а также методы pause/resume и свойство paused объекта speech.resident для приостановки обнаружения слова активации с освобождением микрофона; параметр autoYield метода speech.resident.set, чтобы задать, уступает ли постоянное ожидание слова активации микрофон, когда записывает другое приложение; если другое приложение записывает и плагин не может открыть микрофон или получает только тишину, код ошибки - MICROPHONE_BUSY (требуется 3-Macaw Speech 1.7.0 или новее) (см. Документация проекта > [Речь](https://supermonster003.github.io/AutoJs6-Documentation/#/speech))
+* `Новое` Избранное и недавние элементы в файловом менеджере, чтобы держать под рукой часто используемые каталоги и файлы и видеть недавно открытые файлы и каталоги; записи можно перетаскивать для сортировки, закреплять и удалять, а также выбрать, открывает ли нажатие запись сразу или переходит к расположению файла (для недавних каталогов нужен параметр "Запоминать папки") (доступ: меню пути > Избранное / Недавние, Настройки > Проводник файлов)
+* `Новое` Список файлов файлового менеджера можно показывать в несколько столбцов, а главную страницу файлов также разделить на панели, у каждой из которых свой каталог и история переходов назад / вперёд, с прямым копированием и перемещением файлов между панелями (по умолчанию число столбцов подбирается автоматически по ширине списка, число столбцов и панелей также можно задать отдельно для книжной и альбомной ориентации) (доступ: меню пути > Многоколоночный вид, Настройки > Проводник файлов > Многоколоночный вид)
+* `Новое` Списки на главной странице файлов файлового менеджера, в Центре плагинов и на вкладке плагинов главной страницы настраиваются щипком: сведение пальцев добавляет столбец, разведение убирает один (при разделении на панели меняется число панелей), а плавающая панель внизу во время щипка позволяет переключить режим отображения и изменить число
+* `Новое` Страница "Настроить пункты меню" файлового менеджера, чтобы менять порядок, показывать или скрывать и группировать пункты меню файлов и папок (долгое нажатие и перетаскивание для сортировки, сброс к умолчанию одним нажатием) (доступ: меню файла / папки > Ещё > Настроить пункты меню, Настройки > Проводник файлов > Настроить пункты меню)
+* `Новое` Меню первого уровня для каждого плагина в меню файлов и папок, в котором собраны действия плагина (например, меню "AutoJs4", которое показывается только при установленном плагине AutoJs4 Runtime); "История версий", "Отправить" и "Открыто другими приложениями" перенесены в "Ещё", а пункт "Установить AutoJs4 Runtime" убран (плагин устанавливается в Центре плагинов)
+* `Новое` Файловый менеджер позволяет открывать табличные файлы xlsx/xlsm/xls/csv/tsv/ods через плагин 3-Tally Sheet и применять к файлам ods инструменты для таблиц (если плагин не установлен, предлагается установить его в Центре плагинов; для ods требуется 3-Tally Sheet 1.1.0 или новее)
+* `Новое` Файловый менеджер позволяет открывать PDF-файлы через плагин 3-Paper PDF, а пункт "Создать PDF с поиском" в меню PDF-файла распознаёт текст в отсканированном PDF и сохраняет в той же папке копию с возможностью поиска (если плагин не установлен, предлагается установить его в Центре плагинов; для создания PDF с поиском требуется 3-Paper PDF 1.1.0 или новее и любой плагин OCR)
+* `Исправление` Проблема, из-за которой в некоторых диалогах подчёркивание поля ввода с сообщением об ошибке оставалось цвета темы, а не цвета ошибки, как его подпись
+* `Исправление` Проблема, из-за которой "Копия ярлыков" занимало место "Плагины" в меню ярлыков значка приложения; восстановлен переход в Центр плагинов с единым стилем значка и подписи
+* `Исправление` Проблема, из-за которой в светлой теме недоступные пункты меню панели инструментов выглядели так же, как доступные, и их было трудно различить
+* `Исправление` Проблема, из-за которой при ночном режиме "Следовать за системой" часть значков и цветов в Центре плагинов и на других экранах оставалась в прежней теме, если светлую или тёмную тему системы переключили, пока AutoJs6 не был запущен, а затем открыли его
+* `Исправление` Проблема, из-за которой в макете с направлением письма справа налево заголовки категорий на странице настроек и похожих страницах выравнивались по левому краю при отображении текста, который пишется слева направо, в отличие от пунктов настроек
+* `Исправление` При запуске скрипта через Intent по локальному пути без префикса file:// показывалось сообщение "Невозможно обработать файл", а параметры app.startActivity / app.intent, заданные строками, собранными во время выполнения, игнорировались, из-за чего целевое приложение не переходило на нужную страницу _[`issue #587`](https://github.com/SuperMonster003/AutoJs6/issues/587)_
+* `Исправление` Слушатели событий клавиш, касаний, уведомлений и других событий модуля events выполнялись в UI-потоке, из-за чего вызов click в них приводил к зависанию приложения, а вызов findOne и подобных методов завершался ошибкой _[`issue #590`](https://github.com/SuperMonster003/AutoJs6/issues/590)_
+* `Исправление` AutoJs6 аварийно завершался, отключая и службу специальных возможностей, когда JS-функция, переданная как Java-интерфейс (например, слушатель view.setOnClickListener), выбрасывала исключение в UI-потоке (теперь завершается только скрипт с ошибкой)
+* `Исправление` currentPackage / currentActivity / currentComponent некоторое время продолжали возвращать предыдущее приложение после возврата на главный экран или возврата в приложение из списка недавних, а после неожиданного завершения пользовательской службы Shizuku выбрасывали исключение, прерывавшее скрипт (см. Документация проекта > [Приложение на переднем плане](https://supermonster003.github.io/AutoJs6-Documentation/#/automator?id=%e5%89%8d%e5%8f%b0%e5%ba%94%e7%94%a8%e7%9a%84%e5%88%a4%e5%ae%9a-foreground-app)) _[`issue #585`](https://github.com/SuperMonster003/AutoJs6/issues/585)_
+* `Исправление` Таймеры setTimeout / setInterval не срабатывали, пока слушатель выполнялся медленно (например, слушатель события output процесса shell.spawn, который непрерывно выводит данные)
+* `Исправление` Несколько скриптов или движков, одновременно захватывающих экран, прерывали друг друга, из-за чего захват не удавался, а диалог разрешения появлялся снова и снова; после запуска другого зеркалирования или записи экрана captureScreen долго ждал и возвращал устаревший кадр; асинхронный захват экрана иногда приводил к аварийному завершению _[`issue #551`](https://github.com/SuperMonster003/AutoJs6/issues/551)_
+* `Исправление` hasService в shizuku.state мог оставаться false, хотя Shizuku был запущен и доступ разрешён, а команды shizuku, выполненные до подключения Shizuku, ошибочно сообщали "Нет разрешения на доступ к Shizuku" (теперь они сначала ждут подключения, а если его нет, сообщают "Shizuku не запущен или ещё не подключён")
+* `Исправление` После предоставления "Доступ к статистике использования" командой adb боковая панель главной страницы и Мастер разрешений по-прежнему показывали его как не предоставленный, а auto.setFlags с useUsageStats сообщал об отсутствии этого разрешения
+* `Исправление` Модуль http после включения, отключения или смены системного прокси продолжал подключаться прежним способом, а client.proxy со значением null не следовал системному прокси
+* `Исправление` Движок Rhino мог выбрасывать исключение при чтении стека вызовов объекта Error (например, new Error().stack) в async-функции
+* `Исправление` Исходные файлы, сохранённые в редакторе во время выполнения проекта Node.js, после завершения выполнения возвращались к содержимому на момент его начала
+* `Исправление` Ложное срабатывание долгого нажатия при прокрутке списка или переключении вкладок главной страницы жестом от значка плагина в Центре плагинов; пункты меню плавающей кнопки главной страницы не нажимались, если меню снова развернуть, пока оно сворачивается; переключение на вкладку плагинов сразу после открытия главной страницы могло привести к аварийному завершению; значок "Центр плагинов" в меню плавающей кнопки был слишком маленьким, а после пересоздания страницы долгое нажатие плавающей кнопки на других вкладках по-прежнему открывало Центр плагинов
+* `Исправление` После загрузки списка плагинов подсказка о пустом списке в Центре плагинов и на вкладке плагинов главной страницы иногда оставалась поверх показанного списка плагинов
+* `Исправление` Главная страница непрерывно перерисовывалась, пока отображалось приветствие, что увеличивало расход батареи
+* `Исправление` Состояние включения плагина, только что установленного или включённого в Центре плагинов, не сохранялось, если AutoJs6 сразу после этого завершался, а включённый плагин навсегда отключался, если его подпись временно не удавалось прочитать (например, во время переустановки)
+* `Исправление` После кратковременного сбоя подключения Центра плагинов к плагину вызовы этого плагина из скриптов постоянно сообщали "не включен в Центре плагинов" или ошибочно "Отсутствует плагин" (теперь сначала выполняется повторное подключение, а если подключиться не удаётся, в списке у плагина показывается "Временно отключен" с причиной, что отличает его от отключения вручную)
+* `Исправление` Центр плагинов предлагал обновления плагинов, требующие более новой версии AutoJs6, после которых плагин не удавалось включить (теперь такие обновления не предлагаются, пока версия AutoJs6 не будет соответствовать требованию, а перед установкой сообщается требуемая версия)
+* `Исправление` На эмуляторах x86_64 с трансляцией ARM (например, MuMu Player) плагины OpenCV, ImageQuant, 3-Block Compose и другие выбирали нативные библиотеки по ABI устройства, а не процесса AutoJs6, и не загружались (на обычных телефонах ничего не меняется)
+* `Исправление` Мастер установки плагинов отмечал плагин как отмененный, хотя тот был установлен, если нажать "Остановить установку" в момент завершения его установки
+* `Исправление` Если на устройстве было другое приложение, зарегистрированное для установки APK (например, MT Manager), перед каждой установкой плагина или APK сначала показывался выбор приложения (теперь установка сразу передаётся системному установщику)
+* `Исправление` Сведения об обновлениях плагинов не отображались на языке приложения, а история релизов была пустой или пропускала версии
+* `Исправление` Если переключатель "Сервер MCP" выключали до завершения запуска, все последующие попытки включения завершались ошибкой, а после принудительной остановки плагина MCP Server системой переключатель выключался (теперь AutoJs6 автоматически пробуждает плагин и переподключается к нему, а если пока восстановить не удаётся, показывает причину и советы по настройке)
+* `Исправление` Если переключатель MCP Server ни разу не переключали в Центре плагинов, при открытии настроек MCP Server из боковой панели главной страницы открывалась страница настроек плагина в Центре плагинов, а не собственная страница настроек плагина _[`MCP Server #3`](https://github.com/SuperMonster003/AutoJs6-Plugin-MCP-Server/issues/3)_
+* `Исправление` Если система блокировала подключение AutoJs6 к официальным плагинам (например, из-за ограничений связанного запуска и работы в фоне в vivo / ColorOS / Flyme и подобных системах), переключатель "Сервер MCP" и Центр плагинов показывали только общие или английские сообщения, а "Активировать" приходилось нажимать дважды (теперь показывается "Подключение заблокировано системой" и что нужно разрешить в настройках системы, а соответствующую страницу настроек можно открыть напрямую) _[`MCP Server #3`](https://github.com/SuperMonster003/AutoJs6-Plugin-MCP-Server/issues/3)_
+* `Исправление` Если плагин-компаньон специальных возможностей (например, 3-Adapt A11y) был настроен следовать за AutoJs6, после принудительной остановки плагина системой его служба специальных возможностей выключалась, и её приходилось включать вручную (теперь AutoJs6 снова включает её с помощью своих разрешений Root, "Изменение безопасных настроек" или Shizuku)
+* `Исправление` Соединение AutoJs6 с плагином так и не освобождалось, если 3-Stove Agent отключался до завершения подключения, просмотр архива закрывался раньше времени, упаковка прерывалась или операция, вызывающая плагин, отменялась именно в момент подключения
+* `Исправление` Если каталоги скриптов, заданные в плагине 3-Stove Agent, не соответствовали требованиям, при первом подключении сообщалось только о тайм-ауте без указания причины, а скрипты, вызывающие AI-плагины, и задачи 3-Stove Agent при невозможности подключиться к плагину ждали весь тайм-аут запроса, прежде чем завершиться ошибкой (теперь причина сообщается сразу, и ai.agent.status тоже поясняет, почему подключиться не удалось) _[`issue #589`](https://github.com/SuperMonster003/AutoJs6/issues/589)_
+* `Исправление` Если система приостанавливала процесс плагина APK Builder во время упаковки приложения, диалог упаковки останавливался без каких-либо сообщений, а отмена на шаге подписи считалась неудачной упаковкой (требуется плагин APK Builder Template 1.3.0 или новее)
+* `Исправление` Когда редактор кода использовал движок Ace, медленный ответ движка приводил к сохранению или запуску текста без последних изменений, а после обновления плагина Ace Editor во время работы AutoJs6 при каждом открытии файла движок загружался дважды и на мгновение появлялся белый экран
+* `Исправление` На Android 7.x при использовании редактором кода движка JsDroidEditor нажатие на текстовую область не открывало экранную клавиатуру, а сохранение скриптов завершалось ошибкой fchmod EPERM, и сохранить их под другим именем во внешнее хранилище было нельзя
+* `Исправление` Приложение аварийно завершалось после перехода в фоновый режим или открытия другой страницы, например страницы журналов, когда в редакторе кода были большие несохраненные изменения
+* `Исправление` При использовании редактором кода движка JsDroidEditor команда "Форматировать код" всегда сообщала об ошибке, а форматирование разрывало разделители цифр, литералы BigInt и приватные члены классов, вызывая синтаксическую ошибку (теперь при неудаче форматирования указывается причина, а код остаётся без изменений)
+* `Исправление` Команда "Скопировать" на странице журналов подвисала при большом количестве журналов, а на некоторых устройствах ничего не копировала (теперь копируется последняя часть, которая помещается в буфер обмена, с указанием числа записей, а вместо этого можно поделиться журналами или экспортировать их в файл)
+* `Исправление` На Android 17 и новее переключатель режима сервера сразу выключался сам, режим сервера не включался, если не удавалось запустить обнаружение в локальной сети, а показанный адрес не обновлялся после смены сети (теперь при отсутствии разрешения "Локальная сеть" показывается пояснение, а если режим не удаётся включить, объясняется причина) _[`issue #600`](https://github.com/SuperMonster003/AutoJs6/issues/600)_
+* `Исправление` AutoJs6 ошибочно считал плагин VSCode или JetBrains не отвечающим и разрывал соединение при передаче большого объёма данных, проекты без packageName и подобных полей не запускались через плагин VSCode, а среда выполнения (runtime) скрипта не освобождалась после его завершения (причина неудачной распаковки проекта теперь отображается в выводе VSCode) _[`issue #597`](https://github.com/SuperMonster003/AutoJs6/issues/597)_
+* `Исправление` Ошибки перевода и отсутствующие переводы некоторых текстов в многоязычном интерфейсе
+* `Исправление` Если для "Источник документации" выбрано "Онлайн-документы", страницы документации, кроме главной, открывались с ошибкой 404
+* `Исправление` На Android 7.0 онлайн-документация не загружалась, а скрипты при обращении к HTTPS-адресам github.io и autojs6.com не проходили проверку сертификата
+* `Исправление` Параметры запуска в project.json, записанные как hideLogs, hideSplash и т. п., действовали в упакованных приложениях наоборот, а их значение менялось на противоположное при каждом сохранении конфигурации проекта; уже инвертированные значения не восстанавливаются автоматически, проверьте их один раз или используйте logsVisible и аналогичные ключи _[`issue #596`](https://github.com/SuperMonster003/AutoJs6/issues/596)_
+* `Исправление` Если в project.json были ошибки формата, которые не удавалось исправить автоматически, параметры, записанные под некоторыми именами ключей, в одинарных кавычках, с экранированием, со значениями без кавычек, с комментариями или лишними запятыми, игнорировались и принимали значения по умолчанию, а одноимённые ключи в node, bun или agent ошибочно читались как конфигурация проекта (см. Документация проекта > [Имена ключей и правила чтения](https://supermonster003.github.io/AutoJs6-Documentation/#/projectConfig?id=%e9%94%ae%e5%90%8d%e4%b8%8e%e8%af%bb%e5%8f%96%e8%a7%84%e5%88%99))
+* `Исправление` После сохранения на странице конфигурации проекта папка проекта отображалась как файл неизвестного типа (значок вопроса с размером, без кнопок "Запустить" и "Редактировать"), когда файловый менеджер возвращался в родительскую папку проекта
+* `Исправление` После смены языка интерфейса действия плагинов в меню файлового менеджера показывались с названиями на прежнем языке, а нажатие на эти действия во время обновления списка плагинов не выполняло их
+* `Исправление` "Копировать в" в файловом менеджере бесконечно копировал папку в саму себя или в одну из её вложенных папок (теперь появляется сообщение, что так скопировать или переместить нельзя)
+* `Исправление` Сообщения, появлявшиеся внизу во время множественного выбора в файловом менеджере и Центре плагинов, закрывали панель множественного выбора, и её кнопки нельзя было нажать
+* `Исправление` Позиция прокрутки списка файлового менеджера смещалась после возврата в предыдущую папку, входа в режим разделённого экрана или выхода из него либо пересоздания страницы, а свёрнутые категории снова разворачивались
+* `Исправление` После выбора Shizuku в файловом менеджере, редакторе кода и других местах отказ в диалоге разрешения никак не пояснялся, а после отказа с запретом повторных запросов повторный выбор ни к чему не приводил
+* `Исправление` При неудачном чтении через Shizuku или Root ограниченной папки, такой как Android/data, страница файлового менеджера лишь предлагала Shizuku или Root и не показывала причину сбоя
+* `Исправление` Курсор и маркеры выделения полей ввода, открытых позже (например, в интерфейсах скриптов), принимали цвет темы, как только он был применён к курсору и маркерам другого поля ввода (Android 10 и выше)
+* `Исправление` Если project.json упакованного приложения не содержал разрешений, нужных для службы переднего плана, захвата экрана или запуска при загрузке, приложение аварийно завершалось при включении "Служба переднего плана", захват экрана завершался ошибкой лишь после согласия в диалоге разрешения, а при загрузке приложение не запускалось и ничего не сообщало (теперь эти разрешения всегда сохраняются при упаковке, а при их отсутствии сразу объясняется причина; уже упакованные приложения нужно упаковать заново с плагином APK Builder Template 1.3.0 или новее) _[`issue #594`](https://github.com/SuperMonster003/AutoJs6/issues/594)_
+* `Исправление` Упакованные приложения на Android 11 и новее не видели другие приложения, app.launch / launchApp возвращали false для установленных приложений, а app.launchApp при нескольких приложениях с одинаковым названием не запускал то, у которого есть точка входа для запуска (уже упакованные приложения нужно упаковать заново с плагином APK Builder Template 1.3.0 или новее) (см. Документация проекта > [app.launchApp](https://supermonster003.github.io/AutoJs6-Documentation/#/app?id=app-launchapp-appname))
+* `Исправление` Если в упакованном приложении служба специальных возможностей была выключена, подсказка предлагала выбрать AutoJs6, а не само упакованное приложение; упакованные приложения не читали useFeatures, из-за чего нельзя было использовать continuation, а с включённым параметром "Для запуска нужен доступ к общему хранилищу" аварийно завершались, как только появлялся диалог доступа к хранилищу (уже упакованные приложения нужно упаковать заново с плагином APK Builder Template 1.3.0 или новее) (см. Документация проекта > [auto.waitFor](https://supermonster003.github.io/AutoJs6-Documentation/#/automator?id=auto-waitfor))
+* `Улучшение` Первое обращение к Java-пакетам и классам после загрузки dex / jar / aar во время выполнения, а также первое создание объектов Java-классов, генерируемых во время выполнения, например JavaAdapter, занимает заметно меньше времени
+* `Улучшение` Сеансы захвата экрана используются совместно в процессе AutoJs6: скрипты, дочерние скрипты, скрипты Node.js и Bun, веб-страницы, MCP Server и другие используют одно разрешение на захват экрана и больше не прерывают друг друга, а images.getScreenCaptureOptions сообщает, используется ли сеанс совместно, и число участников (можно выключить в настройках) (доступ: Настройки > Выполнение сценария > Общий сеанс захвата экрана)
+* `Улучшение` Пока несколько скриптов используют общий сеанс захвата экрана, одновременно может идти только одна запись экрана: другой скрипт, начинающий запись, получает ошибку с указанием того, кто уже записывает, а во время записи captureScreen других скриптов возвращает записываемое изображение
+* `Улучшение` images.captureScreen работает быстрее: на неподвижном экране последний кадр возвращается почти сразу, несколько скриптов, одновременно делающих снимки, больше не ждут своей очереди, а когда нового кадра нет (например, при выключенном экране), предыдущий снимок возвращается быстрее; то же относится к снимкам в скриптах Node.js и Bun
+* `Улучшение` После того как автоматический запрос захвата экрана из images.captureScreen был отклонён или истекло время ожидания, в рамках того же запуска диалог разрешения больше не появляется снова и снова, а выбрасывается исключение с указанием причины (явный вызов images.requestScreenCapture запрашивает разрешение снова) _[`issue #601`](https://github.com/SuperMonster003/AutoJs6/issues/601)_
+* `Улучшение` Если главный скрипт проекта находится не в корневом каталоге проекта, модули, подключаемые через require по относительному пути в главном скрипте, сначала ищутся в корневом каталоге проекта, а если не найдены, в каталоге главного скрипта
+* `Улучшение` app.launch / launchPackage / launchApp выводят в консоль предупреждение с причиной и способом решения, когда запуск не удался или может быть заблокирован системой (например, нет разрешения "Отображать поверх других приложений"), возвращаемое значение не меняется (см. Документация проекта > [Сбои запуска](https://supermonster003.github.io/AutoJs6-Documentation/#/app?id=%e5%90%af%e5%8a%a8%e5%a4%b1%e8%b4%a5%e6%88%96%e7%95%8c%e9%9d%a2%e6%9c%aa%e6%89%93%e5%bc%80-launch-failures))
+* `Улучшение` client.proxy модуля http принимает строки вида "host:port", "socks5://host:port", "direct" и т. п., новый параметр запроса proxy действует только для текущего запроса, а при неверном значении ошибка перечисляет допустимые формы записи (см. Документация проекта > [HttpRequestBuilderOptions](https://supermonster003.github.io/AutoJs6-Documentation/#/httpRequestBuilderOptionsType?id=p-proxy))
+* `Улучшение` Параметры targetBytes и quality метода gallery.convert можно использовать для вывода в PNG, чтобы получить PNG со сжатием с потерями (требуется 3-Maple Image 3.5.0 или новее)
+* `Улучшение` Загрузка плагинов стала надёжнее: если не удаётся подключиться к raw.githubusercontent.com, список плагинов загружается с зеркала jsDelivr, прерванные загрузки автоматически повторяются с докачкой, а если загрузка всё равно не удалась, показываются сведения о сбое и можно скопировать ссылку для загрузки или загрузить через браузер или системный диспетчер загрузок
+* `Улучшение` Центр плагинов теперь загружает устанавливаемые и обновляемые плагины в фоне, показывает ход загрузки в элементе списка и может загружать несколько плагинов одновременно, а уход из Центра плагинов не прерывает загрузку; перед установкой проверяются размер, имя пакета, версия и подпись установочного пакета, а проверенные пакеты сохраняются, так что повторная установка после отмены или сбоя не требует новой загрузки
+* `Улучшение` Элементы списка Центра плагинов стали компактнее: справа всегда две кнопки, основное действие (кнопка установки или переключатель включения) и "Ещё", цвет названия плагина показывает такие состояния, как только что установлен, ошибка включения и отключён, а нажатие в другом месте элемента открывает сведения
+* `Улучшение` В центре плагинов плагины со старым SDK, установленные на устройстве, но не включенные в индекс плагинов (например, плагины времен Auto.js Pro), теперь показывают на месте описания "[ Плагин со старым SDK ]" вместо "[ Неизвестное Описание ]"
+* `Улучшение` Изменения на странице настроек плагина в Центре плагинов: у плагинов без точки входа в лаунчере нельзя включить "Показывать значок в лаунчере", "Скрыть плагин" заменён переключателем "Показывать плагин", порядок групп изменён, а "Расширенная защита" плагина 3-Adapt A11y показывается только в Android 17 и новее
+* `Улучшение` На странице инструкции по использованию плагина можно отдельно скопировать содержимое, Markdown или выбранные блоки кода, а страница истории релизов имеет подзаголовок с названием плагина и без сети показывает историю релизов, встроенную в плагин
+* `Улучшение` Когда плагин TypeScript Engine отказывается компилировать (например, при устаревшем системном WebView), первая строка консоли и toast теперь показывают причину, названную плагином, а не всегда сообщают, что плагин компилятора TypeScript недоступен
+* `Улучшение` В мастере установки плагинов переключатель описаний плагинов по умолчанию включён и запоминает выбор, в любом предустановленном профиле можно отметить другие плагины, а после ручного изменения выбора показывается "Пользовательский"
+* `Улучшение` В меню центра плагинов и в мастер установки плагинов добавлен пункт "Обновление с 6.7 до 6.8", открывающий руководство по обновлению в документации проекта (функции, которые теперь предоставляются плагинами, и соответствующие плагины, значение частых ошибок, что делать при сбое установки плагина и т. д.)
+* `Улучшение` Прерванные загрузки моделей генерации кода и шрифтов редактора автоматически повторяются с докачкой, а если один адрес загрузки не работает, используется следующий
+* `Улучшение` Кнопки, флажки, радиокнопки, поля ввода и ссылки диалогов без собственного цвета следуют цвету темы (раньше они всегда были синими) и подстраиваются под фон диалога, чтобы оставаться хорошо видными (диалоги, создаваемые скриптами через модуль dialogs, не изменились)
+* `Улучшение` На страницу настроек добавлена категория "Разработчик" с ранее скрытым пунктом "Параметры разработчика"; параметры разработчика разбиты на новые разделы, "Настройки службы ИИ" и "Настройки почты" теперь задаются в собственном интерфейсе плагинов 3-Stone AI и 3-Stamp Mail, а "GitHub Token" перенесён в Настройки центра плагинов > Источник онлайн-плагинов
+* `Улучшение` Кнопка "Обратная связь" на странице "О приложении" заменена кнопкой "GitHub" (открывает главную страницу проекта); из пояснения, которое показывается при долгом нажатии на настройку "О приложении и разработчике", убрана кнопка "Вступить в группу", а это пояснение и пояснение к настройке "Источник документации" сообщают, что поддержка AutoJs6 прекращена
+* `Улучшение` Список "Лицензии" на странице "О приложении" дополнен открытыми библиотеками, которые действительно использует AutoJs6, и их лицензиями (было 21 запись, добавлено 43)
+* `Улучшение` Ограниченные настройки специальных возможностей могут сниматься автоматически через Shizuku или Root, менеджер службы специальных возможностей выделяет состояние только при подтверждённом ограничении, а если снять его не удаётся, показывает ручные способы решения
+* `Улучшение` auto(mode) (например, auto("fast")), как и auto(), проверяет, что служба специальных возможностей включена: если она выключена и не может быть включена автоматически, открываются настройки специальных возможностей и скрипт останавливается (см. Документация проекта > [auto](https://supermonster003.github.io/AutoJs6-Documentation/#/automator?id=auto-mode))
+* `Улучшение` Журналы на странице журналов остаются доступными после перезапуска приложения или его завершения системой, после пересоздания страницы сохраняются позиция прокрутки и размер текста, а долгое нажатие на запись включает множественный выбор для копирования или отправки
+* `Улучшение` Предупреждение журнала о неосвобождённой среде выполнения (runtime) указывает расположение страницы диагностики памяти, а нажатие на него сразу открывает эту страницу
+* `Улучшение` Режим клиента и режим сервера распознают плагин AutoJs6 для JetBrains (для IntelliJ IDEA, WebStorm и т. п.): сообщения и менеджеры показывают название и версию IDE, а начало и завершение скриптов сообщаются IDE, так что скрипт можно остановить кнопкой остановки в IDE
+* `Улучшение` Если проект или место вывода упаковки находится в общем хранилище, а у AutoJs6 нет разрешения "Доступ ко всем файлам", показывается диалог с пояснением, из которого можно сразу предоставить разрешение
+* `Улучшение` Если на странице "Сборка APK" выбрана схема подписи только "V1", диалог ошибки упаковки объясняет причину (приложение, подписанное только схемой V1, нельзя установить на Android 11 и новее) и предлагает выбрать схему с V2
+* `Улучшение` Упакованные приложения больше не объявляют страницы и точки входа самого AutoJs6 (главная страница, настройки, редактор, Центр плагинов, виджеты рабочего стола, плагин Tasker и т. п.), app.startActivity и подобные методы открывают только страницы настроек и журнала самого упакованного приложения, а анализ разметки больше не предлагает "Генерировать код"
+* `Улучшение` Упакованные приложения больше не содержат компилятор DEX: jar и aar из проекта преобразуются в DEX заранее при упаковке, а для jar, получаемых только во время выполнения, нужно отметить параметр "Компиляция DEX во время выполнения" на странице "Сборка APK"
+* `Улучшение` Упакованные приложения больше не содержат нужные только AutoJs6 интерфейс, пакеты-компаньоны, файловый менеджер, Центр плагинов, код упаковки и компиляции и связанные с ними библиотеки, а также клиентский код плагинов Python, Lua, QuickJS, AutoJs4, Java и Kotlin Runtime, и вместе с отказом от встроенного компилятора DEX стали в сумме меньше примерно на 17 MB; если скрипт использует эти функции или библиотеки, ошибка сообщает, что они доступны только в AutoJs6 (см. Документация проекта > [Страницы и классы AutoJs6, которых нет в упакованных приложениях](https://supermonster003.github.io/AutoJs6-Documentation/#/qa?id=%e6%89%93%e5%8c%85%e5%ba%94%e7%94%a8%e4%b8%ad%e6%b2%a1%e6%9c%89%e7%9a%84-autojs6-%e9%a1%b5%e9%9d%a2%e4%b8%8e%e7%b1%bb)) (см. Документация проекта > [Библиотеки, которых нет в упакованных приложениях](https://supermonster003.github.io/AutoJs6-Documentation/#/scriptingJava?id=%e6%89%93%e5%8c%85%e5%ba%94%e7%94%a8%e4%b8%8d%e5%8c%85%e5%90%ab%e7%9a%84%e5%ba%93))
+* `Улучшение` В упакованных приложениях недоступны camera, gallery, terminal, yolo, installer, plugins.tools, а также части alarms, video, audio, files.batchRename и ai.agent, которым нужен плагин: запросы состояния сообщают о недоступности, а остальные вызовы выбрасывают ошибку с кодом PACKAGED_APP_UNAVAILABLE (alarms.system, video.record и audio.record работают как обычно) (см. Документация проекта > [Страницы и классы AutoJs6, которых нет в упакованных приложениях](https://supermonster003.github.io/AutoJs6-Documentation/#/qa?id=%e6%89%93%e5%8c%85%e5%ba%94%e7%94%a8%e4%b8%ad%e6%b2%a1%e6%9c%89%e7%9a%84-autojs6-%e9%a1%b5%e9%9d%a2%e4%b8%8e%e7%b1%bb))
+* `Улучшение` Со страницы конфигурации проекта удалён не действовавший флажок "Стабильный режим", а в project.json 3 проектов разметки (layout) из примеров используются канонические ключи (by [X-SCI-TECH](https://github.com/X-SCI-TECH)) _[`issue #598`](https://github.com/SuperMonster003/AutoJs6/issues/598)_ _[`pr #599`](https://github.com/SuperMonster003/AutoJs6/pull/599)_
+* `Улучшение` На странице конфигурации проекта появилось больше редактируемых полей (тип проекта, параметры запуска, слоган заставки и свёрнутые по умолчанию "Параметры сборки APK"), в меню добавлен пункт "Редактировать project.json", а при возврате из редактора страница перечитывает файл
+* `Улучшение` При сохранении project.json со страницы конфигурации проекта или страницы упаковки сохраняются ключи, которые страница не затрагивает, и их исходное положение, а arm64 в abis распознаётся как arm64-v8a
+* `Улучшение` Рабочий каталог скриптов по умолчанию создаётся автоматически, когда доступ к хранилищу предоставлен, вместо сообщения "Каталог не существует"; без доступа файловый менеджер объясняет, какое разрешение нужно, и предлагает кнопку "Предоставить разрешение"
+* `Улучшение` Диалог "Доступ к каталогам" файлового менеджера стал списком вариантов со значками, у каждого есть описание назначения и состояние, а недоступные варианты затенены с объяснением причины
+* `Улучшение` Меню пути файлового менеджера перестроено: кнопки расположены в два ряда с сокращёнными подписями, Android/data и подобные пункты перенесены в свёрнутый по умолчанию раздел "Ещё", меню остаётся открытым при открытии диалога или страницы настроек, а на широких экранах показывается у конца строки пути
+* `Улучшение` Долгое нажатие на любой сегмент строки пути вверху файлового менеджера копирует полный путь от корня до этого сегмента
+* `Улучшение` "Резервные копии правок" файлового менеджера переименованы в "Резервные копии привилегированных правок" и поясняют своё назначение (копии, автоматически сохранённые перед правкой через Shizuku / Root), а без разрешения этот пункт затенён с указанием причины
+* `Улучшение` Изменены кнопки в строках файлового менеджера: нажатие на установочный пакет, изображение, аудио- или видеофайл показывает сведения, просмотр и воспроизведение выполняются кнопками в строке, строки изображений получили кнопку "Редактировать", строки папок проектов кнопки "Запустить" и "Редактировать", а строки файлов больше не показывают значок плагина
+* `Улучшение` Если действие плагина или операция с архивом в файловом менеджере не удаётся, сообщение теперь выводится на языке интерфейса и объясняет причину и что делать, а не показывает внутреннюю ошибку на английском; если папку в архиве не удаётся прочитать, архив можно сразу открыть заново
+* `Улучшение` Изменения версий некоторых зависимостей или локальных библиотек _[`CHANGELOG.md`](https://github.com/SuperMonster003/AutoJs6/blob/master/app/src/main/assets-app/doc/CHANGELOG.md#v681)_
+
+# v6.8.0
+
+###### 2026/11/03 - Часть функций перенесена в плагины; обновляйте с осторожностью
+
+* `Подсказка` Часть встроенных функций предоставляется отдельными плагинами (например, OCR, распознавание штрихкодов, OpenCV, OpenCC, Pinyin, MediaInfo, терминал и автономная документация проекта); перед использованием установите и включите соответствующие плагины в Центре плагинов
+* `Подсказка` Promise и часть синтаксиса движка Rhino теперь следуют спецификации ECMAScript (например, обратные вызовы Promise выполняются как микрозадачи, а повторное присваивание const-переменной вызывает TypeError); скрипты, зависящие от прежнего поведения, могут потребовать доработки
+* `Подсказка` Элемент console и плавающее окно консоли показывают журнал текущего скрипта; глобальный журнал доступен через globalconsole или страницу журналов
+* `Подсказка` Целевая версия SDK упакованных приложений изменена с 29 на 37; доступ к общему хранилищу и локальной сети требует разрешений согласно требованиям системы
+* `Подсказка` При использовании images и других функций OpenCV в упакованных приложениях необходимо выбрать плагин OpenCV при упаковке
+* `Новое` Мастер настройки для последовательного запроса разрешений и установки плагинов при первом использовании; после первого запуска доступен из приветствия на главной странице (доступ: Настройки > Конфигурация > Мастер настройки)
+* `Новое` Мастер установки плагинов для выбора официальных плагинов по категориям и пакетной установки, с тихой установкой через плагин 3-Setup Installer при наличии авторизации Shizuku/Root/Dhizuku (доступ: Мастер настройки/меню плавающей кнопки на вкладке плагинов главной страницы/меню "+" Центра плагинов)
+* `Новое` Мастер разрешений для выбора нужных разрешений и их последовательного запроса, со встроенными профилями "Стандартный"/"Минимальный"/"Все" и пользовательскими профилями (доступ: Мастер настройки/кнопка заголовка группы "Разрешения" в боковой панели)
+* `Новое` Движок Rhino поддерживает синтаксис class, включая поля, статические блоки, приватные члены, наследование встроенных типов Error/Array/Map и расширение классов и интерфейсов Java (см. Документация проекта > [Синтаксис классов](https://supermonster003.github.io/AutoJs6-Documentation/#/classSyntax))
+* `Новое` Движок Rhino поддерживает async/await, включая async-функции, async-стрелочные функции, async-методы, async-генераторы и for await (см. Документация проекта > [async/await и продолжения](https://supermonster003.github.io/AutoJs6-Documentation/#/asyncAwait))
+* `Новое` Плагины Node.js Runtime и Bun Runtime для запуска скриптов и проектов Node.js и Bun с доступом к большинству возможностей AutoJs6, таких как автоматизация, изображения, интерфейс и файлы
+* `Новое` Плагины Python Runtime, Lua Runtime и QuickJS Runtime для запуска скриптов Python, Lua и QuickJS (JavaScript)
+* `Новое` Плагины Java Runtime и Kotlin Runtime для компиляции и выполнения кода Java/Kotlin (Java требует Android 7+, Kotlin требует Android 8+)
+* `Новое` Плагин TypeScript Engine для компиляции и запуска файлов и проектов TypeScript, с проверкой типов и разметкой TSX в режиме UI; запланированные задачи, ярлыки и страница журналов также могут запускать TypeScript
+* `Новое` Модуль ai для вызова локальных или онлайн-моделей через плагины поставщиков ИИ (например, 3-Stone AI), с потоковым выводом, постоянными сессиями и структурированными результатами JSON (см. Примеры > ai)
+* `Новое` API скриптов ai.agent для запуска и управления задачами 3-Stove Agent (включая режим планирования и фоновые задачи); скрипты также можно регистрировать для вызова агентом (требуется 3-Stove Agent) (см. Примеры > agent)
+* `Новое` Плагин MCP Server для доступа к скриптам, файлам и операциям устройства AutoJs6 через клиенты MCP (доступ: боковая панель/Центр плагинов)
+* `Новое` Модуль compose для создания интерфейсов, плавающих окон и диалогов на Jetpack Compose; редактор кода может открывать интерфейсы для правки в визуальном конструкторе 3-Block Compose (требуется 3-Block Compose) (см. Примеры > 3-Block Compose)
+* `Новое` Модуль speech для офлайн-распознавания речи, обнаружения слова активации, синтеза речи, распознавания диктора и анализа звука (требуется 3-Macaw Speech) (см. Примеры > 3-Macaw Speech)
+* `Новое` Плагин 3-Shell Terminal для работы с терминалом в приложении; скрипты могут управлять сессиями терминала через глобальный объект terminal (доступ: боковая панель/панель инструментов проекта/меню папок файлового менеджера) (см. Примеры > Терминал)
+* `Новое` Модуль installer для установки, обновления и удаления приложений, с тихими операциями через Shizuku/Root/Dhizuku (требуется 3-Setup Installer) (см. Документация проекта > [Установщик](https://supermonster003.github.io/AutoJs6-Documentation/#/installer))
+* `Новое` Модуль mail для отправки, получения и поиска писем, загрузки вложений и отслеживания новых писем (требуется 3-Stamp Mail) (см. Документация проекта > [Почта](https://supermonster003.github.io/AutoJs6-Documentation/#/mail))
+* `Новое` Модуль epub для чтения содержимого электронных книг и открытия читалки (требуется 3-Folio EPUB) (см. Документация проекта > [Электронные книги](https://supermonster003.github.io/AutoJs6-Documentation/#/epub))
+* `Новое` Модуль gallery для выбора, просмотра, редактирования и преобразования изображений (требуется 3-Maple Image) (см. Документация проекта > [Галерея](https://supermonster003.github.io/AutoJs6-Documentation/#/gallery))
+* `Новое` Глобальный объект imgui для создания плавающих окон и полноэкранных интерфейсов на Dear ImGui (требуется плагин ImGui)
+* `Новое` Модуль yolo для обнаружения объектов через плагин YOLO (см. Документация проекта > [YOLO](https://supermonster003.github.io/AutoJs6-Documentation/#/yolo))
+* `Новое` Метод files.batchRename для пакетного переименования файлов по правилам, таким как поиск и замена, регулярные выражения, счетчики и даты, с предпросмотром и отменой (требуется Batch Rename) (см. Документация проекта > [Файлы](https://supermonster003.github.io/AutoJs6-Documentation/#/files))
+* `Новое` Модуль plugins.tools для получения списка и вызова инструментов, предоставляемых плагинами (требуется плагин, предоставляющий инструменты) (см. Документация проекта > [Плагины](https://supermonster003.github.io/AutoJs6-Documentation/#/plugins))
+* `Новое` Методы images.quantize/quantizeToFile и параметр квантования images.save и связанных методов для сжатия изображений PNG (требуется Image Quantization)
+* `Новое` Модуль flow и глобальный метод waitAsync для построения цепочек ожиданий и действий, с ветвлениями, циклами, тайм-аутами, повторами и отменой (см. Документация проекта > [Поток](https://supermonster003.github.io/AutoJs6-Documentation/#/flow))
+* `Новое` Методы автоматизации smartClick/scrollUntil/typeInto/launchAndWait и методы ожидания waitForIdle/waitForToast для нажатия элементов, прокрутки до нахождения, ввода текста и переключения приложений (с поддержкой цепочек Flow)
+* `Новое` Метод select поддерживает строковый синтаксис селекторов, сочетающий атрибуты, регулярные выражения и логические условия
+* `Новое` Методы isStale/waitUntilGone/toJSON/first/last/clickEach и другие для UiObject и коллекций элементов, для ожидания состояния узлов, сериализации и поэлементных действий
+* `Новое` Методы auto.findWindows/explain/dump для получения окон по условиям, диагностики селекторов и выгрузки дерева узлов
+* `Новое` Методы shell.spawn/shizuku.spawn для запуска команд как процессов и чтения вывода в реальном времени, с записью ввода, псевдотерминалами и завершением процессов (параметр adb и shizuku.spawn требуют Shizuku, параметр root требует прав Root)
+* `Новое` Конструктор Shell поддерживает объект параметров { cmd, root, adb, pty, env, cwd }, добавлены методы $shell.setDefaultOptions/checkAccess и другие (совместимо с Auto.js Pro)
+* `Новое` Модуль settings для чтения, изменения и экспорта настроек приложения по категориям (Ref to [Auto.js Pro](https://g.pro.autojs.org/)) (см. Документация проекта > [Настройки](https://supermonster003.github.io/AutoJs6-Documentation/#/settings))
+* `Новое` Модуль work_manager для управления запланированными и широковещательными задачами (Ref to [Auto.js Pro](https://g.pro.autojs.org/)) (см. Документация проекта > [Work Manager](https://supermonster003.github.io/AutoJs6-Documentation/#/workManager))
+* `Новое` Модуль power_manager для проверки и запроса исключения из оптимизации батареи (Ref to [Auto.js Pro](https://g.pro.autojs.org/)) (см. Документация проекта > [Power Manager](https://supermonster003.github.io/AutoJs6-Documentation/#/powerManager))
+* `Новое` Модуль memory для чтения в скриптах диагностики памяти AutoJs6, например снимков памяти, неосвобожденных сред выполнения скриптов и дампов кучи hprof (см. Документация проекта > [Память](https://supermonster003.github.io/AutoJs6-Documentation/#/memory)) _[`issue #452`](https://github.com/SuperMonster003/AutoJs6/issues/452)_
+* `Новое` Модуль tts для преобразования текста в речь (см. Документация проекта > [Текст в речь](https://supermonster003.github.io/AutoJs6-Documentation/#/tts))
+* `Новое` Глобальный объект pangu для обработки и проверки пробелов между китайским и западным текстом (см. Документация проекта > [Пробелы в тексте](https://supermonster003.github.io/AutoJs6-Documentation/#/pangu))
+* `Новое` Методы distance/blend/contrast/harmony и другие, а также объект colors.theme в модуле colors для расчетов цвета, создания палитр, преобразования в цветовые пространства OKLab/OKLCH и изменения цвета темы приложения (см. Примеры > Изображения и цвета)
+* `Новое` Методы images.countPointsByColor/getMeanColor для подсчета пикселей заданного цвета и получения среднего цвета
+* `Новое` Метод device.getMarketName и свойство device.pageSize (getter) для получения коммерческого названия устройства и размера страницы памяти системы _[`issue #513`](https://github.com/SuperMonster003/AutoJs6/issues/513)_
+* `Новое` Методы console.setTimeVisible/setTimeFormat/setColorful/setAvoidStatusBar/setInputVisible и соответствующие параметры console.build
+* `Новое` Методы runtime.loadAar/loadJarWithR8 для динамической загрузки файлов AAR и загрузки файлов JAR через плагин R8 Compiler (последнее экспериментально)
+* `Новое` Разметка UI поддерживает ресурсы из каталога res проекта, такие как строки, цвета, стили и изображения, и выбирает каталоги с квалификаторами по ночному режиму, языку, ориентации экрана и другим условиям (см. Документация проекта > [Пользовательский интерфейс](https://supermonster003.github.io/AutoJs6-Documentation/#/ui))
+* `Новое` Нативная разметка Android XML поддерживает больше атрибутов элементов, разметки ConstraintLayout/CoordinatorLayout и компоненты Material (см. Документация проекта > [Атрибуты Android XML](https://supermonster003.github.io/AutoJs6-Documentation/#/uiAndroidAttributes))
+* `Новое` Метод ui.useAndroidLayout для включения нативных элементов макета Android
+* `Новое` Элемент globalconsole в режиме UI для глобального журнала; элементы console поддерживают настройку заголовка, оформления и поля ввода
+* `Новое` Слушатели событий в режиме UI поддерживают приостановку корутин (например, dialogs.confirm(...).await()); для этого в проекте скрипта должна быть включена функция continuation (см. Документация проекта > [Продолжения](https://supermonster003.github.io/AutoJs6-Documentation/#/continuation))
+* `Новое` Обратные вызовы базы данных модуля sqlite поддерживают метод onDowngrade для обработки понижения версии базы данных (см. Документация проекта > [SQLite](https://supermonster003.github.io/AutoJs6-Documentation/#/sqlite))
+* `Новое` Страница "Управление настройками AutoJs6" для экспорта/импорта настроек по категориям, восстановления значений по умолчанию и отмены последней операции, с шифрованием учетных данных и автоматическим резервным копированием (доступ: Настройки > Конфигурация > Управление настройками AutoJs6)
+* `Новое` Резервное копирование ярлыков для автоматического архивирования ярлыков главного экрана, с экспортом/импортом и пакетным восстановлением (доступ: Настройки > Конфигурация > Резервное копирование ярлыков)
+* `Новое` Диспетчер службы специальных возможностей с запуском и остановкой, очисткой кеша, самопроверкой, наблюдением событий и копированием диагностики (доступ: пункт службы специальных возможностей боковой панели)
+* `Новое` Файловый менеджер поддерживает выбор нескольких файлов и пакетное копирование/перемещение/удаление, добавлена строка пути для перехода к родительским папкам, назад/вперед и переключения на SD-карту
+* `Новое` Файловый менеджер позволяет просматривать закрытые папки и редактировать их файлы через Shizuku или Root (требуется соответствующая авторизация; доступные места зависят от системы)
+* `Новое` Пункт "Плавающий запуск" в меню скриптов файлового менеджера с плавающей панелью запуска/остановки, редактирования файлов и просмотра журнала
+* `Новое` Файловый менеджер позволяет через соответствующие плагины просматривать архивы, предварительно просматривать файлы Markdown/HTML, просматривать изображения, воспроизводить аудио/видео и открывать электронные книги
+* `Новое` Файловый менеджер позволяет просматривать сведения и манифест установочных пакетов APK/APKS/XAPK/AAB и других
+* `Новое` Файловый менеджер поддерживает пакетное переименование файлов и папок через плагин Batch Rename, с предпросмотром новых имен, отменой и историей переименований (доступ: панель множественного выбора/меню папок/меню "Еще" диалога переименования)
+* `Новое` Пункты "Запустить в AutoJs4" и "Запустить в AutoJs4 и сравнить" в меню скриптов файлового менеджера для запуска скриптов движком AutoJs4 и сравнения результатов (требуется AutoJs4 Runtime)
+* `Новое` Редактор кода поддерживает редактор Ace через плагин Ace Editor, с автодополнением, подсказками параметров, документацией при наведении, диагностикой и панелью сочетаний клавиш; движок редактора выбирается в настройках
+* `Новое` Редактор кода позволяет просматривать разметку скриптов режима ui прямо в редакторе, а касание элемента в предпросмотре переходит к соответствующему исходному коду (доступ: переключатель "Предпросмотр" на панели инструментов)
+* `Новое` Редактор поддерживает нижнюю панель журнала, запуск/остановку скриптов и переход к исходному коду кадров стека (by [M17764017422](https://github.com/M17764017422)) _[`pr #502`](https://github.com/SuperMonster003/AutoJs6/pull/502)_
+* `Новое` Редактор кода поддерживает отдельную страницу настроек, иммерсивный полноэкранный режим и преобразование кодировки файлов, а информационная строка показывает позицию курсора и кодировку
+* `Новое` В анализ разметки добавлены строка поиска и "Копировать как селектор", поддерживается сохранение дерева узлов для офлайн-анализа, а "Генерировать код" поддерживает больше способов ожидания, действий и стиль Flow
+* `Новое` Цвета темы поддерживают собственные библиотеки цветов, которые можно создавать, клонировать, импортировать/экспортировать и редактировать
+* `Новое` Умные библиотеки цветов для автоматической смены цвета темы по таким состояниям, как ночной режим, время суток, восход/закат и уровень заряда, со встроенными предустановками, например "Следовать обоям"
+* `Новое` История версий поддерживает предпросмотр, сравнение различий, ручные снимки и закрепление версий, а корзина поддерживает пакетное восстановление и предпросмотр содержимого; для обеих можно настроить политику хранения
+* `Новое` Запланированные задачи поддерживают месячные/годовые/обратные отсчеты и условия окончания повторов _[`issue #294`](https://github.com/SuperMonster003/AutoJs6/issues/294)_ _[`issue #537`](https://github.com/SuperMonster003/AutoJs6/issues/537)_
+* `Новое` В папках проектов можно создавать запланированные и широковещательные задачи, а у широковещательных задач появился тип "При получении письма" (требуется 3-Stamp Mail)
+* `Новое` Инструмент "Пипетка экрана" в боковой панели (требуется 3-Color Picker)
+* `Новое` Страница "Диагностика памяти" в параметрах разработчика для просмотра использования памяти и завершенных, но не освобожденных скриптов, с экспортом дампов кучи hprof (доступ: Параметры разработчика > Диагностика памяти)
+* `Новое` Параметры разработчика позволяют просматривать записи о завершении процессов (Android 11+), добавлен переключатель "Разрешить скриптам Node.js использовать Inspector" для отладки скриптов Node.js с точками останова
+* `Новое` Страница управления моделями генерации кода, с локальным импортом, загрузкой по требованию, управлением несколькими версиями и обновлением официальных моделей (доступ: Настройки > Служба специальных возможностей > Модели генерации кода)
+* `Новое` Упакованные приложения поддерживают проекты и скрипты Node.js, для работы которых требуется плагин Node.js Runtime
+* `Новое` Упакованные приложения поддерживают компиляцию проектов TypeScript при сборке с возможностью шифрования скомпилированного результата
+* `Новое` Настройки упакованных приложений позволяют показывать или скрывать журнал и задавать ярлыки лаунчера _[`issue #550`](https://github.com/SuperMonster003/AutoJs6/issues/550)_
+* `Новое` Подключение плагина VSCode поддерживает сканирование QR, подтверждение сопряжения и обнаружение в локальной сети (требуется плагин VSCode 1.1.0+)
+* `Новое` Удаленное управление файлами и запуск скриптов на устройстве из плагина VSCode (требуется плагин VSCode 1.1.0+)
+* `Новое` Менеджер подключений для клиентского и серверного режимов, с автоматическим переподключением после неожиданного разрыва в клиентском режиме
+* `Исправление` Память не освобождалась после завершения скриптов или закрытия некоторых страниц, из-за чего ее использование росло при повторных запусках (например, в скриптах с threads.start, таймерами, WebSocket, элементами webview или runtime.loadDex) _[`issue #548`](https://github.com/SuperMonster003/AutoJs6/issues/548)_
+* `Исправление` AutoJs6 и упакованные приложения аварийно завершались при запуске или не могли открыть данные истории версий и корзины, если данные были записаны более новой версией (например, после установки более старой версии)
+* `Исправление` В Android 14+ запрос захвата экрана мог приводить к сбою из-за ошибки запуска службы переднего плана _[`issue #516`](https://github.com/SuperMonster003/AutoJs6/issues/516)_
+* `Исправление` images.captureScreen выбрасывал SecurityException в Android 14+ после поворота экрана или когда изображение на экране не менялось
+* `Исправление` Повторные вызовы OCR из нескольких потоков или файлов могли многократно запрашивать разрешение на захват экрана _[`issue #551`](https://github.com/SuperMonster003/AutoJs6/issues/551)_
+* `Исправление` Служба плагина Paddle OCR не восстанавливалась после отключения и не пробуждалась автоматически, когда не была запущена _[`issue #515`](https://github.com/SuperMonster003/AutoJs6/issues/515)_ _[`issue #525`](https://github.com/SuperMonster003/AutoJs6/issues/525)_ _[`issue #517`](https://github.com/SuperMonster003/AutoJs6/issues/517)_
+* `Исправление` В некоторых системах (например, ColorOS) не удавалось подключиться к незапущенным плагинам, и их приходилось вручную включать в Центре плагинов
+* `Исправление` Упакованные приложения могли аварийно завершаться при поочередном использовании Paddle OCR и Rapid OCR, а OCR был недоступен при выборе нескольких версий плагина Paddle OCR
+* `Исправление` app.isInstalled/kill и другие методы некорректно обрабатывали аргумент имени пакета _[`issue #495`](https://github.com/SuperMonster003/AutoJs6/issues/495)_
+* `Исправление` dialogs.multiChoice ошибочно преобразовывал результаты множественного выбора в строки _[`issue #518`](https://github.com/SuperMonster003/AutoJs6/issues/518)_
+* `Исправление` Объявления const в теле цикла не переприсваивались на каждой итерации (например, `const item = list[i]` в теле цикла for/while всегда сохранял первое значение)
+* `Исправление` Некорректная работа областей видимости, преобразования аргументов и некоторых встроенных методов (например, Object.fromEntries и Object.defineProperty) в движке Rhino _[`Rhino #2518`](https://github.com/mozilla/rhino/issues/2518)_
+* `Исправление` Регулярные выражения с экранированием свойств Unicode выбрасывали исключения в Android 7.x
+* `Исправление` runtime.loadJar не мог загрузить файлы class, скомпилированные более новыми версиями Java, а runtime.loadDex/loadJar могли завершаться ошибкой в Android 7.x
+* `Исправление` await в корутинах не выбрасывал ошибку при отклонении, скрипты завершались при повторной приостановке после возобновления, а метод wait у Promise бесконечно блокировал поток скрипта
+* `Исправление` Вызов методов, связанных с shell, мог зависать на устройствах без прав Root
+* `Исправление` Приложение могло аварийно завершаться, если диалог скрипта закрывался при завершении его потока или если скрипт останавливался, пока дочерний поток еще обрабатывал изображения
+* `Исправление` Скрипты иногда не завершались автоматически после окончания дочерних потоков или таймеров, а при остановке скриптов с таймерами setInterval иногда возникали ошибки
+* `Исправление` ui.run, threads.disposable, блокирующие диалоги, жесты и подобные методы иногда возвращались раньше времени или бесконечно блокировались в ожидании результатов других потоков
+* `Исправление` Позиция и размер плавающей консоли зависели от порядка вызовов, а перетаскивание за строку заголовка могло перестать работать
+* `Исправление` console.log и подобные методы выводили строковые значения внутри объектов и массивов без одинарных кавычек, в отличие от формата Auto.js 4
+* `Исправление` Параметр insecure запросов http мог приводить к пропуску проверки сертификатов в последующих запросах, а конфигурация сетевой безопасности могла неожиданно блокировать HTTP-запросы в выпускных сборках
+* `Исправление` Чтение тела ответа в обратных вызовах then у Promise, возвращаемых http.getAsync и подобными методами, выбрасывало NetworkOnMainThreadException
+* `Исправление` Не открывалось окно выбора файлов в элементах WebView в режиме UI
+* `Исправление` Выражения в шаблонах элементов list/grid в режиме UI не имели доступа к текущему элементу, из-за чего элементы списка оставались пустыми
+* `Исправление` Атрибуты выравнивания RelativeLayout, paddingHorizontal/paddingVertical, scrollbars и другие не работали или приводили к ошибке загрузки разметки, а скрипты UI могли неожиданно закрываться в режиме разделенного экрана
+* `Исправление` Регулярные выражения в аргументах селекторов, селекторы contains и ограничение числа результатов работали некорректно, а исключения глобальных методов селекторов нельзя было перехватить через try/catch
+* `Исправление` UiObject#child/parent и подобные методы могли уходить в бесконечную рекурсию, UiObject#clickBounds мог неожиданно завершить цикл событий скрипта, а поиск элементов при включенном findOnUiThread мог ожидать бесконечно
+* `Исправление` После перезапуска службы специальных возможностей запросы селекторов возвращали пустые результаты, обратные вызовы событий переставали работать, а состояние и запуск/остановка службы не совпадали с переключателем в боковой панели
+* `Исправление` Служба специальных возможностей могла неожиданно прерываться при последовательном выполнении операций, таких как back _[`issue #527`](https://github.com/SuperMonster003/AutoJs6/issues/527)_
+* `Исправление` Глобальные действия automator могли выбрасывать NullPointerException при первом вызове, а вертикальные координаты жестов масштабировались неправильно
+* `Исправление` Наблюдатель уведомлений принимал системные уведомления за всплывающие сообщения и пропускал события уведомлений
+* `Исправление` currentPackage/currentActivity могли возвращать пакет и Activity уже закрытого окна (например, системного интерфейса или лаунчера) (by [DeanTMaxim](https://github.com/DeanTMaxim)) _[`issue #570`](https://github.com/SuperMonster003/AutoJs6/issues/570)_ _[`pr #571`](https://github.com/SuperMonster003/AutoJs6/pull/571)_
+* `Исправление` Некоторые методы images могли преждевременно освобождать изображения, допускать утечку нативной памяти или приводить к сбою приложения при неверных аргументах
+* `Исправление` Некорректные результаты совпадений, точность координат и сортировка в images.findImage/matchTemplate/matchFeatures, а также неверные результаты images.invert/clip и подобных методов
+* `Исправление` Алгоритм hs в colors.isSimilar/images.detectColor возвращал неверные результаты, а colors.rgb/rgba неправильно обрабатывали дробные и процентные компоненты
+* `Исправление` При запуске скриптов через внешние URI, в фоне или из Tasker терялись исходный путь или расширение, либо скрипт не запускался _[`issue #545`](https://github.com/SuperMonster003/AutoJs6/issues/545)_ _[`issue #501`](https://github.com/SuperMonster003/AutoJs6/issues/501)_
+* `Исправление` Скрипты, запускаемые через интенты по путям /sdcard, не находились на устройствах без ссылки /sdcard (например, Fire OS) (by [djbclark](https://github.com/djbclark)) _[`pr #558`](https://github.com/SuperMonster003/AutoJs6/pull/558)_
+* `Исправление` Файлы auto, запущенные из файлового менеджера, запланированных задач или внешних интентов, выполнялись как скрипты JavaScript
+* `Исправление` Проекты скриптов запускались не с точки входа, указанной в project.json, а скрипты с BOM читались не в своей фактической кодировке
+* `Исправление` Импорт из внешних URI мог записывать файлы за пределы целевой папки или перезаписывать одноименные файлы из-за неправильной обработки имен файлов
+* `Исправление` Файловый менеджер показывал ошибки чтения как пустые папки, мерцал или сбрасывал позицию прокрутки при возврате на страницу и оставлял элементы с серым фоном
+* `Исправление` При восстановлении из истории версий или корзины могло теряться существующее содержимое, история версий не следовала за перемещенными файлами, а в многопользовательской среде обе функции были недоступны
+* `Исправление` Редактор кода мог терять курсор, выделение или несохраненное содержимое после пересоздания страницы, а экранная клавиатура закрывала область содержимого
+* `Исправление` Элементы боковой панели обрезались на узких экранах, а приложение могло аварийно завершаться при закрытии главной страницы или касании несколькими пальцами
+* `Исправление` Недопустимое сохраненное значение "Не выключать экран, когда он находится на переднем плане" в боковой панели могло приводить к сбою главной страницы (by [djbclark](https://github.com/djbclark)) _[`pr #557`](https://github.com/SuperMonster003/AutoJs6/pull/557)_
+* `Исправление` Неверные имя пакета и сведения об Activity недавнего приложения в меню плавающей кнопки _[`issue #529`](https://github.com/SuperMonster003/AutoJs6/issues/529)_
+* `Исправление` Диалог "Запустить скрипт" плавающей кнопки мог не восстанавливаться после сворачивания (пробное исправление) _[`issue #500`](https://github.com/SuperMonster003/AutoJs6/issues/500)_
+* `Исправление` При обновлении Центр плагинов мог терять установленные плагины, показывать пустой список или устанавливать неверный вариант (например, выбирать пакеты x86_64 на устройствах x86)
+* `Исправление` Плагины не удавалось включить после авторизации или временного сбоя подключения, а плагин Offline Docs нельзя было снова включить после отключения
+* `Исправление` Функции, связанные с Shizuku, сообщали о недоступности службы Shizuku при первом использовании после обновления AutoJs6
+* `Исправление` Команды, запущенные через Shizuku (например, отслеживание клавиш громкости), продолжали работать в фоне и накапливались после принудительной остановки AutoJs6 _[`issue #474`](https://github.com/SuperMonster003/AutoJs6/issues/474)_
+* `Исправление` RootAutomator нельзя было создать только с правами Shizuku, а процесс отслеживания событий ввода не завершался после окончания записи скрипта
+* `Исправление` Переключатель "Управлять запуском скриптов клавишей 'Громкость +'" в настройках начинал действовать только после перезапуска приложения
+* `Исправление` Отмена упаковки APK сообщалась как ошибка сборки, а проверка сертификата подписи и распознавание подписи на Android 9-11 работали некорректно
+* `Исправление` Упакованные приложения без компонентов среды выполнения могли аварийно завершаться из-за отсутствия нативных библиотек shell, а упакованные скрипты UI иногда показывали пустую страницу и закрывались при запуске
+* `Исправление` Нельзя было продолжить подтверждение установки при установке APK в фоне
+* `Исправление` Удаленные файлы оставались на устройстве при сохранении проектов из плагина VSCode _[`vscode-ext issue #29`](https://github.com/SuperMonster003/AutoJs6-VSCode-Extension/issues/29)_
+* `Исправление` При приеме архива проекта через VSCode обработка журнала могла приводить к нехватке памяти _[`issue #523`](https://github.com/SuperMonster003/AutoJs6/issues/523)_
+* `Исправление` Устаревшие подключения плагина VSCode блокировали отправку журналов, из-за чего новые подключения не получали журналы _[`issue #385`](https://github.com/SuperMonster003/AutoJs6/issues/385)_
+* `Исправление` При проверке обновлений установочные пакеты выбирались без учета приоритета ABI устройства
+* `Исправление` Неверное преобразование экранных координат (cXy/cYx/setScaleBases), а также перепутанные device.width/height на устройствах с альбомной естественной ориентацией
+* `Исправление` Блокировки пробуждения device.keepAwake/keepScreenOn/keepScreenDim без тайм-аута не освобождались после завершения скрипта
+* `Исправление` Пути зависимостей модулей, SDK и шаблонов упаковки определялись неверно при сборке проекта в IntelliJ IDEA/Gradle
+* `Улучшение` Отложена инициализация некритичных компонентов для ускорения запуска
+* `Улучшение` При запуске больше не открываются запросы разрешений автоматически; при отсутствии доступа ко всем файлам главная страница показывает напоминание с прямой выдачей разрешения
+* `Улучшение` Приложение и упакованные приложения адаптированы к Android 17 и устройствам со страницами памяти 16 KB
+* `Улучшение` Сокращены зависимости, языковые ресурсы и ресурсы изображений в установочном пакете для уменьшения его размера
+* `Улучшение` Улучшено многоязычное отображение интерфейса, сообщений об исключениях и сообщений об ошибках движка
+* `Улучшение` Проверка обновлений получает сведения о версиях и установочных пакетах через GitHub REST API
+* `Улучшение` Приложение включает историю выпусков на упрощенном китайском и английском, остальные языки загружаются онлайн и кэшируются
+* `Улучшение` Автономная документация проекта вынесена в плагин (Offline Docs) с независимой установкой и обновлением
+* `Улучшение` Шаблон упаковки вынесен в плагин (APK Builder Template), при упаковке проверяется совместимость шаблона
+* `Улучшение` Функции ML Kit OCR/ML Kit Barcode/Rapid OCR/OpenCV/Image Quantization перенесены в плагины
+* `Улучшение` Функции OpenCC/Pinyin/Pinyin4j/MediaInfo перенесены в плагины
+* `Улучшение` Установка APK использует диалог установки плагина 3-Setup Installer, а при недоступности плагина системный установщик; для установки разделенных контейнеров APK, таких как APKS/XAPK, требуется плагин
+* `Улучшение` Улучшены онлайн-установка и обновление, выбор варианта, сортировка, настройки плагинов и история выпусков в Центре плагинов, а загрузка и обновление списка стали плавнее
+* `Улучшение` Официальные плагины после установки включаются по умолчанию и следуют цвету темы, ночному режиму и языку AutoJs6
+* `Улучшение` Центр плагинов временно закрепляет вверху недавно установленные плагины и помечает их как "Недавно установлен" или "Ошибка включения"
+* `Улучшение` Меню плавающей кнопки на вкладке плагинов главной страницы сначала показывает мастер установки и библиотеки плагинов, а долгое нажатие плавающей кнопки открывает Центр плагинов
+* `Улучшение` Движок Rhino синхронизирован с upstream: поддержка новых возможностей, таких как new.target и преобразование Base64/Hex у Uint8Array, более быстрый запуск скриптов и лучшая совместимость
+* `Улучшение` Деструктуризация, расширение, опциональная цепочка, Proxy/Reflect, BigInt и объявления функций в блоках в движке Rhino теперь следуют спецификации ECMAScript
+* `Улучшение` Глобальный Promise теперь встроенная реализация Rhino, добавлены методы Promise.any/withResolvers/try, а необработанные отклонения выводятся в консоль как ошибки
+* `Улучшение` Удалены встроенные копии классов совместимости com.stardust; имена классов с префиксом com.stardust теперь сопоставляются с одноименными реализациями AutoJs6 (см. Документация проекта > [Среда выполнения AutoJs4](https://supermonster003.github.io/AutoJs6-Documentation/#/autojs4Runtime))
+* `Улучшение` Файловый журнал использует встроенную реализацию с сохранением документированных настроек и распространенных форматов PatternLayout; остальные API Log4j больше не предоставляются
+* `Улучшение` ocr по умолчанию автоматически выбирает установленные движки в порядке ML Kit/Paddle/Rapid, а движок Paddle поддерживает выбор плагинов по языку (profile) и параметр useCls для классификации направления текста
+* `Улучшение` Модули pinyin/pinyin4j/opencc поддерживают пользовательские словари произношения, несколько систем романизации, пакетное и цепочное преобразование
+* `Улучшение` images.matchTemplate/matchFeatures и связанные методы поддерживают больше аргументов, а поиск цвета по нескольким точкам, сопоставление с шаблоном и сопоставление признаков стали быстрее и точнее
+* `Улучшение` images.captureScreen своевременно обновляет кадры, когда изображение на экране не меняется, а images.requestScreenCapture запрашивает только общий доступ ко всему экрану, чтобы в Android 14+ снимки совпадали с координатами экрана
+* `Улучшение` runtime.loadJar поддерживает загрузку файлов JAR через плагин DEX Compiler (экспериментально, по умолчанию выключено)
+* `Улучшение` Метод KeyCode лучше совместим по аргументам и поддерживает отправку кодов клавиш с правами Shizuku _[`issue #492`](https://github.com/SuperMonster003/AutoJs6/issues/492)_
+* `Улучшение` Функция shell поддерживает параметр adb для выполнения команд через Shizuku (совместимо с Auto.js Pro)
+* `Улучшение` Службу специальных возможностей можно автоматически включать через Shizuku
+* `Улучшение` device.getAndroidId поддерживает аргумент useSystemId для получения системного значения через Shizuku/Root в Android 8.0+
+* `Улучшение` Восстановлены методы console.rawInput/input для чтения текста или вычисления выражений через строку ввода консоли
+* `Улучшение` Единое меню плавающей консоли для размера, времени, окраски, шрифта и прозрачности
+* `Улучшение` media.playMusic поддерживает воспроизведение на переднем плане, аудиофокус и управление из панели уведомлений
+* `Улучшение` Атрибуты, которые нельзя применить в нативной разметке Android XML, теперь пропускаются с предупреждением в консоли, а не приводят к ошибке загрузки всей разметки
+* `Улучшение` Унифицированы цвета темы и разметка меню редактора кода, ускорено отображение при открытии файлов, а кнопка запуска после запуска скрипта меняется на кнопку остановки
+* `Улучшение` Унифицированы предпросмотр файлов и пункты действий плагинов в файловом менеджере, при обновлении списка сохраняется позиция прокрутки
+* `Улучшение` История версий избегает дублирующихся снимков, а при восстановлении из корзины по новому пути история версий переносится вместе с файлом
+* `Улучшение` Иерархический вид анализа разметки поддерживает сводку атрибутов, подсветку родителя и поуровневый выбор родительских элементов
+* `Улучшение` Группа "Подключение к компьютеру" в боковой панели переименована в "Удаленное подключение"
+* `Улучшение` Плавающая кнопка и связанные окна следуют языку приложения и ночному режиму
+* `Улучшение` Светлый и темный фоны окон в библиотеке цветов по умолчанию объединены в один пункт "Цвет фона" с выбором автоматического следования или инверсии, выбор, сделанный до обновления, сохраняется
+* `Улучшение` Проверка пульса и контроль длины данных для подключений плагина VSCode _[`issue #333`](https://github.com/SuperMonster003/AutoJs6/issues/333)_ _[`issue #523`](https://github.com/SuperMonster003/AutoJs6/issues/523)_
+* `Улучшение` Файлы, сохраняемые из плагина VSCode, могут сохранять относительную структуру папок в рабочем каталоге _[`vscode-ext issue #37`](https://github.com/SuperMonster003/AutoJs6-VSCode-Extension/issues/37)_
+* `Улучшение` Добавлены примеры кода для 3-Block Compose, речи, потоков автоматизации, взаимодействия с консолью и работы с электронными книгами
+* `Улучшение` Сборки Gradle динамически подбирают совместимые версии Kotlin/KSP/AGP/R8, а данные о совместимости платформ перенесены в проект AutoJs6-Gradle-Platform-Versions
+* `Улучшение` Изменения версий некоторых зависимостей или локальных библиотек _[`CHANGELOG.md`](https://github.com/SuperMonster003/AutoJs6/blob/master/app/src/main/assets-app/doc/CHANGELOG.md#v680)_
+
+# v6.7.0
+
+###### 2026/03/14
+
+* `Новое` Функция Центр плагинов, поддерживающая установку/удаление/обновление плагинов и другие операции (вход: кнопка боковой панели главной страницы/вкладка главной страницы)
+* `Новое` В ярлыки лаунчера на странице настроек добавлена опция "Плагины", для перехода на страницу Центра плагинов через ярлык
+* `Новое` Функция История версий, поддерживающая просмотр/восстановление исторических версий редактируемых файлов (вход: кнопка боковой панели главной страницы/меню файлового менеджера/меню редактора кода)
+* `Новое` Пункт "Многофункциональная клавиатура" > "Настройки символов" в редакторе с редактированием и созданием/импортом/экспортом символов по уровням профилей
+* `Новое` Функция Корзина, поддерживающая просмотр/восстановление удаленных файлов/папок (вход: кнопка боковой панели главной страницы)
+* `Новое` Плагин Paddle OCR (PP-OCRv5), для оптического распознавания символов
+* `Новое` Модуль cvt, для преобразования единиц данных (см. Документация проекта > [Преобразование единиц](https://supermonster003.github.io/AutoJs6-Documentation/#/cvt))
+* `Новое` Метод cvt.bytes, для преобразования единиц байтовых данных (см. Документация проекта > [Преобразование единиц](https://supermonster003.github.io/AutoJs6-Documentation/#/cvt))
+* `Новое` Модуль fmt, для форматирования данных (см. Документация проекта > [Форматирование](https://supermonster003.github.io/AutoJs6-Documentation/#/fmt))
+* `Новое` Метод fmt.bytes, для форматирования байтовых данных (см. Документация проекта > [Форматирование](https://supermonster003.github.io/AutoJs6-Documentation/#/fmt))
+* `Новое` Модуль zip, для операций сжатия и распаковки файлов (Ref to [Auto.js Pro](https://g.pro.autojs.org/)) (см. Документация проекта > [Zip](https://supermonster003.github.io/AutoJs6-Documentation/#/zip))
+* `Новое` Модуль mediainfo, для просмотра подробной информации о медиафайлах (см. Документация проекта > [Информация о медиа](https://supermonster003.github.io/AutoJs6-Documentation/#/mediainfo))
+* `Новое` Метод s13n.bytes, для стандартизации байтовых данных (см. Документация проекта > [Стандартизация](https://supermonster003.github.io/AutoJs6-Documentation/#/s13n))
+* `Новое` Метод app.isDualInstalled, для определения, установлено ли двойное приложение (требуются права Shizuku или Root) _[`issue #450`](https://github.com/SuperMonster003/AutoJs6/issues/450)_
+* `Новое` Метод device.getSharedDeviceId, для получения единого общего ID устройства между приложениями _[`issue #455`](https://github.com/SuperMonster003/AutoJs6/issues/455)_
+* `Новое` Метод device.setPointerLocation и другие методы серии Toggleable, для установки или получения системной настройки положения указателя _[`issue #381`](https://github.com/SuperMonster003/AutoJs6/issues/381)_
+* `Новое` Метод dialogs.build поддерживает параметры textAllCaps/(positive/negative/neutral)TextAllCaps, для управления тем, должен ли текст кнопок отображаться полностью заглавными буквами
+* `Новое` Метод images.loadAsync, для асинхронного получения сетевых графических ресурсов _[`issue #327`](https://github.com/SuperMonster003/AutoJs6/issues/327)_
+* `Новое` Метод ui.getNavigationBarHeight/свойство navigationBarHeight (getter), для получения высоты панели навигации _[`issue #456`](https://github.com/SuperMonster003/AutoJs6/issues/456)_
+* `Новое` Метод ui.getVisible(Status/Navigation)BarHeight/свойство visible(Status/Navigation)BarHeight (getter) для получения видимой высоты строки состояния или панели навигации _[`issue #456`](https://github.com/SuperMonster003/AutoJs6/issues/456)_
+* `Новое` Методы http.put/del(ete)/head для отправки разных типов HTTP-запросов
+* `Новое` Методы http.getAsync/postAsync/requestAsync и другие, для асинхронной отправки сетевых запросов _[`issue #423`](https://github.com/SuperMonster003/AutoJs6/issues/423)_
+* `Новое` Объект body, получаемый методами запросов модуля http, дополнен методами stream/saveToFile/close и др. _[`issue #452`](https://github.com/SuperMonster003/AutoJs6/issues/452)_
+* `Новое` Методы запросов модуля http поддерживают параметры управления кешем (cacheBody/bodyCacheThresholdBytes)
+* `Новое` Методы запросов модуля http поддерживают небезопасные параметры (isInsecure/insecure), для игнорирования исключений, связанных с сертификатами _[`issue #417`](https://github.com/SuperMonster003/AutoJs6/issues/417)_
+* `Новое` Методы запросов модуля http поддерживают опцию options.client, для настройки OkHttpClient.Builder (например, followRedirects и т. п.) _[`issue #454`](https://github.com/SuperMonster003/AutoJs6/issues/454)_
+* `Новое` Свойство auto.state (getter) и свойство shizuku.state (getter), для получения состояния службы специальных возможностей и службы Shizuku
+* `Новое` Метод UiObject#isShifted, для определения изменения положения элемента _[`issue #469`](https://github.com/SuperMonster003/AutoJs6/issues/469)_
+* `Новое` Метод UiObject#snapshot, для захвата текущего состояния элемента _[`issue #469`](https://github.com/SuperMonster003/AutoJs6/issues/469)_
+* `Новое` Селекторы серии эквивалентности (UiSelector#id/text/...) и серии содержит (UiSelector#xxxContains) поддерживают параметры регулярных выражений
+* `Новое` Параметры регулярных выражений селекторов поддерживают флаги (i, m, s, u)
+* `Новое` Методы runtime.(set/is)JavaPrimitiveWrap, для установки или получения стратегии обертки примитивных типов Java _[`issue #435`](https://github.com/SuperMonster003/AutoJs6/issues/435)_
+* `Новое` Методы autojs.restart/exit для перезапуска или выхода из AutoJs6, с запуском указанного скрипта после перезапуска _[`issue #460`](https://github.com/SuperMonster003/AutoJs6/issues/460)_
+* `Новое` Метод engines.myEngine().getStartTime(), для получения временной метки запуска движка скриптов _[`issue #449`](https://github.com/SuperMonster003/AutoJs6/issues/449)_
+* `Новое` Глобальный метод crash, для тестирования страницы отчета о сбое
+* `Новое` Глобальный метод structuredClone, для глубокого копирования объектов JavaScript (см. [MDN](https://developer.mozilla.org/zh-CN/docs/Web/API/Window/structuredClone))
+* `Новое` Регулярные выражения поддерживают синтаксис lookbehind _[`issue #464`](https://github.com/SuperMonster003/AutoJs6/issues/464)_
+* `Новое` В файловом менеджере добавлены пункты меню "Переместить в" и "Копировать в" с поддержкой прерывания операции и отображения состояния прогресса
+* `Новое` В боковую панель главной страницы добавлен инструмент "Положение указателя"
+* `Новое` В боковую панель главной страницы добавлен переключатель "Доступ ко всем файлам"
+* `Новое` Переключатель "Показывать интерфейс из фона" в боковой панели (для устройств Xiaomi/Vivo)
+* `Новое` На странице настроек добавлена опция "Обертка примитивных типов Java" _[`issue #435`](https://github.com/SuperMonster003/AutoJs6/issues/435)_
+* `Новое` На странице настроек добавлена опция "Движок планировщика задач" с поддержкой AlarmManager/WorkManager/JobScheduler _[`issue #457`](https://github.com/SuperMonster003/AutoJs6/issues/457)_ _[`issue #434`](https://github.com/SuperMonster003/AutoJs6/issues/434)_ _[`issue #449`](https://github.com/SuperMonster003/AutoJs6/issues/449)_ _[`issue #388`](https://github.com/SuperMonster003/AutoJs6/issues/388)_ _[`issue #378`](https://github.com/SuperMonster003/AutoJs6/issues/378)_ _[`issue #163`](https://github.com/SuperMonster003/AutoJs6/issues/163)_ _[`issue #53`](https://github.com/SuperMonster003/AutoJs6/issues/53)_ _[`issue #21`](https://github.com/SuperMonster003/AutoJs6/issues/21)_
+* `Новое` На странице настроек добавлена опция "Значок лаунчера приложения" с поддержкой адаптивных значков/значков с прозрачным фоном _[`issue #405`](https://github.com/SuperMonster003/AutoJs6/issues/405)_
+* `Новое` Настройка "Стратегия перезапуска" определяет, использует ли кнопка боковой панели быстрый перезапуск
+* `Новое` На странице настроек добавлена опция "Задержка запроса разрешения на захват экрана", для предотвращения перекрытия экрана окном запроса разрешения
+* `Новое` Упакованные приложения поддерживают автозапуск при загрузке системы, а на странице конфигурации добавлен соответствующий переключатель
+* `Новое` Упакованные приложения поддерживают ярлыки приложения (страница журналов/страница настроек)
+* `Новое` На странице конфигурации упаковки приложения добавлены кнопки отмены/повтора/сохранения
+* `Новое` Настройки упакованных приложений поддерживают создание/изменение/удаление/импорт/экспорт профилей _[`issue #483`](https://github.com/SuperMonster003/AutoJs6/issues/483)_
+* `Новое` Инструмент Scrapers (run-scrapers.mjs) автоматически обновляет данные сборки Gradle и общие данные и шаблоны README
+* `Новое` Инструмент Gradle Wrapper switcher (gradle-wrapper-switcher), для переключения локальной основной версии Gradle (например, Gradle 8.x и Gradle 9.x)
+* `Исправление` Ошибка ограничений по количеству и типам параметров метода notice _[`issue #462`](https://github.com/SuperMonster003/AutoJs6/issues/462)_
+* `Исправление` Проблема, из-за которой свойство ui.R (getter) не могло использоваться корректно
+* `Исправление` Проблема, из-за которой исключения в callback-параметрах метода ui.post могли тихо игнорироваться
+* `Исправление` Проблема, из-за которой глобальные методы вроде isJavaClass/isJavaPackage были неработоспособны
+* `Исправление` Проблема, из-за которой параметр timeout метода timers.keepAlive не работал
+* `Исправление` Проблема, из-за которой методы floaty.window/rawWindow не принимали строковые параметры _[`issue #467`](https://github.com/SuperMonster003/AutoJs6/issues/467)_
+* `Исправление` Проблема, из-за которой floaty.rawWindow отображал некоторые элементы некорректно из-за передачи неправильного контекста
+* `Исправление` Проблема, из-за которой метод util.isString был неработоспособен
+* `Исправление` Проблема, из-за которой util.class[Name]/getClass[Name] могли возвращать неверные результаты
+* `Исправление` Проблема, из-за которой util.java.array не мог корректно использовать параметры типов вроде Boolean
+* `Исправление` Проблема, из-за которой объект, возвращаемый threads.disposable(), мог неожиданно упаковываться при доступе к данным _[`issue #435`](https://github.com/SuperMonster003/AutoJs6/issues/435)_
+* `Исправление` Проблема, из-за которой при многократном вызове метода console.build параметры стиля плавающего окна журналов не сбрасывались корректно
+* `Исправление` Проблема, из-за которой параметры (title/content)BackgroundColor метода console.build могли перезаписывать прозрачность или параметры тонирования _[`issue #458`](https://github.com/SuperMonster003/AutoJs6/issues/458)_
+* `Исправление` В серверном режиме пересоздание Activity при повороте экрана или смене языка мешало консоли VSCode выводить журнал _[`issue #385`](https://github.com/SuperMonster003/AutoJs6/issues/385)_
+* `Исправление` Проблема, из-за которой методы console/toast и подобные могли терять конечные нули при отображении Java Double
+* `Исправление` Проблема, из-за которой было невозможно отображать тип данных BigInt через методы console/toast и подобные
+* `Исправление` toast мог вызывать утечку памяти из-за сильной ссылки на экземпляр Toast
+* `Исправление` Проблема, из-за которой некоторые глобальные объекты могли терять свойства и методы прототипа JavaScript
+* `Исправление` Проблема, из-за которой объект this мог указывать неверно при использовании JavaScript-выражений как значений атрибутов в XML-синтаксисе
+* `Исправление` Проблема, из-за которой параметр linkify метода dialogs.build не работал
+* `Исправление` Проблема, из-за которой метод dialogs.build мог повреждать исходные данные объектного параметра
+* `Исправление` Неверный внутренний расчет частоты кадров в методе setMaxFps элемента canvas
+* `Исправление` Неверный расчет ширины при вертикальном объединении в методе images.concat
+* `Исправление` Проблема, из-за которой отмена авторизации в методе images.requestScreenCapture могла приводить к сбою приложения
+* `Исправление` Проблема, из-за которой скриншоты, полученные методом images.captureScreen, могли иметь неправильную ориентацию или черные поля _[`issue #337`](https://github.com/SuperMonster003/AutoJs6/issues/337)_
+* `Исправление` Проблема, из-за которой значение 1 ошибочно интерпретировалось как процент при использовании параметров области в некоторых методах images
+* `Исправление` Проблема, из-за которой флаг oneShot переставал работать при возникновении исключений в некоторых методах images _[`issue #372`](https://github.com/SuperMonster003/AutoJs6/issues/372)_
+* `Исправление` Некоторые методы images могли вызывать утечки памяти _[`issue #372`](https://github.com/SuperMonster003/AutoJs6/issues/372)_
+* `Исправление` Проблема, из-за которой images.save и метод ImageWrapper#saveTo не могли корректно записывать файл, если переданный путь не существовал
+* `Исправление` Проблема, из-за которой метод ImageWrapper#recycle не выполнял корректное освобождение ресурсов изображения
+* `Исправление` Проблема, из-за которой некоторые перегруженные методы ocr могли работать некорректно
+* `Исправление` Проблема, из-за которой результаты метода ocr.detect могли не соответствовать ocr.mode _[`issue #468`](https://github.com/SuperMonster003/AutoJs6/issues/468)_
+* `Исправление` ML Kit OCR некорректно инициализировался на некоторых устройствах (пробное исправление) _[`issue #8`](https://github.com/SuperMonster003/AutoJs6/issues/8#issuecomment-3117061768)_
+* `Исправление` Проблема, из-за которой события службы специальных возможностей, зарегистрированные через auto.registerEvent, могли ошибочно очищаться другими скриптами _[`issue #466`](https://github.com/SuperMonster003/AutoJs6/issues/466)_ _[`issue #343`](https://github.com/SuperMonster003/AutoJs6/issues/343#issuecomment-3263953918)_
+* `Исправление` Проблема, из-за которой метод UiObject#child мог вызывать ArrayIndexOutOfBoundsException на Android 10 _[`issue #416`](https://github.com/SuperMonster003/AutoJs6/issues/416)_
+* `Исправление` При вызове методов встроенных модулей контекст Rhino мог быть несогласованным
+* `Исправление` Проблема, из-за которой после создания большого количества плавающих окон в скрипте после его завершения могли оставаться остаточные окна
+* `Исправление` Проблема, из-за которой параметры конфигурации project.json могли некорректно разбираться при запуске проекта
+* `Исправление` Проблема, из-за которой параметр excludedDirs в project.json мог вызывать сбой разбора конфигурации при упаковке проекта _[`issue #428`](https://github.com/SuperMonster003/AutoJs6/issues/428)_
+* `Исправление` Проблема, из-за которой упакованные приложения не могли корректно использовать функции Paddle OCR и Rapid OCR
+* `Исправление` Проблема, из-за которой значение ключа key в файле конфигурации project.json упакованного приложения могло неожиданно изменяться
+* `Исправление` Проблема, из-за которой при прокрутке списка "Требуемые разрешения" на странице конфигурации упаковки приложения могли мерцать значки флажков
+* `Исправление` Проблема, из-за которой функция упаковки могла некорректно работать на Android 7.x
+* `Исправление` Проблема, из-за которой исходные имена ключей могли изменяться при сохранении файла конфигурации проекта скрипта
+* `Исправление` Проблема, из-за которой большие значения номера сборки или времени сборки в файле конфигурации проекта скрипта могли вызывать сбой приложения
+* `Исправление` Проблема, из-за которой частое получение или пересоздание ImageReader могло приводить к сбою приложения из-за временного отсутствия доступных кадров в буфере
+* `Исправление` Проблема, из-за которой наблюдатель событий ввода InputEventObserver мог вызывать заметные подвисания при запуске приложения
+* `Исправление` Проблема, из-за которой пользовательский сервисный процесс Shizuku не завершался корректно, что приводило к накоплению процессов _[`issue #474`](https://github.com/SuperMonster003/AutoJs6/issues/474)_
+* `Исправление` Проблема, из-за которой на странице История версий статистические данные на некоторых системах отображались неполно из-за различий в шрифтах
+* `Исправление` Проблема, из-за которой на некоторых устройствах кнопки функций файлового менеджера не срабатывали корректно при нажатии (пробное исправление) _[`issue #465`](https://github.com/SuperMonster003/AutoJs6/issues/465)_
+* `Исправление` Проблема, из-за которой приложение могло падать при нажатии кнопки Назад или переключении вкладок после отображения результатов поиска файлового менеджера
+* `Исправление` Проблема, из-за которой интерфейс не обновлялся автоматически после удаления папок проекта в файловом менеджере
+* `Исправление` Проблема, из-за которой пустые строки в редакторе кода отображались квадратными символами на некоторых устройствах (пробное исправление)
+* `Исправление` Проблема, из-за которой экранная клавиатура могла перекрывать текст в редакторе кода
+* `Исправление` Проблема, из-за которой редактор кода позволял редактировать содержимое даже в режиме только чтения
+* `Исправление` Проблема, из-за которой нажатие на область заголовка и некоторые пункты меню в режиме только чтения вызывало сбой приложения в редакторе кода
+* `Исправление` Проблема, из-за которой загрузка больших файлов в редакторе кода могла вызывать сбой приложения (пробное исправление)
+* `Исправление` Аномальная инициализация состояния функциональных кнопок при автоматическом открытии нового файла редактором кода
+* `Исправление` Проблема, из-за которой перевод приложения в фон во время редактирования файла в редакторе кода мог вызывать сбой
+* `Исправление` Проблема, из-за которой на Android 15+ нажатие кнопки fx в редакторе кода не показывало быстрый модульный панель функций (пробное исправление)
+* `Исправление` Проблема, из-за которой ErrorDialogActivity мог не запускаться корректно или автоматически исчезать через короткое время _[`issue #479`](https://github.com/SuperMonster003/AutoJs6/issues/479)_ _[`issue #471`](https://github.com/SuperMonster003/AutoJs6/issues/471)_ _[`issue #414`](https://github.com/SuperMonster003/AutoJs6/issues/414)_ _[`issue #340`](https://github.com/SuperMonster003/AutoJs6/issues/340#issuecomment-2973485826)_
+* `Исправление` Неверные типы параметров, принимаемые конструктором Canvas _[`issue #402`](https://github.com/SuperMonster003/AutoJs6/issues/402)_
+* `Исправление` Проблема, из-за которой функция копирования подробной информации не работала на странице отчета о сбое
+* `Исправление` Проблема, из-за которой пользовательская логика кнопки Назад переставала работать на Android 16+, вызывая некорректное поведение возврата
+* `Исправление` Проблема, из-за которой приложение могло падать при частом изменении элементов списка панели задач
+* `Исправление` Проблема, из-за которой цвет переднего плана панели навигации мог работать аномально с ночным режимом при использовании жестовой навигации "три кнопки"
+* `Исправление` Проблема, из-за которой диалог информации о типе APK-файла мог не получать имя приложения и сведения об SDK
+* `Исправление` Проблема, из-за которой в режиме клиента при быстром отключении и повторном подключении после соединения возникал таймаут рукопожатия, и повторно установить соединение было трудно
+* `Исправление` Проблема, из-за которой в режиме клиента действия вроде поворота экрана или смены языка, приводящие к пересозданию Activity, заставляли AutoJs6 каждый раз пересоздавать соединение
+* `Исправление` Проблема, из-за которой при подключении к плагину VSCode несколькими способами одновременно количество выводимых журналов могло многократно увеличиваться
+* `Исправление` Проблема, из-за которой генерация кода на странице анализа макета могла завершаться неудачей для коллекционных элементов (пробное исправление) _[`issue #328`](https://github.com/SuperMonster003/AutoJs6/issues/328)_
+* `Исправление` Проблема, из-за которой переключатель "Использовать кнопку 'Уменьшение громкости' для управления записью" на странице настроек не работал _[`issue #480`](https://github.com/SuperMonster003/AutoJs6/issues/480)_
+* `Исправление` Проблема, из-за которой переключатель "Показывать поверх других приложений" на устройствах Xiaomi мог открывать неправильную страницу настроек
+* `Исправление` Координаты в коде записанного скрипта могли не соответствовать реальным пикселям экрана _[`issue #480`](https://github.com/SuperMonster003/AutoJs6/issues/480)_
+* `Исправление` Проблема, из-за которой первое действие в сгенерированном коде записи скрипта (например, нажатие или свайп) всегда игнорировалось
+* `Исправление` Проблема, из-за которой выполнение фоновых операций с файлами из плавающего диалога "Запустить скрипт" могло вызывать сбой приложения
+* `Исправление` Проблема, из-за которой состояние плавающей кнопки могло сбрасываться при повторном входе на главную страницу после завершения жизненного цикла главной Activity
+* `Исправление` Проблема, из-за которой после прерывания загрузки обновления сетевые пакеты продолжали загружаться в фоне (пробное исправление)
+* `Исправление` Проблема, из-за которой задача Rebuild Project не могла корректно завершиться при включенной опции isCleanup[Paddle/Rapid]Ocr в инструментах сборки
+* `Улучшение` Плагинизация функций, связанных с Paddle OCR (PP-OCRv3) _[`issue #334`](https://github.com/SuperMonster003/AutoJs6/issues/334)_ _[`issue #331`](https://github.com/SuperMonster003/AutoJs6/issues/331)_ _[`issue #325`](https://github.com/SuperMonster003/AutoJs6/issues/325)_
+* `Улучшение` Повышена совместимость метода runtime.loadJar (by [LYS86](https://github.com/LYS86)) _[`pr #475`](https://github.com/SuperMonster003/AutoJs6/pull/475)_
+* `Улучшение` Улучшена совместимость метода ui.getStatusBarHeight/свойства statusBarHeight (getter) в определенной степени
+* `Улучшение` Методы вроде console.log теперь поддерживают вывод подробной информации при печати глобальных объектов (images, app, ocr и т. д.)
+* `Улучшение` При печати огромных данных консоль пропускает часть содержимого в пределах лимита, сокращая время вывода
+* `Улучшение` Начальное значение обратного отсчета плавающей консоли увеличено с 6 до 9 секунд
+* `Улучшение` Реализация плавающей консоли использует обработку без блокировок и очереди для повышения эффективности и успешности настройки
+* `Улучшение` API фонового цвета плавающей консоли (прозрачность/окрашивание/базовый цвет) лучше соответствуют рекомендациям Android _[`issue #458`](https://github.com/SuperMonster003/AutoJs6/issues/458)_
+* `Улучшение` Метод dialogs.build поддерживает нативные параметры MaterialDialog.Builder
+* `Улучшение` Метод dialogs.build поддерживает гибкое строковое сопоставление для параметров animation/linkify
+* `Улучшение` Повышены стабильность и согласованность свойств device.rotation/orientation/width/height при получении ориентации и размеров экрана
+* `Улучшение` Повышены эффективность выполнения и совместимость методов вроде app.launchDual/startDualActivity
+* `Улучшение` android.graphics.Paint#setColor теперь корректно разбирает цветовые параметры вроде ColorInt/ColorHex/ColorName
+* `Улучшение` Сообщения об исключениях типов аргументов встроенных модулей теперь содержат краткую сводку типов
+* `Улучшение` Встроенные модули (dayjs/cheerio/i18n) используют глобальную ленивую загрузку вместо выполнения как скриптов
+* `Улучшение` Оптимизирован момент сворачивания меню при нажатии на пункты после раскрытия плавающей кнопки в файловом менеджере
+* `Улучшение` Файловый менеджер/панель задач поддерживают отображение статистики количества файлов/задач
+* `Улучшение` При сбое сохранения в редакторе кода файл автоматически сохраняется как черновик и поддерживает сохранение как нового файла
+* `Улучшение` В определенной степени повышена плавность загрузки больших файлов в редакторе кода
+* `Улучшение` Функция "Найти/Заменить" в редакторе кода поддерживает сохранение состояния и отображение количества совпадений в реальном времени
+* `Улучшение` При предложении сохранить редактор кода теперь убеждается в успешном сохранении перед выходом, чтобы снизить вероятность сбоев сохранения
+* `Улучшение` Состояние кнопки сохранения в редакторе кода теперь лучше соответствует пользовательской логике
+* `Улучшение` Редактор кода поддерживает длительное нажатие для клавиш вроде "-", "=", "(", "[", "{", "<"
+* `Улучшение` В диалог процесса упаковки приложения добавлена кнопка "Прервать"
+* `Улучшение` Улучшен способ отображения диалога процесса упаковки приложения и добавлена статистика затраченного времени
+* `Улучшение` При установке упакованного приложения с новой конфигурацией связанные настройки старого приложения будут перезаписаны
+* `Улучшение` На странице конфигурации упаковки приложения по умолчанию отмечаются необходимые разрешения (WAKE_LOCK/INTERNET/WRITE_EXTERNAL_STORAGE/...) _[`issue #397`](https://github.com/SuperMonster003/AutoJs6/issues/397)_
+* `Улучшение` Страница конфигурации упаковки приложения поддерживает чтение и настройку большего числа опций (показывать журналы при запуске/показывать экран запуска при запуске/текст слогана экрана запуска/...)
+* `Улучшение` На странице настроек упакованного приложения добавлен переключатель foreground service _[`issue #406`](https://github.com/SuperMonster003/AutoJs6/issues/406)_
+* `Улучшение` При сохранении файла конфигурации проекта скрипта добавлен механизм обнаружения конфликтов имен ключей для предотвращения неоднозначности
+* `Улучшение` Страница отчета о сбое поддерживает масштабирование двумя пальцами для изменения размера шрифта и добавляет кнопки часто используемых функций
+* `Улучшение` Значки лаунчера приложения теперь поддерживают возможности адаптивных иконок _[`issue #405`](https://github.com/SuperMonster003/AutoJs6/issues/405)_
+* `Улучшение` Если движок Rhino не может разобрать сигнатуры дженериков, он теперь откатывается к исходным типам reflection, улучшая доступность reflection-методов на старых версиях Android
+* `Улучшение` Элементы-переключатели на боковой панели главной страницы получили разделители, поддержку нажатия по области заголовка для показа диалога деталей и, при необходимости, быстрый переход в системные настройки
+* `Улучшение` При запуске или перезапуске AutoJs6 теперь можно нажать на область заголовка "Режим клиента" на боковой панели главной страницы, чтобы прервать попытку подключения
+* `Улучшение` Режим клиента поддерживает подключение по адресам IPv6 и доменным именам
+* `Улучшение` Режим клиента поддерживает подсказки для специальных IPv4-адресов (loopback/broadcast/multicast/reserved/...)
+* `Улучшение` Режим клиента поддерживает отображение и управление состоянием подключения (исправить адрес/прервать подключение)
+* `Улучшение` Режим сервера поддерживает отображение количества подключенных клиентов
+* `Улучшение` Чтение разрешения на уведомления поддерживает механизм автоматического переподключения ([requestRebind](https://developer.android.com/reference/android/service/notification/NotificationListenerService#requestRebind(android.content.ComponentName))) для повышения стабильности функций прослушивания уведомлений
+* `Улучшение` Плавающая кнопка повышает безопасность запуска Activity из фона, чтобы избежать сбоев приложения
+* `Улучшение` Диалог "Еще" плавающей кнопки использует асинхронную загрузку данных для более плавного отображения
+* `Улучшение` В диалог "Запустить скрипт" плавающей кнопки добавлен пункт меню "Главная"
+* `Улучшение` Диалог "Запустить скрипт" плавающей кнопки поддерживает сворачивание и восстановление состояния и по возможности сохраняет окно постоянно активным или автоматически восстанавливает его
+* `Улучшение` Поддерживается использование разрешения Shizuku для записи и воспроизведения скриптов (плавность воспроизведения может быть частично снижена) _[`issue #320`](https://github.com/SuperMonster003/AutoJs6/issues/320)_
+* `Улучшение` На странице настройки цвета темы используется быстрый способ позиционирования для повышения эффективности поиска нужного цвета темы
+* `Улучшение` Вместо устаревшего [LocalBroadcastManager](https://developer.android.com/jetpack/androidx/releases/localbroadcastmanager) используются [LiveData](https://developer.android.com/topic/libraries/architecture/livedata) и [SharedFlow](https://developer.android.com/kotlin/flow/stateflow-and-sharedflow)
+* `Улучшение` Скрипты сборки Gradle улучшают эффективность распаковки файлов формата 7z
+* `Улучшение` Скрипты сборки Gradle поддерживают получение подробной версии Android Studio IDE (например, "2025.1.4.7")
+* `Улучшение` Скрипты сборки Gradle поддерживают автоматическую генерацию данных, необходимых классу VersionCodesList, чтобы сократить задержку запуска скриптов
+* `Улучшение` Использование [Version Catalogs](https://developer.android.com/build/migrate-to-catalogs) для централизованного управления версиями зависимостей и плагинов Gradle
+* `Улучшение` Модульные скрипты сборки Gradle, с переносом общей логики сборки в build-logic и абстрагированием ее в convention plugins
+* `Улучшение` Использование convention plugins Gradle для упрощения логики загрузки локальных AAR-библиотек
+* `Улучшение` Удалена опция Gradle "android.enableJetifier=true" для адаптации к Gradle 9
+* `Улучшение` Использование [Toolchain](https://docs.gradle.org/current/userguide/toolchains.html) вместо sourceCompatibility/targetCompatibility для уменьшения различий среды сборки
+* `Улучшение` Изменения версий некоторых зависимостей или локальных библиотек _[`CHANGELOG.md`](https://github.com/SuperMonster003/AutoJs6/blob/master/app/src/main/assets-app/doc/CHANGELOG.md#v670)_
+
+##### Для просмотра полной истории релизов обратитесь к
+
+* [CHANGELOG.md](https://github.com/SuperMonster003/AutoJs6/blob/master/app/src/main/assets-app/doc/CHANGELOG-ru.md)
+
+******
+
+### <a id="project-compilation-and-build"></a>Компиляция и сборка проекта
+
+******
+
+Для отладки или разработки проекта AutoJs6 с открытым исходным кодом можно использовать [Android Studio](https://pro.autojs.org/) (продукт компании [Google](https://www.google.com/)) или [IntelliJ IDEA](https://www.jetbrains.com/idea/) (продукт компании [Jetbrains](https://www.jetbrains.com/)).
+
+В данном разделе приведён пример методов компиляции и сборки для проекта AutoJs6 с использованием Android Studio. IntelliJ IDEA аналогичен.
+
+#### Подготовка Android Studio
+
+Скачайте версию `Android Studio Rabbit 2 | 2026.2.2 Patch 3` (выберите одну из них по необходимости):
+
+- [android-studio-rabbit2-patch3-windows.exe](https://edgedl.me.gvt1.com/android/studio/install/2026.2.2.11/android-studio-rabbit2-patch3-windows.exe) (1.43 GiB)
+- [android-studio-rabbit2-patch3-windows.zip](https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.2.2.11/android-studio-rabbit2-patch3-windows.zip) (1.44 GiB)
+- [android-studio-rabbit2-patch3-linux.tar.gz](https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.2.2.11/android-studio-rabbit2-patch3-linux.tar.gz) (1.48 GiB)
+
+> Примечание: Указанная версия была выпущена 25 November 2026 года. Для загрузки других версий или если указанная ссылка недействительна, посетите страницу [архива версий Android Studio](https://developer.android.com/studio/archive?hl=en).
+
+Установите или распакуйте указанные файлы, запустите программное обеспечение Android Studio (например, `"D:\android-studio\bin\studio64.exe"`).
+
+#### Подготовка Android SDK
+
+> Примечание: Если на компьютере уже установлен Android SDK, раздел может быть пропущен.
+
+Открыть страницу настроек `Android SDK (Набор средств разработки для Android)` (любыми из следующих способов):
+
+```text
+Help (Справка) | Find action (Найти действие) # Ввод "Android SDK"
+[ или ]
+File (Файл) | Settings (Настройки) # Поиск "Android SDK"
+[ или ]
+File (Файл) | Settings (Настройки) | Language & Frameworks (Языки и Фреймворки) | Android SDK (Набор инструментов для разработки Android)
+[ или ]
+File (Файл) | Settings (Настройки) | Appearance & Behavior (Внешний вид и Поведение) | System Settings (Системные настройки) | Android SDK (Набор инструментов для разработки Android)
+```
+
+Если поле `Местоположение Android SDK (место расположения пакета SDK для Android)` пустое, нажмите кнопку `Редактировать (Edit)` справа и несколько раз нажимайте `Далее (Next)` в появившемся окне.
+
+> Примечание: В процессе может потребоваться согласие с одним или несколькими соответствующими соглашениями для продолжения.
+
+После завершения загрузки и установки соответствующих ресурсов нажмите кнопку `Завершить (Finish)`.  
+Местоположение `Android SDK (место расположения пакета SDK для Android)` будет заполнено автоматически, что завершит подготовку SDK.
+
+#### Подготовка инструментов Android SDK
+
+Для работы AutoJs6 требуются некоторые инструменты SDK (например, NDK и CMake).
+
+> Примечание: Если на компьютере уже установлены все необходимые инструменты Android SDK для AutoJs6, раздел может быть пропущен.
+
+Открыть страницу настроек `SDK Tools (Инструменты SDK)` (любыми из следующих способов):
+
+```text
+Help (Справка) | Find action (Найти действие) # Ввод "SDK Tools"
+[ или ]
+File (Файл) | Settings (Настройки) # Поиск "SDK Tools"
+[ или ]
+File (Файл) | Settings (Настройки) | Language & Frameworks (Языки и Фреймворки) | Android SDK (Набор инструментов для разработки Android) | SDK Tools (SDK Инструменты) (находится в правом окне)
+[ или ]
+File (Файл) | Settings (Настройки) | Appearance & Behavior (Внешний вид и Поведение) | System Settings (Системные настройки) | Android SDK (Набор инструментов для разработки Android) | SDK Tools (SDK Инструменты) (находится в правом окне) 
+```
+
+Отметьте `Show Package Details (Показать детали пакета)`, затем последовательно выберите NDK и CMake, убедитесь, что соответствующие версии инструментов отмечены, Информация о версиях инструментов SDK находится в файле `version.properties` в корневом каталоге проекта AutoJs6.
+
+#### Подготовка JDK
+
+Для проекта AutoJs6 требуется версия `JDK (Java Development Kit)` не ниже `17`, но рекомендуется не ниже `21`.
+
+По состоянию на 2 October 2026 года AutoJs6 поддерживает JDK максимальной версии `26`.
+
+> Примечание: Если на компьютере уже установлен JDK и версия соответствует указанным требованиям, этот раздел можно пропустить.
+
+JDK можно скачать непосредственно через IDE или на [сайте Oracle](https://www.oracle.com/java/technologies/downloads/).
+
+Открыть страницу настроек `Gradle JDK` (любыми из следующих способов):
+
+```text
+Help (Справка) | Find action (Найти действие) # Ввод "Gradle JDK"
+[ или ]
+File (Файл) | Settings (Настройки) # Поиск "Gradle"
+[ или ]
+File (Файл) | Settings (Настройки) | Build, Execution, Deployment (Сборка, Исполнение, Развёртывание) | Build Tools (Инструменты сборки) | Gradle
+```
+
+В разделе `Gradle JDK` можно выбрать или добавить разные версии JDK.
+
+Если в списке уже существует подходящая версия JDK (>= `17`), выберите её напрямую.  
+Либо можно выбрать `Download JDK` для загрузки соответствующего JDK, нажмите кнопку `Download` и дождитесь завершения загрузки.  
+Вы также можете выбрать `Add JDK` и добавить уже установленный JDK, указав его путь, для завершения добавления JDK.
+
+#### Клонирование ресурсов AutoJs6
+
+На главной странице Android Studio нажмите кнопку `Get from VCS`.  
+В поле `URL` введите `https://github.com/SuperMonster003/AutoJs6.git`,  
+В поле `Directory` можно указать нужный путь.  
+Нажмите кнопку `Clone`, и дождитесь, пока ресурсы проекта AutoJs6 склонируются на вашем устройстве.
+
+> Примечание: В процессе может потребоваться установка [Git (система управления версиями)](https://git-scm.com/download).
+
+#### Сборка проекта AutoJs6
+
+После завершения клонирования Android Studio откроет окно проекта AutoJs6 и автоматически загрузит начальные зависимости `Dependencies` и выполнит сборку Gradle.
+
+> Примечание: Процесс может занять много времени. При плохом состоянии сети возможно потребуется несколько попыток (нажмите кнопку Retry).
+
+Если сборка не может быть выполнена автоматически или вам нужно пересобрать проект, выполните следующие шаги:
+
+- В меню `Run/Debug Configurations` на панели инструментов выберите `app`, это основное приложение AutoJs6
+- Нажмите кнопку `Build Project` (иконка молотка) слева, чтобы начать сборку проекта. Стандартное сочетание клавиш - CTRL + F9
+- Дождитесь завершения сборки. Во вкладке `Builder Output` появится сообщение вроде "BUILD SUCCESSFUL in 1h 17m 34s"
+
+Если сборка не удалась, посмотрите сообщение об ошибке на вкладке `Build` и сверьте подготовку JDK и Android SDK с шагами выше; также можно поискать существующие обсуждения на странице [Issues](https://github.com/SuperMonster003/AutoJs6/issues) проекта AutoJs6.
+
+> Примечание: Для получения дополнительной информации о том, как собрать и запустить приложение, смотрите [Android Docs](https://developer.android.com/studio/run?hl=en)
+
+#### Развертывание проекта AutoJs6 (Запуск приложения)
+
+После успешной сборки проекта его можно развернуть как приложение (App) на физическом устройстве (например, телефон/планшет) или на виртуальном устройстве (например, Android-эмулятор).
+
+- На панели инструментов выберите `app` в меню `Run/Debug Configurations`, это основное приложение AutoJs6
+- В выпадающем списке `Available Devices` справа выберите устройство, на котором должно запускаться приложение проекта (физическое или виртуальное)
+- Нажмите кнопку `Run` (иконка треугольника) справа, чтобы запустить приложение. Стандартное сочетание клавиш - `F10`
+- Дождитесь завершения развертывания; выбранное устройство автоматически установит и запустит приложение проекта
+
+#### Развертывание проекта AutoJs6 (Создание APK)
+
+Упакуйте проект и создайте APK-файл, который можно установить на устройства Android:
+
+- Отладочная версия (Debug Version)
+    - `Build (Сборка)` | `Build Bundle(s) / APK(s)` | `Build APK(s)`
+    - Создание APK файла с отладочной подписью
+    - Пример пути: `"D:\AutoJs6\app\build\outputs\apk\debug\"`
+- Релизная версия (Release Version)
+    - `Build (Сборка)` | `Generate Signed Bundle / APK`
+    - Выберите опцию `APK`
+    - Подготовьте файл подписи (создайте или выберите), создайте подписанный релизный APK файл
+    - Пример пути: `"D:\AutoJs6\app\release\"`
+
+> Примечание: Для получения дополнительной информации о том, как собрать приложение для выпуска, смотрите [Android Docs](https://developer.android.com/build/build-for-release?hl=en)
+
+#### Предопределенные задачи сборки Gradle для AutoJs6
+
+Помимо сборки приложения проекта, AutoJs6 поддерживает несколько предопределенных задач сборки Gradle, которые помогают разработчикам выполнять удобные операции, связанные с проектом.
+
+В меню `Run/Debug Configurations` на панели инструментов вы можете увидеть различные предопределенные задачи Gradle, каждая из которых имеет значок слона слева.
+
+- AutoJs6 [inrt:assemble]
+
+Соберите вариант сборки "inrt" (задача `app:assembleInrtRelease`), чтобы получить шаблонный APK для упакованных приложений.
+
+Функцию упаковки скриптов AutoJs6 выполняет плагин APK Builder Template, шаблон которого берётся из AutoJs6 Runtime Kit (создаётся задачей `app:generateRuntimeKit` на основе варианта "inrt"); по умолчанию пакет приложения не содержит встроенного шаблона.
+
+> Примечание: `autojs.apkBuilder.includeBuiltInTemplate` в `gradle.properties` по умолчанию равен `false`. Устанавливайте `true` только для локальной отладки проблем совместимости; тогда задача копирует шаблон в `app/src/main/assets-app/template.apk`, и он попадает в пакет приложения
+
+- AutoJs6 [app:bundle]
+
+Упакуйте артефакты сборки в режиме отладки, в первую очередь для проекта [определений AutoJs6](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations).
+
+После выполнения задачи генерируется последний JAR-файл проекта AutoJs6. С помощью инструмента [Android d.ts Generator](https://github.com/NativeScript/android-dts-generator) (от [NativeScript](https://github.com/NativeScript)) вы можете создать файлы определений типов (в формате d.ts) для основного приложения AutoJs6.
+
+- AutoJs6 [app:digest]
+
+Добавьте сводную информацию в APK, созданный релизной сборкой, что в первую очередь помогает определить финальное название файла перед публикацией последней версии AutoJs6 на GitHub.
+
+Ниже приведено сравнение имен файлов до и после добавления сводной информации:
+
+```text
+До:
+autojs6-v6.8.0-arm64-v8a.apk
+После:
+autojs6-v6.8.0-arm64-v8a-818d75bb.apk
+```
+
+> смотрите: [Android Docs](https://developer.android.com/studio/run?hl=zh-cn)
+
+#### Заметки для форков AutoJs6
+
+Для сборки не нужна настройка подписи: если в корне проекта нет файла `sign.properties`, отладочная версия использует стандартную отладочную подпись, а релизная версия собирается без подписи.
+
+Зависимости, опубликованные только на JitPack (CircularReveal, Toaster, EasyWindow, commonmark-java), поставляются вместе с репозиторием в структуре репозитория Maven в каталоге `libs/jitpack-mirror/`, поэтому для сборки доступ к JitPack не нужен.
+
+AutoJs6 распознаёт официальные плагины по сертификату подписи, а отпечаток SHA-256 официального подписанта зафиксирован в `PluginTrustManager.OFFICIAL_SHA_256`: приложение, собранное из форка, по-прежнему считает официальными плагины, подписанные официальным сертификатом, а плагины, подписанные другими сертификатами (в том числе собранные в форке), официальными не считаются.
+
+Исходный код контрактных библиотек плагинов находится в каталоге `plugin-api/`; библиотеки, от которых зависят сторонние плагины, публикуются в Maven Central с координатами `io.github.supermonster003:autojs6-<имя-библиотеки>` (common-plugin-api, plugin-tool-api, media-studio-api, pdf-api, xlsx-api), подробнее см. [plugin-api-maven-central.md](https://github.com/SuperMonster003/AutoJs6/blob/master/docs/dev/plugin-api-maven-central.md).
+
+******
+
+### <a id="script-development-assistance"></a>Помощь в разработке скриптов
+
+******
+
+Для разработки скриптов, работающих в AutoJs6, используйте соответствующую среду разработки:
+
+- [VSCode](https://code.visualstudio.com/download) / [WebStorm](https://www.jetbrains.com/webstorm/download/) / [HBuilderX](https://www.dcloud.io/hbuilderx.html) ...
+
+Для написания и отладки скриптов на ПК, плагин VSCode может обеспечить связь между ПК и телефоном:
+
+- [AutoJs6-VSCode-Extension](https://github.com/SuperMonster003/AutoJs6-VSCode-Extension) - Отладчик AutoJs6 (плагин для платформы VSCode)
+
+При написании кода в среде разработки функция автодополнения кода может значительно облегчить процесс разработки:
+
+- [AutoJs6-TypeScript-Declarations](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations) - Файлы объявлений AutoJs6 (автодополнение кода)
+
+При написании кода вы можете в любой момент обращаться к документации по API и способам использования AutoJs6:
+
+- [AutoJs6-Documentation](https://github.com/SuperMonster003/AutoJs6-Documentation) - Документация приложения AutoJs6
+
+Существующие проекты по разработке скриптов могут служить источником вдохновения для вашего собственного проекта:
+
+- [Ant-Forest](https://github.com/TonyJiangWJ/Ant-Forest) - Скрипт для автоматической работы с энергией в Ант Форест от [TonyJiangWJ](https://github.com/TonyJiangWJ)
+- [Ant-Forest](https://github.com/SuperMonster003/Ant-Forest) - Скрипт для автоматической работы с энергией в Ант Форест от [SuperMonster003](https://github.com/SuperMonster003)
+- [autojs](https://github.com/e1399579/autojs) - Утилиты для Auto.js от [e1399579](https://github.com/e1399579)
+- [autojsDemo](https://github.com/snailuncle/autojsDemo) - Демонстрационные примеры Auto.js от [snailuncle](https://github.com/snailuncle)
+- [Связанные репозитории autojs](https://github.com/topics/autojs) - Все репозитории на GitHub с темой autojs
+
+******
+
+### Вклад участников
+
+******
+
+Благодарим всех участников проекта AutoJs6 за их вклад.
+
+| <span style="word-break:keep-all;white-space:nowrap">Участники</span> | <span style="word-break:keep-all;white-space:nowrap">Количество коммитов</span> | <span style="word-break:keep-all;white-space:nowrap">Последние коммиты</span> |
+|:------:|:------:|:------:|
+| <span style="word-break:keep-all;white-space:nowrap">[X&#x2011;SCI&#x2011;TECH](https://github.com/X-SCI-TECH) `(X.Tech)`</span> | <span style="word-break:keep-all;white-space:nowrap">[1](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+author%3AX-SCI-TECH)</span> | <span style="word-break:keep-all;white-space:nowrap">`2026/11/14`</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[DeanTMaxim](https://github.com/DeanTMaxim) `(DeanT.Maxim)`</span> | <span style="word-break:keep-all;white-space:nowrap">[2](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+author%3ADeanTMaxim)</span> | <span style="word-break:keep-all;white-space:nowrap">`2026/08/21`</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[djbclark](https://github.com/djbclark) `(Daniel JB Clark)`</span> | <span style="word-break:keep-all;white-space:nowrap">[5](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+author%3Adjbclark)</span> | <span style="word-break:keep-all;white-space:nowrap">`2026/07/14`</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[M17764017422](https://github.com/M17764017422)</span> | <span style="word-break:keep-all;white-space:nowrap">[1](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+is%3Amerged+author%3AM17764017422)</span> | <span style="word-break:keep-all;white-space:nowrap">`2026/03/16`</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[iamsanjaymalakar](https://github.com/iamsanjaymalakar) `(Sanjay Malakar)`</span> | <span style="word-break:keep-all;white-space:nowrap">[1](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+is%3Amerged+author%3Aiamsanjaymalakar)</span> | <span style="word-break:keep-all;white-space:nowrap">`2026/03/09`</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[Willie169](https://github.com/Willie169)</span> | <span style="word-break:keep-all;white-space:nowrap">[1](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+is%3Amerged+author%3AWillie169)</span> | <span style="word-break:keep-all;white-space:nowrap">`2026/03/03`</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[LYS86](https://github.com/LYS86) `(Lin)`</span> | <span style="word-break:keep-all;white-space:nowrap">[4](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+is%3Amerged+author%3ALYS86)</span> | <span style="word-break:keep-all;white-space:nowrap">`2025/12/26`</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[wirsnow](https://github.com/wirsnow)</span> | <span style="word-break:keep-all;white-space:nowrap">[1](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+is%3Amerged+author%3Awirsnow)</span> | <span style="word-break:keep-all;white-space:nowrap">`2025/05/19`</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[TonyJiangWJ](https://github.com/TonyJiangWJ)</span> | <span style="word-break:keep-all;white-space:nowrap">[4](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+is%3Amerged+author%3ATonyJiangWJ)</span> | <span style="word-break:keep-all;white-space:nowrap">`2025/04/24`</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[luckyloogn](https://github.com/luckyloogn)</span> | <span style="word-break:keep-all;white-space:nowrap">[3](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+is%3Amerged+author%3Aluckyloogn)</span> | <span style="word-break:keep-all;white-space:nowrap">`2024/12/31`</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[kvii](https://github.com/kvii)</span> | <span style="word-break:keep-all;white-space:nowrap">[1](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+is%3Amerged+author%3Akvii)</span> | <span style="word-break:keep-all;white-space:nowrap">`2024/10/16`</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[chenguangming](https://github.com/chenguangming) `(Tom)`</span> | <span style="word-break:keep-all;white-space:nowrap">[2](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+is%3Amerged+author%3Achenguangming)</span> | <span style="word-break:keep-all;white-space:nowrap">`2024/05/14`</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[LZX284](https://github.com/LZX284) `(AI)`</span> | <span style="word-break:keep-all;white-space:nowrap">[7](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+is%3Amerged+author%3ALZX284)</span> | <span style="word-break:keep-all;white-space:nowrap">`2023/11/15`</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[kojoe&#x2011;code](https://github.com/kojoe-code) `(抠脚本人)`</span> | <span style="word-break:keep-all;white-space:nowrap">[12](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+is%3Amerged+author%3Akojoe-code)</span> | <span style="word-break:keep-all;white-space:nowrap">`2023/07/12`</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[aiselp](https://github.com/aiselp)</span> | <span style="word-break:keep-all;white-space:nowrap">[6](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+is%3Amerged+author%3Aaiselp)</span> | <span style="word-break:keep-all;white-space:nowrap">`2023/06/14`</span> |
+
+Данные обновлены на 15 November 2026 года.
+
+Данные отсортированы по `последним отправкам` в порядке убывания.
+
+Некоторые участники не отображаются на [GitHub Contributors](https://github.com/SuperMonster003/AutoJs6/graphs/contributors), их записи пусты, но их вклад можно посмотреть через [Pull Request](https://github.com/SuperMonster003/AutoJs6/pulls).
+
+[//]: # (
+    # --------------------------------------------------------------#
+    # Before committing and pushing to the remote GitHub repository #
+    # --------------------------------------------------------------#
+    - $projectDir/version.properties
+        - Remove the part like [ alpha / beta / ... ] of VERSION_NAME
+        - Builds no longer update VERSION_BUILD or BUILD_TIME [ gradle.properties: autojs.gradle.build.*.enabled=false ], so set both by hand in the release commit:
+          VERSION_BUILD = versionCode = commit count of the release commit plus 1652 [ git rev-list --count HEAD, plus 1, plus the commits removed by the 2026-10 history cleanup ],
+          BUILD_TIME = build time in milliseconds
+    - $projectDir/.changelog/lang_zh-Hans.json
+        - Update version name and released date [ the "Last Active" cell of the AutoJs6 row in the related projects table follows this date ]
+        - Translate into other languages, then run .python/check_translations.py --record-sync after the review
+        - Credit ported or superseded pull requests with "by" and "pr #" references
+    - $projectDir/.utils [ link: aj6scrapers ]
+        - Run single scripts with node instead of run-scrapers.bat when only README data is needed; npm ci first, GITHUB_TOKEN goes in .utils/.env
+        - scrape-and-update-readme-template-contributors-table.mjs: contribution table and var_date_contribution_table_data_updated;
+          pull requests credited without a GitHub merge go into CREDITED_PULL_REQUESTS of fetch-and-parse-autojs6-merged-pr-commits-statistics.mjs
+        - sync-platform-version-data.mjs: Android Studio download links and version names [ reads ../AutoJs6-Gradle-Platform-Versions, run its scrapers first if stale ]
+        - scrape-and-inject-rhino-engine-data.mjs: Rhino badge and var_date_rhino_engine_latest_committed
+        - Skip the Gradle wrapper, foojay resolver and Android version code scrapers at release time, they change build inputs
+        - The scrapers drop the trailing newline of .readme/common.json, restore it
+    - $projectDir/.python/generate_markdown.py
+        - Re-generate markdown [ link: aj6mdgen ], then run it with --check and run py -m unittest discover -s .python -p "test_markdown*.py"
+        - Android Studio and IntelliJ IDEA badges follow MIN_SUPPORTED_*_IDE_VERSION in version.properties when present
+    - Related repositories
+        - Documentation: re-generate only when its sources changed after the last generation [ link: aj6docgen ];
+          push AutoJs6-Documentation and AutoJs6-Plugin-Offline-Docs after the host release is public
+        - VSCode extension: check the two-way versions, VSCODE_EXT_REQUIRED_VERSION in version.properties against the Marketplace version
+          and requiredClientVersionCode of the extension against the host versionCode; publish the extension to Microsoft only if needed
+    - Build
+        - Skip app:assembleInrtRelease: app APKs do not bundle the inrt template [ autojs.apkBuilder.includeBuiltInTemplate=false ],
+          the Release Runtime Kit workflow builds it from the pushed tag
+        - Build signed APKs from a clean checkout of the release commit with app:assembleAppRelease and sign.properties
+          [ arm64-v8a, armeabi-v7a, x86, x86_64, universal ]
+        - Copy app/build/outputs/apk/app/release/*.apk to app/app/release, then run app:appendDigestToReleasedFiles [ output: app/app/releases ]
+        - Check versionName, versionCode [ VERSION_BUILD ] and the signing certificate of the APKs against the previous release
+    - Publish
+        - Run prepush_check.py, push master, then check Android CI and Markdown integrity
+        - Create the GitHub release with tag vX.Y.Z on the release commit: title "X.Y.Z @ YYYY/MM/DD", notes from the zh-Hans changelog of that version
+          with the dependency entries folded into one CHANGELOG.md link [ same as the latest release history in README ], assets from app/app/releases
+        - The tag runs .github/workflows/release-runtime-kit.yml, which uploads autojs6-runtime-kit-*.zip to the same tag release
+          of SuperMonster003/AutoJs6-Runtime-Kits [ never to the AutoJs6 release, users mistook the zip files for the app ]
+          and dispatches the APK Builder Template plugin repository; check both runs and that the AutoJs6 release holds only APKs
+        - The upload token is AUTOJS6_RUNTIME_KIT_REPO_TOKEN, else AUTOJS6_PLUGIN_REPO_TOKEN [ Contents: write on AutoJs6-Runtime-Kits ];
+          to republish the template for an older tag, run its build-from-runtime-kit.yml instead of rerunning this tag workflow
+        - Close the issues that the release notes or comments promised to close after the release
+)

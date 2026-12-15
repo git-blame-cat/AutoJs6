@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_copy_content"
+        android:enabled="false"
+        android:title="@string/text_copy_content"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_copy_markdown"
+        android:enabled="false"
+        android:title="@string/text_copy_markdown"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_copy_code"
+        android:enabled="false"
+        android:title="@string/text_copy_code"
+        app:showAsAction="never" />
+
+</menu>

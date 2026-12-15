@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="text_editor_breakpoint_add">ブレークポイントを追加</string>
+    <string name="text_editor_breakpoint_add_conditional" tools:ignore="TypographyEllipsis">条件付きブレークポイントを追加...</string>
+    <string name="text_editor_breakpoint_add_logpoint" tools:ignore="TypographyEllipsis">ログポイントを追加...</string>
+    <string name="text_editor_breakpoint_condition">条件</string>
+    <string name="text_editor_breakpoint_condition_hint">この式が真のときだけ停止します. 例: i &gt; 10</string>
+    <string name="text_editor_breakpoint_condition_value">条件: %1$s</string>
+    <string name="text_editor_breakpoint_disable">無効にする</string>
+    <string name="text_editor_breakpoint_disabled">無効</string>
+    <string name="text_editor_breakpoint_edit" tools:ignore="TypographyEllipsis">編集...</string>
+    <string name="text_editor_breakpoint_edit_menu" tools:ignore="TypographyEllipsis">ブレークポイントを編集...</string>
+    <string name="text_editor_breakpoint_enable">有効にする</string>
+    <string name="text_editor_breakpoint_enabled">有効</string>
+    <string name="text_editor_breakpoint_hit_condition">ヒット回数</string>
+    <string name="text_editor_breakpoint_hit_condition_error" formatted="false">N, &gt;= N, &gt; N, == N, &lt; N, &lt;= N, % N のいずれかを使ってください (N は整数)</string>
+    <string name="text_editor_breakpoint_hit_condition_hint" formatted="false">例: &gt;= 5 (5 回目以降), % 10 (10 回ごと)</string>
+    <string name="text_editor_breakpoint_hit_value">ヒット回数: %1$s</string>
+    <string name="text_editor_breakpoint_invalid_condition">条件が無効です: %1$s</string>
+    <string name="text_editor_breakpoint_invalid_hit_condition">ヒット回数が無効です</string>
+    <string name="text_editor_breakpoint_invalid_log_message">ログメッセージが無効です: %1$s</string>
+    <string name="text_editor_breakpoint_kind_breakpoint">ブレークポイント</string>
+    <string name="text_editor_breakpoint_kind_logpoint">ログポイント</string>
+    <string name="text_editor_breakpoint_line">%1$d 行目</string>
+    <string name="text_editor_breakpoint_log_message">ログメッセージ</string>
+    <string name="text_editor_breakpoint_log_message_empty">出力するメッセージを入力してください</string>
+    <string name="text_editor_breakpoint_log_message_hint">例: i = {i}. ログポイントは停止せずコンソールに出力します</string>
+    <string name="text_editor_breakpoint_log_value">ログ: %1$s</string>
+    <string name="text_editor_breakpoint_moved">%1$d 行目で停止</string>
+    <string name="text_editor_breakpoint_needs_file">ブレークポイントはデバイス上のファイルにのみ設定できます</string>
+    <string name="text_editor_breakpoint_no_code">この行以降にコードがありません</string>
+    <string name="text_editor_breakpoint_not_set">未設定</string>
+    <string name="text_editor_breakpoint_pending">ファイルの読み込み時に確認します</string>
+    <string name="text_editor_breakpoint_next_run">今回のデバッグ開始後に追加された行です. 次回のデバッグから有効になります</string>
+    <string name="text_editor_breakpoint_remove">削除</string>
+    <string name="text_editor_breakpoint_title">%1$s の %2$d 行目</string>
+    <string name="text_editor_data_breakpoint_add" tools:ignore="TypographyEllipsis">値が変わったら一時停止...</string>
+    <string name="text_editor_data_breakpoint_added">%1$s の値が変わると一時停止します</string>
+    <string name="text_editor_data_breakpoint_condition_hint">この式が真のときだけ一時停止します. $newValue は書き込まれた値です. 例: $newValue &gt; 10</string>
+    <string name="text_editor_data_breakpoint_failed">データブレークポイントを設定できませんでした: %1$s</string>
+    <string name="text_editor_data_breakpoint_gone">無効になりました: 関数が終了したか, プロパティが削除されたか, 配列が短くなったか, オブジェクトが回収されました</string>
+    <string name="text_editor_data_breakpoint_limit_reached">データブレークポイントは最大 %1$d 個です. 不要なものを先に削除してください</string>
+    <string name="text_editor_data_breakpoint_not_stopped">次の一時停止で有効になります (配列の要素は一時停止中にだけ監視を開始できます)</string>
+    <string name="text_editor_data_breakpoint_over_limit">無効: 上限の %1$d 個を超えています</string>
+    <string name="text_editor_data_breakpoint_problem_accessor">getter / setter プロパティです. 代わりに setter にブレークポイントを設定してください</string>
+    <string name="text_editor_data_breakpoint_problem_built_in">組み込みのプロパティです (配列の length など)</string>
+    <string name="text_editor_data_breakpoint_problem_not_found">その変数またはプロパティが見つかりません</string>
+    <string name="text_editor_data_breakpoint_problem_not_supported">Java オブジェクト, 型付き配列, Map / Set の要素, Proxy には対応していません</string>
+    <string name="text_editor_data_breakpoint_problem_read_only">定数, this, または読み取り専用のプロパティです</string>
+    <string name="text_editor_data_breakpoint_title">%1$s の値が変わったら一時停止</string>
+    <string name="text_editor_data_breakpoint_unknown">このデバッグではもうその場所を認識できません. もう一度追加してください</string>
+    <string name="text_editor_data_breakpoint_unwatchable">%1$s の値が変わっても一時停止できません</string>
+    <string name="text_editor_data_breakpoint_write_only">書き込みだけを監視できます</string>
+    <string name="text_editor_data_breakpoints">データブレークポイント</string>
+    <string name="text_editor_data_breakpoints_hint">値が変わったら一時停止します. 今回のデバッグでのみ有効です</string>
+    <string name="text_editor_debug_data_changed">%1$s が %2$s に変更</string>
+    <string name="text_editor_debug_data_writes">計 %1$d 回</string>
+    <string name="text_editor_debug_data_written_at">%1$d 行目で書き込み</string>
+    <string name="text_editor_debug_data_written_in">%1$s の %2$d 行目で書き込み</string>
+    <string name="text_editor_debug_panel_add_to_watch">監視に追加</string>
+    <string name="text_editor_debug_panel_add_watch">監視式を追加</string>
+    <string name="text_editor_debug_panel_collapse">デバッグパネルを折りたたむ</string>
+    <string name="text_editor_debug_panel_condition_error">ブレークポイント条件の評価でエラーが発生したため, ヒットとして停止しました: %1$s</string>
+    <string name="text_editor_debug_panel_copy_expression">式をコピー</string>
+    <string name="text_editor_debug_panel_data_stop_detail">%1$s, スレッド: %2$s</string>
+    <string name="text_editor_debug_panel_edit_watch">監視式を編集</string>
+    <string name="text_editor_debug_panel_ended">デバッグが終了しました</string>
+    <string name="text_editor_debug_panel_expand">デバッグパネルを展開</string>
+    <string name="text_editor_debug_panel_load_more">さらに読み込む</string>
+    <string name="text_editor_debug_panel_loading" tools:ignore="TypographyEllipsis">読み込み中...</string>
+    <string name="text_editor_debug_panel_no_breakpoints" tools:ignore="TypographyEllipsis">ブレークポイントはありません. 行番号をタップすると追加できます. 条件付きブレークポイントやログポイントはデバッグメニューの \"ブレークポイントを編集...\" を使ってください</string>
+    <string name="text_editor_debug_panel_no_threads">スレッドはありません</string>
+    <string name="text_editor_debug_panel_no_watches">監視式はまだありません</string>
+    <string name="text_editor_debug_panel_not_paused">スクリプトが一時停止しているときに変数を表示します</string>
+    <string name="text_editor_debug_panel_pause">一時停止</string>
+    <string name="text_editor_debug_panel_paused_at">%1$s の %2$d 行目で一時停止</string>
+    <string name="text_editor_debug_panel_remove_watch">監視式を削除</string>
+    <string name="text_editor_debug_panel_running">実行中</string>
+    <string name="text_editor_debug_panel_set_value" tools:ignore="TypographyEllipsis">値を変更...</string>
+    <string name="text_editor_debug_panel_set_value_failed">値を変更できませんでした: %1$s</string>
+    <string name="text_editor_debug_panel_set_value_hint">JavaScript の式</string>
+    <string name="text_editor_debug_panel_set_value_of">%1$s を変更</string>
+    <string name="text_editor_debug_panel_showing_source">%1$s を読み取り専用で表示しています</string>
+    <string name="text_editor_debug_panel_source_unavailable">%1$s のソースを取得できません</string>
+    <string name="text_editor_debug_panel_stop_detail">スレッド: %1$s, 理由: %2$s</string>
+    <string name="text_editor_debug_panel_tab_breakpoints">ブレークポイント</string>
+    <string name="text_editor_debug_panel_tab_call_stack">コールスタック</string>
+    <string name="text_editor_debug_panel_tab_variables">変数</string>
+    <string name="text_editor_debug_panel_tab_watch">監視</string>
+    <string name="text_editor_debug_reason_breakpoint">ブレークポイント</string>
+    <string name="text_editor_debug_reason_debugger_statement">debugger 文</string>
+    <string name="text_editor_debug_reason_entry">エントリ</string>
+    <string name="text_editor_debug_reason_exception">例外</string>
+    <string name="text_editor_debug_reason_pause">一時停止</string>
+    <string name="text_editor_debug_reason_step">ステップ</string>
+    <string name="text_editor_debug_scope_closure">クロージャ</string>
+    <string name="text_editor_debug_scope_global">グローバル</string>
+    <string name="text_editor_debug_scope_locals">ローカル</string>
+    <string name="text_editor_debug_thread_role_main">メイン</string>
+    <string name="text_editor_debug_thread_role_other">その他</string>
+    <string name="text_editor_debug_thread_role_ui">UI</string>
+    <string name="text_editor_debug_thread_role_worker">ワーカー</string>
+    <string name="text_editor_debug_thread_state_blocked">ブロック中</string>
+    <string name="text_editor_debug_thread_state_paused">一時停止中</string>
+    <string name="text_editor_debug_thread_state_running">実行中</string>
+</resources>

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <org.autojs.autojs.theme.preference.ThemeColorPreferenceCategory
+        app:layout="@layout/preference_category_custom"
+        app:title="@string/text_script_debugging">
+
+        <org.autojs.autojs.theme.preference.ThemeColorSwitchPreference
+            app:key="@string/key_script_module_debug_print"
+            app:layout="@layout/preference_custom"
+            app:defaultValue="false"
+            app:summary="@string/summary_script_module_debug_print"
+            app:title="@string/text_script_module_debug_print" />
+
+        <org.autojs.autojs.ui.settings.ScriptModuleDebugPrintModulesPreference
+            app:key="@string/key_script_module_debug_print_disabled_modules"
+            app:layout="@layout/preference_custom"
+            app:dependency="@string/key_script_module_debug_print"
+            app:persistent="false"
+            app:title="@string/text_script_module_debug_print_modules" />
+
+        <org.autojs.autojs.theme.preference.ThemeColorSwitchPreference
+            app:key="@string/key_nodejs_inspector_enabled"
+            app:layout="@layout/preference_custom"
+            app:defaultValue="false"
+            app:summary="@string/summary_nodejs_inspector_enabled"
+            app:title="@string/text_nodejs_inspector_enabled" />
+
+    </org.autojs.autojs.theme.preference.ThemeColorPreferenceCategory>
+
+    <org.autojs.autojs.theme.preference.ThemeColorPreferenceCategory
+        app:layout="@layout/preference_category_custom"
+        app:title="@string/text_memory_diagnostics">
+
+        <org.autojs.autojs.ui.settings.memory.MemoryDiagnosticsPreference
+            app:layout="@layout/preference_custom"
+            app:summary="@string/summary_open_memory_diagnostics"
+            app:title="@string/text_open_memory_diagnostics" />
+
+        <org.autojs.autojs.theme.preference.ThemeColorSwitchPreference
+            app:key="@string/key_memory_unreclaimed_warning"
+            app:layout="@layout/preference_custom"
+            app:defaultValue="true"
+            app:summary="@string/summary_memory_unreclaimed_warning"
+            app:title="@string/text_memory_unreclaimed_warning" />
+
+        <org.autojs.autojs.theme.preference.ThemeColorSwitchPreference
+            app:key="@string/key_memory_script_heap_dump"
+            app:layout="@layout/preference_custom"
+            app:defaultValue="false"
+            app:summary="@string/summary_memory_script_heap_dump"
+            app:title="@string/text_memory_script_heap_dump" />
+
+        <org.autojs.autojs.theme.preference.ThemeColorSwitchPreference
+            app:key="@string/key_leakcanary_enabled"
+            app:layout="@layout/preference_custom"
+            app:defaultValue="true"
+            app:isPreferenceVisible="false"
+            app:summary="@string/summary_leakcanary"
+            app:title="@string/text_leakcanary" />
+
+    </org.autojs.autojs.theme.preference.ThemeColorPreferenceCategory>
+
+    <org.autojs.autojs.theme.preference.ThemeColorPreferenceCategory
+        app:layout="@layout/preference_category_custom"
+        app:title="@string/text_diagnostic_reports">
+
+        <org.autojs.autojs.theme.preference.MaterialPreference
+            app:layout="@layout/preference_custom"
+            app:key="process_exit_history"
+            app:title="@string/text_process_exit_history"
+            app:summary="@string/summary_process_exit_history" />
+
+        <org.autojs.autojs.theme.preference.MaterialPreference
+            app:layout="@layout/preference_custom"
+            app:key="hang_reports"
+            app:title="@string/text_hang_reports"
+            app:summary="@string/summary_hang_reports" />
+
+        <org.autojs.autojs.ui.settings.NodeDoctorReportPreference
+            app:key="@string/key_nodejs_doctor_report"
+            app:layout="@layout/preference_custom"
+            app:summary="@string/summary_nodejs_doctor_report"
+            app:title="@string/text_nodejs_doctor"
+            app:longClickPrompt="@string/description_nodejs_doctor_report_preference" />
+
+    </org.autojs.autojs.theme.preference.ThemeColorPreferenceCategory>
+
+    <org.autojs.autojs.theme.preference.ThemeColorPreferenceCategory
+        app:layout="@layout/preference_category_custom"
+        app:title="@string/text_jar_compilation">
+
+        <org.autojs.autojs.ui.settings.DexCompilerPreference
+            app:layout="@layout/preference_custom"
+            app:longClickPrompt="@string/description_dex_compiler_experimental_preference"
+            app:summary="@string/summary_dex_compiler_experimental_disabled"
+            app:title="@string/text_dex_compiler_provider" />
+
+        <org.autojs.autojs.ui.settings.R8CompilerPreference
+            app:layout="@layout/preference_custom"
+            app:longClickPrompt="@string/description_r8_compiler_explicit_preference"
+            app:summary="@string/summary_r8_compiler_explicit_disabled"
+            app:title="@string/text_r8_compiler_provider" />
+
+    </org.autojs.autojs.theme.preference.ThemeColorPreferenceCategory>
+
+    <org.autojs.autojs.theme.preference.ThemeColorPreferenceCategory
+        app:layout="@layout/preference_category_custom"
+        app:title="@string/text_updates">
+
+        <org.autojs.autojs.ui.settings.ClearUpdatesCheckedStatesPreference
+            app:key="@string/key_updates_checked_states_cleared"
+            app:layout="@layout/preference_custom"
+            app:summary="@string/text_clear_updates_checked_states_description"
+            app:title="@string/text_clear_updates_checked_states" />
+
+        <org.autojs.autojs.ui.settings.CheckForUpdatesWithLocalVersionIgnoredPreference
+            app:key="@string/key_check_for_updates_while_ignoring_the_local_version"
+            app:layout="@layout/preference_custom"
+            app:summary="@string/text_check_for_updates_while_ignoring_the_local_version_description"
+            app:title="@string/text_check_for_updates_while_ignoring_the_local_version" />
+
+    </org.autojs.autojs.theme.preference.ThemeColorPreferenceCategory>
+
+    <org.autojs.autojs.theme.preference.ThemeColorPreferenceCategory
+        app:layout="@layout/preference_category_custom"
+        app:title="@string/text_cache_and_reset">
+
+        <org.autojs.autojs.ui.settings.ClearPluginCenterCachePreference
+            app:key="@string/key_clear_plugin_center_cache"
+            app:layout="@layout/preference_custom"
+            app:summary="@string/summary_clear_plugin_center_cache"
+            app:title="@string/text_clear_plugin_center_cache" />
+
+        <org.autojs.autojs.ui.settings.ResetSetupWizardWelcomePreference
+            app:layout="@layout/preference_custom"
+            app:summary="@string/summary_setup_wizard_welcome_reset"
+            app:title="@string/text_setup_wizard_welcome_reset" />
+
+    </org.autojs.autojs.theme.preference.ThemeColorPreferenceCategory>
+
+</PreferenceScreen>

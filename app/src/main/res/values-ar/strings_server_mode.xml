@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_lan_discovery_failed">تعذر بدء اكتشاف الأجهزة على الشبكة المحلية, ويستمر وضع الخادم في الاستماع: %1$s</string>
+    <string name="text_server_mode_previous_not_stopped">لا يزال الخادم السابق قيد الإيقاف. أعد المحاولة بعد قليل.</string>
+</resources>

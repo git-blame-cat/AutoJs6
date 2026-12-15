@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="id" name="rename" />
+    <item type="id" name="open_by_other_apps" />
+    <item type="id" name="create_shortcut" />
+    <item type="id" name="delete" />
+    <item type="id" name="package_name" />
+    <item type="id" name="view_tag_view_extras" />
+    <item type="id" name="tag_backcompat_dialog_back_callback" />
+    <item type="id" name="code_editor_settings_dialog_container" />
+    <item type="id" name="editor_dialog_theme_applier_excluded_subtree" />
+    <item type="id" name="explorer_privileged_backups" />
+    <item type="id" name="explorer_privileged_open_compatibility" />
+    <item type="id" name="minimize" />
+    <item type="id" name="move_or_resize" />
+    <!-- ViewUtils.setSnackbarAnchor (docs/multi-column/ROADMAP.md P9.1). -->
+    <item type="id" name="snackbar_anchor" />
+    <!-- DialogWidgetColors.backgroundAround (docs/multi-column/ROADMAP.md P14.2). -->
+    <item type="id" name="dialog_content_background" />
+</resources>

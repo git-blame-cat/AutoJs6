@@ -1,0 +1,14 @@
+{
+  "assets": [],
+  "useFeatures": [],
+  "launchConfig": {
+    "logsVisible": false,
+    "splashVisible": true,
+    "slug": "Powered by AutoJs6"
+  },
+  "main": "main.js",
+  "name": "专注时光",
+  "packageName": "org.example.android_native_focus",
+  "versionCode": 1,
+  "versionName": "1.0.0"
+}

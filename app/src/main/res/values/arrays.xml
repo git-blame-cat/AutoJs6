@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="values_editor_pinch_to_zoom_strategy">
+        <item>@string/entry_editor_pinch_to_zoom_change_text_size</item>
+        <item>@string/entry_editor_pinch_to_zoom_disable</item>
+    </string-array>
+
+    <integer-array name="icon_about_app_svg_view_fill_colors">
+        <item>@android:color/transparent</item>
+    </integer-array>
+
+    <integer-array name="icon_about_app_svg_view_trace_colors">
+        <item>@color/about_app_svg_view_trace_color</item>
+    </integer-array>
+
+    <integer-array name="icon_about_app_svg_view_trace_residue_colors">
+        <item>@color/about_app_svg_view_trace_color</item>
+    </integer-array>
+
+</resources>

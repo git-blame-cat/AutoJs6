@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:popupTheme="@style/Widget.AppCompat.PopupMenu">
+
+    <item
+        android:id="@+id/action_add"
+        android:icon="@drawable/ic_add_black_48dp"
+        android:title="@string/text_install"
+        app:showAsAction="always">
+
+        <menu>
+
+            <item
+                android:id="@+id/action_plugin_install_wizard"
+                android:title="@string/text_plugin_install_wizard" />
+
+            <item
+                android:id="@+id/action_install_from_official_library"
+                android:title="@string/text_install_from_official_plugin_library" />
+
+            <item
+                android:id="@+id/action_install_from_third_party_library"
+                android:title="@string/text_install_from_third_party_plugin_library" />
+
+            <item
+                android:id="@+id/action_install_from_local_file"
+                android:title="@string/text_install_from_local_file" />
+
+            <item
+                android:id="@+id/action_install_from_url"
+                android:title="@string/text_install_from_url" />
+
+        </menu>
+
+    </item>
+
+    <item
+        android:id="@+id/action_search"
+        android:icon="@drawable/ic_search_smaller_black_48dp"
+        android:title="@string/text_search"
+        android:imeOptions="actionSearch"
+        android:inputType="text"
+        app:actionViewClass="androidx.appcompat.widget.SearchView"
+        app:showAsAction="always|collapseActionView" />
+
+    <item
+        android:id="@+id/action_update_all"
+        android:title="@string/text_plugin_update_all"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_sort"
+        android:title="@string/text_sort"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_filter"
+        android:title="@string/text_filter"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_columns"
+        android:title="@string/text_multi_column"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_additional_plugin_variants"
+        android:title="@string/text_plugin_additional_variants"
+        app:showAsAction="never" />
+
+    <!-- "Deferred plugins (N)", its title and state set in code (plugin-center P23.2). zh-CN: "暂缓的插件 (N)", 标题与状态在代码中设置 (plugin-center P23.2). -->
+    <item
+        android:id="@+id/action_deferred_plugins"
+        android:title="@string/text_plugin_deferred_plugins"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_show_logs"
+        android:title="@string/text_process_log"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_global_settings"
+        android:title="@string/text_global_settings"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_upgrade_guide"
+        android:title="@string/text_upgrade_guide_6_7_to_6_8"
+        app:showAsAction="never" />
+
+</menu>

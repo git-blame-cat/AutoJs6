@@ -1,0 +1,33 @@
+{
+ "schema": "autojs6-pending-baseline-v1",
+ "dataSource": "ksp",
+ "note": "Pending cells allowed by check.py --matrix (roadmap Q40 (a)): a pending cell missing here fails, and so does a listed cell that is no longer pending; shrink with check.py --write-pending-baseline, add only with --allow-new-pending and a pending decision on the api-coverage board, named in decisions (--pending-decision).",
+ "decisions": [
+  "Q104: the 8 ComposeNode shortcut accessors (w / h / padding / bg / weight / alpha / testTag / contentDescription) in each runtime column (24 cells), written by P5.2c (e50f26694)",
+  "Q114 (a): speech.diarize / detectLanguage / tag and their Async forms (3-Macaw Speech P8.4.1, host f3c4443bf), 6 rows in each runtime column, written by P3.2b (0a39eeb3f); covered with speech.speaker in P3.5 / P4.5",
+  "Q122: imgui (host module 61317ec4d, plugin R1.1 25eac064a; Q2-1, Q115 (a)), 463 public exports in each runtime column (1389 cells), written once by P5.2f-1 as P2.3 did for Q18 / Q54; later imgui names add their cells under this decision until P5.2f-2 settles the Node / Bun state (Q124)",
+  "Q122 (a): imgui listClipper / ListClipper (plugin 1.13.0, host 772cff4c6) and the 58 R3 names of plugin 1.14.0 (host 3ef7d668c), 60 rows in each runtime column (180 cells), written by P3.3 (api-cov-p3-3) step 0",
+  "Q106 (a): the Compose objects ComposeSession (7 members), ComposeFloatyWindow (18, the session members it forwards included), ComposeState (1), ComposeRef (1) and the own members of ComposeNode (20) in returned-objects.json, written by P3.3 (api-cov-p3-3); Node main / Worker cover them, the 33 Bun cells stay pending for P4.3",
+  "Q122",
+  "Q213 (b): imgui is rhino-only in Node main, Worker and Bun (rule imgui-rhino-only, appendix D D-23, Q214 (a)), 583 rows in each runtime column leave the baseline; new imgui names fall under the rule, so Q122 no longer adds cells",
+  "3-Prism Camera Q21 (a): the 8 camera exports (host module of 3-Prism Camera P1.4) in each runtime column (24 cells), written by P1.4 / P1.5 (prism-p1-script); the host bridge RuntimeCameraBridge is in place, the Node / Bun facades land in a later 3-Prism Camera card and cover these cells; covered by the Node 2.2.0 camera module (Node 2a8f2ac2) and Bun 0.23.0 host.camera (Bun cbbaa7c), written by prism-facade, the 24 cells leave the baseline",
+  "3-Slate Studio Q22 (B) / Q30 (A): the 60 video / audio exports (host modules of 3-Slate Studio P1.3, video.subtitles and MediaStudioError included) in each runtime column (180 cells), written by P1.6 (3-slate-p1-6-7) when the media-studio-rhino-only rule was removed; the host bridge RuntimeMediaStudioBridge is in place, the Node / Bun facades land in a later 3-Slate Studio card and cover these cells; covered by the Node 2.2.0 video / audio modules (Node 0e81048e) and Bun 0.23.0 host.video / host.audio (Bun f0d85db), written by 3-slate-p1-6-7, the 180 cells leave the baseline",
+  "3-Macaw Speech Q153 (a): speech.prepare / prepareAsync / release and the 7 members of speech.resident (contract version 3, 3-Macaw Speech P11.1.3), 10 rows in each runtime column (30 cells), written by P11.1 (macaw-p11-1); the shared speech facade of Node / Bun gains them in 3-Macaw Speech P11.4.2 and covers these cells; covered by the Node 2.2.0 speech facade (Node 4fbaff4a) and Bun 0.23.0 host.speech (Bun c86ca54), written by macaw-q153-nodebun (Q153 (c)), the 30 cells leave the baseline",
+  "3-Paper PDF Q28: the 45 pdf exports (host module of 3-Paper PDF P1.3, PdfError included) in each runtime column (135 cells), written by P1.3 / P1.5 (paper-p1-script); the host bridge RuntimePdfBridge is in place, the Node / Bun facades land in a later 3-Paper PDF card and cover these cells; covered by the Node 2.2.0 pdf module (Node 262168ad) and Bun 0.23.0 host.pdf (Bun 03ecab8), written by paper-rt-facade, the 135 cells leave the baseline",
+  "3-Tally Sheet Q24: the 42 xlsx exports (host module of 3-Tally Sheet P1.3, XlsxError included) in each runtime column (126 cells), written by P1.3 / P1.4 (tally-p1-script); the host bridge RuntimeXlsxBridge (P1.4) answers the xlsx module of Node / Bun, the facades land in a later 3-Tally Sheet card and cover these cells; covered by the Node 2.2.0 xlsx module (Node 8dc48820) and Bun 0.23.0 host.xlsx (Bun de0099f), written by tally-host-facade, the 126 cells leave the baseline",
+  "3-Paper PDF D46 / P6.10: the 16 pdf exports and the 16 PdfDocument members of contract version 2 (forms, fillForm, watermark, stamp, addTextLayer, compress, setInfo, setOutline and their Async forms, host module of 3-Paper PDF P6.9) in each runtime column (96 cells), written by P6.9 (paper-p6-host-api); the host bridge RuntimePdfBridge and the Node / Bun facades land in 3-Paper PDF P6.10 and cover these cells",
+  "3-Paper PDF D46 / P6.10: pdf.makeSearchable / makeSearchableAsync and PdfDocument#makeSearchable / makeSearchableAsync (D63, host module of 3-Paper PDF P6.9 row 2) in each runtime column (12 cells), written by P6.9 row 2 (paper-p6-searchable); the host bridge RuntimePdfBridge and the Node / Bun facades land in 3-Paper PDF P6.10 and cover these cells",
+  "3-Tally Sheet D312 / P11.2: xlsx.fill / renderImage, the Sheet members renderImage / addChart / charts / removeChart / updateChart and Writer#addChart, each with its Async form (contract version 2, 3-Tally Sheet P11.1), 16 rows in each runtime column (48 cells), written by P11.3 (tally-p11-host); RuntimeXlsxBridge.PENDING_METHODS keeps them Rhino only until the Node / Bun facades of 3-Tally Sheet P11.2 cover them; covered by the Node 2.2.0 xlsx facade (Node 3af81da7) and Bun 0.23.0 host.xlsx (Bun 48cc6df), written by P11.2 (tally-p11-runtimes), the 48 cells leave the baseline",
+  "3-Macaw Speech Q202 (a): speech.resident.pause / resume / paused (3-Macaw Speech P15.4.3, wake session pause() / resume() are returned-object members and not in the matrix) are Rhino only, 3 rows in each runtime column (9 cells), written by P15.4 (macaw-p15-4-mic); autoYield and resident.set({ autoYield }) reach Node / Bun through the shared argument parsing, the Node Runtime and Bun Runtime facades are not changed (3-Macaw Speech 1.7.0 is the last version); P15.5.2 (macaw-p15-5-sync) adds the rule speech-resident-pause-rhino-only and the 9 cells leave the baseline"
+ ],
+ "counts": {
+  "node_main": 0,
+  "node_worker": 0,
+  "bun": 0
+ },
+ "pending": {
+  "node_main": [],
+  "node_worker": [],
+  "bun": []
+ }
+}

@@ -1,0 +1,45 @@
+package org.autojs.plugin.explorer.api
+
+object ExplorerArchiveSessionValues {
+    const val KIND_FILE = 1
+    const val KIND_DIRECTORY = 2
+
+    const val EXTRACTION_PHASE_PREPARING = 1
+    const val EXTRACTION_PHASE_EXTRACTING = 2
+    const val EXTRACTION_PHASE_COMMITTING = 3
+    const val EXTRACTION_PHASE_CLEANING_UP = 4
+
+    const val EXTRACTION_ERROR_CANCELLED = 1
+    const val EXTRACTION_ERROR_INTERACTION_REQUIRED = 2
+    const val EXTRACTION_ERROR_SOURCE_CHANGED = 3
+    const val EXTRACTION_ERROR_UNSUPPORTED = 4
+    const val EXTRACTION_ERROR_OUTPUT = 5
+    const val EXTRACTION_ERROR_INVALID_REQUEST = 6
+    const val EXTRACTION_ERROR_PLUGIN_UNAVAILABLE = 7
+    const val EXTRACTION_ERROR_UNKNOWN = 8
+
+    const val EXTRACTION_INTERACTION_NONE = 0
+    const val EXTRACTION_INTERACTION_PASSWORD_REQUIRED = 1
+    const val EXTRACTION_INTERACTION_WRONG_PASSWORD = 2
+    const val EXTRACTION_INTERACTION_UNSAFE_PATHS = 3
+    const val EXTRACTION_INTERACTION_RESOURCE_BUDGET = 4
+
+    const val MUTATION_DELETE = 1
+    const val MUTATION_RENAME = 2
+    /** Creates one empty child directory below a root or directory ID. Added in protocol v20. */
+    const val MUTATION_CREATE_DIRECTORY = 3
+
+    const val MUTATION_PHASE_PREPARING = 1
+    const val MUTATION_PHASE_WRITING = 2
+    const val MUTATION_PHASE_VERIFYING = 3
+    const val MUTATION_PHASE_COMMITTING = 4
+    const val MUTATION_PHASE_REINDEXING = 5
+
+    const val MUTATION_ERROR_CANCELLED = 1
+    const val MUTATION_ERROR_SOURCE_CHANGED = 2
+    const val MUTATION_ERROR_UNSUPPORTED = 3
+    const val MUTATION_ERROR_INVALID_REQUEST = 4
+    const val MUTATION_ERROR_OUTPUT = 5
+    const val MUTATION_ERROR_PLUGIN_UNAVAILABLE = 6
+    const val MUTATION_ERROR_UNKNOWN = 7
+}

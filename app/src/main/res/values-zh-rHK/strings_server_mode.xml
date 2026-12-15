@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_lan_discovery_failed">局域網探索啟動失敗, 服務端模式仍在監聽: %1$s</string>
+    <string name="text_server_mode_previous_not_stopped">上一次的服務端仍在停止中, 請稍後重試</string>
+</resources>
