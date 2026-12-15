@@ -5,16 +5,22 @@ set -euo pipefail
 # 为 AutoJs6 v6.8.1 打包机一键下载校验并安装官方插件（及可选主应用 APK）。
 # 仅打包机需要安装本套组件；打包出的独立脚本 APK 安装到目标运行设备时无需额外插件。
 
+# 优先从自托管镜像 Release（保留官方原版签名）下载，防上游删库；失败时自动回退上游官方 Release。
+readonly MIRROR_BASE_URL="https://github.com/git-blame-cat/AutoJs6/releases/download/official-plugins-v6.8.1"
+
 readonly TEMPLATE_FILE="autojs6-apk-builder-template-v1.3.0-autojs6-v6.8.1-universal-5f67de0f.apk"
-readonly TEMPLATE_URL="https://github.com/SuperMonster003/AutoJs6-Plugin-APK-Builder-Template/releases/download/v6.8.1/${TEMPLATE_FILE}"
+readonly TEMPLATE_URL="${MIRROR_BASE_URL}/${TEMPLATE_FILE}"
+readonly TEMPLATE_FALLBACK_URL="https://github.com/SuperMonster003/AutoJs6-Plugin-APK-Builder-Template/releases/download/v6.8.1/${TEMPLATE_FILE}"
 readonly TEMPLATE_SHA256="a13975afcebf9bef85774b2c13b5a05afebb43fa0704ea12ee561288dff6d7ec"
 
 readonly RAPID_OCR_V6_FILE="autojs6-plugin-rapid-ocr-pp-ocrv6-v1.0.7-universal-E9EDA747.apk"
-readonly RAPID_OCR_V6_URL="https://github.com/SuperMonster003/AutoJs6-Plugin-Rapid-OCR-PP-OCRv6/releases/download/v1.0.7/${RAPID_OCR_V6_FILE}"
+readonly RAPID_OCR_V6_URL="${MIRROR_BASE_URL}/${RAPID_OCR_V6_FILE}"
+readonly RAPID_OCR_V6_FALLBACK_URL="https://github.com/SuperMonster003/AutoJs6-Plugin-Rapid-OCR-PP-OCRv6/releases/download/v1.0.7/${RAPID_OCR_V6_FILE}"
 readonly RAPID_OCR_V6_SHA256="8240847e0e93bc2f79a1a2ad66e518ae014f577ba9ad864714299b8a879ac0e2"
 
 readonly OPENCV_FILE="autojs6-plugin-opencv-v1.1.6-universal-EF292C7A.apk"
-readonly OPENCV_URL="https://github.com/SuperMonster003/AutoJs6-Plugin-OpenCV/releases/download/v1.1.6/${OPENCV_FILE}"
+readonly OPENCV_URL="${MIRROR_BASE_URL}/${OPENCV_FILE}"
+readonly OPENCV_FALLBACK_URL="https://github.com/SuperMonster003/AutoJs6-Plugin-OpenCV/releases/download/v1.1.6/${OPENCV_FILE}"
 readonly OPENCV_SHA256="7ac15ad14ed75261146d6ade0974806d6109942907e48a312e13306f39aa1c9f"
 
 DEVICE=""
@@ -106,7 +112,8 @@ sha256_of() {
 download_verified() {
     local file_name="$1"
     local url="$2"
-    local expected_sha="$3"
+    local fallback_url="$3"
+    local expected_sha="$4"
     local dest="${CACHE_DIR}/${file_name}"
 
     mkdir -p "$CACHE_DIR"
@@ -124,7 +131,10 @@ download_verified() {
 
     local tmp="${dest}.part"
     echo "Downloading $file_name..." >&2
-    curl -fL --retry 3 --retry-delay 2 -o "$tmp" "$url"
+    if ! curl -fL --retry 2 --retry-delay 2 -o "$tmp" "$url"; then
+        echo "Mirror download failed for $file_name; falling back to upstream release..." >&2
+        curl -fL --retry 3 --retry-delay 2 -o "$tmp" "$fallback_url"
+    fi
     local actual_sha
     actual_sha="$(sha256_of "$tmp")"
     if [[ "$actual_sha" != "$expected_sha" ]]; then
@@ -150,16 +160,16 @@ if [[ -n "$APP_APK" ]]; then
     adb -s "$DEVICE" shell appops set org.autojs.autojs6 SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1 || true
 fi
 
-template_apk="$(download_verified "$TEMPLATE_FILE" "$TEMPLATE_URL" "$TEMPLATE_SHA256")"
+template_apk="$(download_verified "$TEMPLATE_FILE" "$TEMPLATE_URL" "$TEMPLATE_FALLBACK_URL" "$TEMPLATE_SHA256")"
 install_apk "$template_apk"
 
 if [[ "$SKIP_RAPID_OCR" != "1" ]]; then
-    rapid_apk="$(download_verified "$RAPID_OCR_V6_FILE" "$RAPID_OCR_V6_URL" "$RAPID_OCR_V6_SHA256")"
+    rapid_apk="$(download_verified "$RAPID_OCR_V6_FILE" "$RAPID_OCR_V6_URL" "$RAPID_OCR_V6_FALLBACK_URL" "$RAPID_OCR_V6_SHA256")"
     install_apk "$rapid_apk"
 fi
 
 if [[ "$SKIP_OPENCV" != "1" ]]; then
-    opencv_apk="$(download_verified "$OPENCV_FILE" "$OPENCV_URL" "$OPENCV_SHA256")"
+    opencv_apk="$(download_verified "$OPENCV_FILE" "$OPENCV_URL" "$OPENCV_FALLBACK_URL" "$OPENCV_SHA256")"
     install_apk "$opencv_apk"
 fi
 

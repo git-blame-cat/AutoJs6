@@ -33,7 +33,7 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Install Android SDK platform
+      - name: Accept Android SDK licenses
         run: |
           set -euo pipefail
           android_sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
@@ -42,17 +42,14 @@ jobs:
             exit 1
           fi
 
-          compile_sdk=$(sed -n 's/^COMPILE_SDK_VERSION=//p' version.properties | tr -d '\r')
-          test -n "$compile_sdk"
-
           sdkmanager_path=$(find "$android_sdk_root/cmdline-tools" -type f -name sdkmanager -print | sort -V | tail -n 1)
           if [ ! -x "$sdkmanager_path" ]; then
             echo "sdkmanager was not found under $android_sdk_root/cmdline-tools." >&2
             exit 1
           fi
 
+          # 仅接受全部 SDK 许可，具体 compileSdk (如 android-37.0) 与 NDK 版本交由 AGP 自动按需拉取。
           yes | "$sdkmanager_path" --licenses >/dev/null || true
-          "$sdkmanager_path" "platforms;android-${compile_sdk}"
 
       - name: Restore release signing from GitHub Secrets
         env:
