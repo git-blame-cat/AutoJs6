@@ -103,6 +103,7 @@ import org.json.JSONObject;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -138,7 +139,15 @@ public class BuildActivity extends BaseActivity {
     private static final int REQ_EXPORT_JSON = 44402;
     private static final int REQ_IMPORT_JSON = 44403;
     public static final String EXTRA_SOURCE = BuildActivity.class.getName() + ".extra_source_file";
+    // 无头自动打包协议参数，供外部脚本/CI 通过 Intent 静默触发构建并轮询结果。
+    public static final String EXTRA_AUTO_BUILD = BuildActivity.class.getName() + ".extra_auto_build";
+    public static final String EXTRA_AUTO_BUILD_FINISH = BuildActivity.class.getName() + ".extra_auto_build_finish";
+    public static final String EXTRA_AUTO_BUILD_STATUS_FILE = BuildActivity.class.getName() + ".extra_auto_build_status_file";
     private static final String LOG_TAG = "BuildActivity";
+    private static final String AUTO_BUILD_STATUS_RUNNING = "running";
+    private static final String AUTO_BUILD_STATUS_SUCCESS = "success";
+    private static final String AUTO_BUILD_STATUS_FAILED = "failed";
+    private static final String AUTO_BUILD_STATUS_CANCELLED = "cancelled";
     private static final int MAX_BUILD_UNDO_STACK = 120;
     private static final Pattern REGEX_PACKAGE_NAME = Pattern.compile("^([A-Za-z][A-Za-z\\d_]*\\.)+([A-Za-z][A-Za-z\\d_]*)$");
 
@@ -261,6 +270,7 @@ public class BuildActivity extends BaseActivity {
 
     private boolean mBuildConfigSaveSticky = false;
     private boolean mBuildProfilesInitialized = false;
+    private boolean mAutoBuildStarted = false;
     private boolean mApplyingBuildUiState = false;
     private boolean mSuppressBuildProfileSpinnerCallback = false;
     private boolean mSuppressBuildStateTracking = false;
@@ -474,7 +484,14 @@ public class BuildActivity extends BaseActivity {
             initBuildProfilesIfNeeded();
         }
 
-        showHintDialogIfNeeded();
+        if (isAutoBuildRequested()) {
+            // 无头模式跳过提示弹窗；若源路径已同步就绪则直接排队启动打包。
+            if (!mDeferBuildProfilesInitUntilSourceResolved) {
+                mSourcePathView.post(this::startAutoBuildIfRequested);
+            }
+        } else {
+            showHintDialogIfNeeded();
+        }
     }
 
     @Override
@@ -540,6 +557,9 @@ public class BuildActivity extends BaseActivity {
         }
         mDeferBuildProfilesInitUntilSourceResolved = false;
         initBuildProfilesIfNeeded();
+        if (isAutoBuildRequested()) {
+            mSourcePathView.post(this::startAutoBuildIfRequested);
+        }
     }
 
     private void initBuildProfilesIfNeeded() {
@@ -2106,7 +2126,8 @@ public class BuildActivity extends BaseActivity {
         if (sourcePath.isEmpty() && mSource != null) {
             sourcePath = mSource;
         }
-        if (!mBuildOptionCapabilities.getDexCompilerAddon() || mRuntimeDexCompilationView.isChecked()
+        if (isAutoBuildRequested()
+            || !mBuildOptionCapabilities.getDexCompilerAddon() || mRuntimeDexCompilationView.isChecked()
             || sourcePath.isEmpty() || mRuntimeDexPrecheckShown.contains(sourcePath)) {
             next.run();
             return;
@@ -2510,16 +2531,73 @@ public class BuildActivity extends BaseActivity {
             return;
         }
         if (!checkInputs()) {
-            ViewUtils.showToast(this, getString(R.string.error_input_fields_check_failed));
+            String message = getString(R.string.error_input_fields_check_failed);
+            ViewUtils.showToast(this, message);
+            completeAutoBuild(AUTO_BUILD_STATUS_FAILED, message);
             return;
         }
         if (!checkAbis()) {
-            ViewUtils.showToast(this, getString(R.string.error_at_least_one_abi_needs_to_be_selected));
+            String message = getString(R.string.error_at_least_one_abi_needs_to_be_selected);
+            ViewUtils.showToast(this, message);
+            completeAutoBuild(AUTO_BUILD_STATUS_FAILED, message);
             return;
         }
         saveCurrentBuildProfileSilently();
         mTemplateApkSource = null;
         runRuntimeDexPrecheckThen(this::resolveTemplateAndMaybeBuild);
+    }
+
+    private boolean isAutoBuildRequested() {
+        return getIntent().getBooleanExtra(EXTRA_AUTO_BUILD, false);
+    }
+
+    private boolean shouldFinishAfterAutoBuild() {
+        return getIntent().getBooleanExtra(EXTRA_AUTO_BUILD_FINISH, false);
+    }
+
+    private void startAutoBuildIfRequested() {
+        if (!isAutoBuildRequested() || mAutoBuildStarted) {
+            return;
+        }
+        mAutoBuildStarted = true;
+        writeAutoBuildStatus(AUTO_BUILD_STATUS_RUNNING + "\n");
+        buildApk();
+    }
+
+    private void completeAutoBuild(@NonNull String status, @Nullable String detail) {
+        if (!isAutoBuildRequested()) {
+            return;
+        }
+        StringBuilder content = new StringBuilder(status).append('\n');
+        if (!TextUtils.isEmpty(detail)) {
+            content.append(detail).append('\n');
+        }
+        writeAutoBuildStatus(content.toString());
+        if (shouldFinishAfterAutoBuild()) {
+            dismissProgressDialog();
+            super.finish();
+        }
+    }
+
+    private void writeAutoBuildStatus(@NonNull String content) {
+        if (!isAutoBuildRequested()) {
+            return;
+        }
+        String statusPath = getIntent().getStringExtra(EXTRA_AUTO_BUILD_STATUS_FILE);
+        if (TextUtils.isEmpty(statusPath)) {
+            return;
+        }
+        File statusFile = new File(statusPath);
+        File parent = statusFile.getParentFile();
+        if (parent != null && !parent.exists()) {
+            parent.mkdirs();
+        }
+        try (FileOutputStream output = new FileOutputStream(statusFile, false)) {
+            output.write(content.getBytes(StandardCharsets.UTF_8));
+            output.flush();
+        } catch (IOException e) {
+            Log.e(LOG_TAG, "Failed to write auto build status: " + statusPath, e);
+        }
     }
 
     /**
@@ -2534,6 +2612,13 @@ public class BuildActivity extends BaseActivity {
         List<BuildPrecheck.Requirement> missing = BuildPrecheck.check(this, paths);
         if (missing.isEmpty()) {
             return true;
+        }
+        if (isAutoBuildRequested()) {
+            // 无头模式不能弹窗等待手动授权，直接写失败状态退出。
+            String detail = "Build precheck missing requirements: " + missing;
+            Log.e(LOG_TAG, detail);
+            completeAutoBuild(AUTO_BUILD_STATUS_FAILED, detail);
+            return false;
         }
         showBuildPrecheckDialog(missing);
         return false;
@@ -2570,6 +2655,12 @@ public class BuildActivity extends BaseActivity {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(decision -> {
                     if (!decision.getCanBuild()) {
+                        if (isAutoBuildRequested()) {
+                            String detail = formatTemplateDecisionDetails(decision);
+                            Log.e(LOG_TAG, "Template APK unavailable in auto build: " + detail);
+                            completeAutoBuild(AUTO_BUILD_STATUS_FAILED, detail);
+                            return;
+                        }
                         showTemplateUnavailableDialog(decision);
                         return;
                     }
@@ -2578,9 +2669,21 @@ public class BuildActivity extends BaseActivity {
                         doBuildingApk();
                         return;
                     }
+                    if (isAutoBuildRequested()) {
+                        // 官方模板插件已通过签名校验，仅存在非致命兼容告警时记日志继续执行。
+                        Log.w(LOG_TAG, "Proceeding with template plugin warnings in auto build: "
+                                + formatTemplateDecisionDetails(decision));
+                        mTemplateApkSource = decision.getSource();
+                        doBuildingApk();
+                        return;
+                    }
                     showTemplateRiskDialog(decision);
                 }, throwable -> {
                     Log.w(LOG_TAG, "Failed to resolve template APK source", throwable);
+                    if (isAutoBuildRequested()) {
+                        completeAutoBuild(AUTO_BUILD_STATUS_FAILED, String.valueOf(throwable));
+                        return;
+                    }
                     ErrorDialogActivity.showErrorDialog(this, R.string.text_apk_template_unavailable, String.valueOf(throwable.getMessage()));
                 });
     }
@@ -2777,7 +2880,11 @@ public class BuildActivity extends BaseActivity {
             outApkBackup = backupExistingOutputApkIfNeeded(outApk);
         } catch (IOException e) {
             Log.e(LOG_TAG, "Failed to backup existing output apk", e);
-            ErrorDialogActivity.showErrorDialog(this, R.string.text_failed_to_build, e.getMessage());
+            if (isAutoBuildRequested()) {
+                completeAutoBuild(AUTO_BUILD_STATUS_FAILED, e.toString());
+            } else {
+                ErrorDialogActivity.showErrorDialog(this, R.string.text_failed_to_build, e.getMessage());
+            }
             return;
         }
         synchronized (mBuildCompletionLock) {
@@ -3469,8 +3576,10 @@ public class BuildActivity extends BaseActivity {
     private void handleBuildAborted() {
         cleanupBuildArtifactsAsync(() -> {
             dismissProgressDialog();
-            ViewUtils.showToast(this, getString(R.string.text_operation_aborted));
+            String message = getString(R.string.text_operation_aborted);
+            ViewUtils.showToast(this, message);
             finishBuildState();
+            completeAutoBuild(AUTO_BUILD_STATUS_CANCELLED, message);
         });
     }
 
@@ -3522,9 +3631,12 @@ public class BuildActivity extends BaseActivity {
         }
         dismissProgressDialog();
         restoreOutputApkIfNeeded(mBuildOutputApk, mBuildOutputApkBackup);
-        ErrorDialogActivity.showErrorDialog(this, R.string.text_failed_to_build, error.getMessage());
         Log.e(LOG_TAG, "Failed to build", error);
+        if (!isAutoBuildRequested()) {
+            ErrorDialogActivity.showErrorDialog(this, R.string.text_failed_to_build, error.getMessage());
+        }
         finishBuildState();
+        completeAutoBuild(AUTO_BUILD_STATUS_FAILED, String.valueOf(error));
     }
 
     private void onBuildSuccessful(File outApk) {
@@ -3568,6 +3680,7 @@ public class BuildActivity extends BaseActivity {
             });
         }
         finishBuildState();
+        completeAutoBuild(AUTO_BUILD_STATUS_SUCCESS, outApk.getPath());
     }
 
     @SuppressWarnings("ResultOfMethodCallIgnored")
